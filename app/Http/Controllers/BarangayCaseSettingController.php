@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use DB;
+use App\FileStorage;
+use Illuminate\Http\Request;
+use App\Models\BarangayCaseSetting;
+use App\Http\Requests\BarangayCaseSetting\UpdateRequest;
+use App\Http\Repositories\Base\BarangayCaseSettingRepository;
+
+class BarangayCaseSettingController extends Controller
+{
+
+    private $barangayCaseSettingRepository;
+
+    public function __construct()
+    {
+        $this->barangayCaseSettingRepository = new BarangayCaseSettingRepository;
+    }
+    public function index()
+    {
+        $settings = BarangayCaseSetting::first();
+
+        return response()->json($settings);
+    }
+
+    public function update(UpdateRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validated();
+
+            $response = $this->barangayCaseSettingRepository->update($request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update barangay case settings',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+}

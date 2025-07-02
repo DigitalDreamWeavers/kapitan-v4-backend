@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Repositories\Base\BarangayCaseRepository;
+use App\Http\Requests\BarangayCase\StoreRequest;
+use App\Http\Requests\BarangayCase\UpdateRequest;
+use App\Http\Resources\BarangayCase\ListResource;
+use App\Models\BarangayCase;
+use DB;
+use Illuminate\Http\Request;
+
+class BarangayCaseController extends Controller
+{
+    private $barangayCaseRepository;
+
+    public function __construct()
+    {
+        $this->barangayCaseRepository = new BarangayCaseRepository;
+    }
+    public function index(Request $request)
+    {
+        $cases = BarangayCase::query()->when($request->filled('search'), function ($query) use ($request) {
+            $search = '%' . $request->search . '%';
+
+            $query->where(function ($q) use ($search) {
+                $q->where('case_no', 'like', $search)
+                    ->orWhere('complainant_first_name', 'like', $search)
+                    ->orWhere('complainant_middle_name', 'like', $search)
+                    ->orWhere('complainant_last_name', 'like', $search)
+                    // Respondent name parts
+                    ->orWhere('respondent_first_name', 'like', $search)
+                    ->orWhere('respondent_middle_name', 'like', $search)
+                    ->orWhere('respondent_last_name', 'like', $search);
+            });
+        })
+            ->latest();
+
+        return ListResource::collection($cases->paginate(10));
+    }
+
+
+    public function store(StoreRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validated();
+
+            $response = $this->barangayCaseRepository->store($request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Failed to create barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function update(UpdateRequest $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::find($id);
+
+            if (!$case) {
+                return response()->json([
+                    'message' => 'Barangay case not found'
+                ], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayCaseRepository->update($request, $case);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function show($tenant, $id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json([
+                'message' => 'Barangay case not found'
+            ], 404);
+        }
+
+
+        return response()->json(
+            $case,
+        );
+    }
+
+    public function destroy($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::find($id);
+
+            if (!$case) {
+                return response()->json([
+                    'message' => 'Barangay case not found'
+                ], 404);
+            }
+
+            $case->delete();
+
+            DB::commit();
+            return response()->json([
+                'message' => 'Barangay case deleted successfully'
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to delete barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+}

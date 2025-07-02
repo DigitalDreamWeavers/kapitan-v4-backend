@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Requests\Resident;
+
+use App\Rules\PurokExists;
+use App\Rules\StreetExists;
+use App\Rules\Resident\ExistingResident;
+use App\Rules\ValidPhoneNumber;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'first_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
+            'middle_name' => ['nullable', 'string', 'max:255', new ExistingResident($this)],
+            'last_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
+            'suffix' => ['nullable', 'string', 'max:10'],
+            'gender' => ['required', 'integer', 'in:1,2'],
+            'date_of_birth' => ['required', 'date', 'before:today', new ExistingResident($this)],
+            'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
+            'email' => ['nullable', 'string', 'email', 'max:255'],
+            'house_number' => ['nullable', 'string', 'max:50'],
+            'purok' => ['nullable', 'integer', new PurokExists],
+            'street' => ['nullable', 'integer', new StreetExists],
+
+            // information
+            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'latitude' => ['nullable', 'numeric'],
+            'longitude' => ['nullable', 'numeric'],
+            'civil_status' => ['nullable', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
+            'left_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'right_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'signature' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'is_household' => ['required', 'boolean'],
+            'resident_type' => ['required', 'string'],
+            'citizenship' => ['nullable', 'string', 'max:50'],
+            'religion' => ['nullable', 'string', 'max:50'],
+            'blood_type' => ['nullable', 'string', 'max:10'],
+            'pending' => ['nullable', 'string', 'max:50'],
+            'organ_donor' => ['nullable', 'in:YES,NO'],
+
+            // Eligibility
+            'eligibility' => ['nullable', 'array'], // { 'name', 'date_taken' }
+            'eligibility.*.name' => ['required_with:eligibility', 'string', 'max:255'],
+            'eligibility.*.date_taken' => ['required_with:eligibility', 'date'],
+
+            // skills
+            'skills' => ['nullable', 'array'],
+            'skills.*' => ['required', 'string', 'max:255'], // Array of skills
+
+            // Health history
+            'health_history' => ['nullable', 'array'],// { 'disease', 'date_diagnosed', 'treatment', 'doctor_name' }
+            'health_history.*.disease' => ['required_with:health_history', 'string', 'max:255'],
+            'health_history.*.date_diagnosed' => ['required_with:health_history', 'date'],
+            'health_history.*.treatment' => ['nullable', 'string', 'max:255'],
+            'health_history.*.doctor_name' => ['nullable', 'string', 'max:255'],
+
+            // government IDs
+            'government_ids' => ['nullable', 'array'], // { 'gsis_sss_no', 'philhealth_no', 'pagibig_no', 'tin_no', 'voters_no', 'precinct_no' },
+            'government_ids.gsis_sss_no' => ['nullable', 'string', 'max:50'],
+            'government_ids.philhealth_no' => ['nullable', 'string', 'max:50'],
+            'government_ids.pagibig_no' => ['nullable', 'string', 'max:50'],
+            'government_ids.tin_no' => ['nullable', 'string', 'max:50'],
+            'government_ids.voters_no' => ['nullable', 'string', 'max:50'],
+            'government_ids.precinct_no' => ['nullable', 'string', 'max:50'],
+
+            // barangay positions
+            'barangay_positions' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
+            'barangay_positions.*.position' => ['required_with:barangay_positions', 'string', 'max:255'],
+            'barangay_positions.*.start_date' => ['required_with:barangay_positions', 'date'],
+            'barangay_positions.*.currently_holding' => ['required_with:barangay_positions', 'boolean'],
+            'barangay_positions.*.end_date' => ['nullable', 'date', 'after_or_equal:barangay_positions.*.start_date'],
+
+            // educational attainment
+            'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
+            'educational_attainment.*.school' => ['required_with:educational_attainment', 'string', 'max:255'],
+            'educational_attainment.*.level' => ['required_with:educational_attainment', 'string', 'max:50'],
+            'educational_attainment.*.start_date' => ['required_with:educational_attainment', 'date'],
+            'educational_attainment.*.end_date' => ['nullable', 'date', 'after_or_equal:educational_attainment.*.start_date'],
+            'educational_attainment.*.currently_studying' => ['required_with:educational_attainment', 'boolean'],
+            'educational_attainment.*.course' => ['nullable', 'string', 'max:255'],
+
+            // work experiences
+            'work_experiences' => ['nullable', 'array'], // { 'company_name', 'position', 'start_date', 'end_date', 'currently_working' }
+            'work_experiences.*.company_name' => ['required_with:work_experiences', 'string', 'max:255'],
+            'work_experiences.*.position' => ['required_with:work_experiences', 'string', 'max:255'],
+            'work_experiences.*.start_date' => ['required_with:work_experiences', 'date'],
+            'work_experiences.*.currently_working' => ['required_with:work_experiences', 'boolean'],
+            'work_experiences.*.end_date' => ['nullable', 'date', 'after_or_equal:work_experiences.*.start_date'],
+
+            // emergency contact
+            'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
+            'emergency_contact.name' => ['required_with:emergency_contact', 'string', 'max:255'],
+            'emergency_contact.address' => ['required_with:emergency_contact', 'string', 'max:255'],
+            'emergency_contact.relationship' => ['required_with:emergency_contact', 'string', 'max:255'],
+            'emergency_contact.contact_no' => ['required_with:emergency_contact', 'string', 'max:15', new ValidPhoneNumber],
+        ];
+    }
+}
