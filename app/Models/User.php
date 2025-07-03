@@ -22,7 +22,9 @@ class User extends Authenticatable
     {
         static::addGlobalScope('barangay profile', function (Builder $builder) {
             $builder->whereHas('profile', function ($query) {
-                $query->where('barangay_profile_id', 1);
+                $query->when(tenant('id'), function ($query) {
+                    $query->where('barangay_profile_id', tenant('id'));
+                });
             });
         });
     }
@@ -89,6 +91,11 @@ class User extends Authenticatable
     public function permissions()
     {
         return $this->role->permissions();
+    }
+
+    public function activities()
+    {
+        return $this->morphMany(Activity::class, 'module');
     }
 
     public function assignRole($roleName, $barangayProfileId = null)

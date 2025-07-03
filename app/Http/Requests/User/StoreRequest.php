@@ -3,6 +3,7 @@
 namespace App\Http\Requests\User;
 
 use App\Rules\User\RoleExists;
+use App\Rules\ValidPhoneNumber;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreRequest extends FormRequest
@@ -25,6 +26,7 @@ class StoreRequest extends FormRequest
         return [
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'mobile_no' => ['nullable', new ValidPhoneNumber],
             'password' => ['required', 'string', 'min:8'],
             'confirm_password' => ['required', 'string', 'min:8', 'same:password'],
             'first_name' => ['required', 'string', 'max:255'],
