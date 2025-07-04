@@ -25,7 +25,7 @@ class ResidentInformation extends Model
         'resident_type',
         'citizenship',
         'religion',
-        'eligibility',
+        'eligibilities',
         'blood_type',
         'health_history',
         'skills',
@@ -34,7 +34,7 @@ class ResidentInformation extends Model
         'organ_donor',
         'educational_attainment',
         'work_experiences',
-        'barangay_positions',
+        'barangay_position',
         'emergency_contact',
         'created_by',
         'updated_by',
@@ -44,13 +44,12 @@ class ResidentInformation extends Model
     protected $casts = [
         'work_experiences' => 'array', // { 'company_name', 'position', 'start_date', 'end_date', 'currently_working' }
         'educational_attainment' => 'array', // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
-        'barangay_positions' => 'array', // { 'position', 'start_date', 'end_date' }
+        'barangay_position' => 'json', // { 'position', 'start_date', 'end_date' }
         'emergency_contact' => 'json', // { 'name', 'address', 'contact_no', 'relationship' }
         'government_ids' => 'json', // { 'gsis_sss_no', 'philhealth_no', 'pagibig_no', 'tin_no', 'voters_no', 'precinct_no' }
-        'skills' => 'array', // { 'skill_name'}
-        'health_history' => 'array', // { 'disease', 'date_diagnosed', 'treatment', 'doctor_name' },
-        'eligibility' => 'array', // { 'name', 'date_taken' }
+        'eligibilities' => 'array', // { 'name', 'date_taken' }
         'is_household' => 'boolean',
+        'is_voter' => 'boolean',
     ];
 
     public $civilStatuses = [
@@ -79,7 +78,7 @@ class ResidentInformation extends Model
             'resident_type' => $this->resident_type,
             'citizenship' => $this->citizenship,
             'religion' => $this->religion,
-            'eligibility' => $this->eligibility,
+            'eligibilities' => $this->eligibilities,
             'blood_type' => $this->blood_type,
             'health_history' => $this->health_history,
             'skills' => $this->skills,

@@ -18,6 +18,17 @@ class UpdateRequest extends FormRequest
         return true;
     }
 
+    public function prepareForValidation(): void
+    {
+        $this->merge([
+            'barangay_position' => json_decode($this->input('barangay_position'), true),
+            'emergency_contact' => json_decode($this->input('emergency_contact'), true),
+            'government_ids' => json_decode($this->input('government_ids'), true),
+            'work_experiences' => json_decode($this->input('work_experiences'), true),
+            'educational_attainment' => json_decode($this->input('educational_attainment'), true),
+        ]);
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -54,38 +65,39 @@ class UpdateRequest extends FormRequest
             'blood_type' => ['nullable', 'string', 'max:10'],
             'pending' => ['nullable', 'string', 'max:50'],
             'organ_donor' => ['nullable', 'in:YES,NO'],
+            'skills' => ['nullable', 'string'],
+            'health_history' => ['nullable', 'string'],
 
             // Eligibility
-            'eligibility' => ['nullable', 'array'], // { 'name', 'date_taken' }
-            'eligibility.*.name' => ['required_with:eligibility', 'string', 'max:255'],
-            'eligibility.*.date_taken' => ['required_with:eligibility', 'date'],
-
-            // skills
-            'skills' => ['nullable', 'array'],
-            'skills.*' => ['required', 'string', 'max:255'], // Array of skills
-
-            // Health history
-            'health_history' => ['nullable', 'array'],// { 'disease', 'date_diagnosed', 'treatment', 'doctor_name' }
-            'health_history.*.disease' => ['required_with:health_history', 'string', 'max:255'],
-            'health_history.*.date_diagnosed' => ['required_with:health_history', 'date'],
-            'health_history.*.treatment' => ['nullable', 'string', 'max:255'],
-            'health_history.*.doctor_name' => ['nullable', 'string', 'max:255'],
+            'eligibilities' => ['nullable', 'array'], // { 'name', 'date_taken' }
+            'eligibilities.*.name' => ['required_with:eligibilities', 'string', 'max:255'],
+            'eligibilities.*.date_taken' => ['required_with:eligibilities', 'date'],
 
             // government IDs
             'government_ids' => ['nullable', 'array'], // { 'gsis_sss_no', 'philhealth_no', 'pagibig_no', 'tin_no', 'voters_no', 'precinct_no' },
-            'government_ids.gsis_sss_no' => ['nullable', 'string', 'max:50'],
-            'government_ids.philhealth_no' => ['nullable', 'string', 'max:50'],
-            'government_ids.pagibig_no' => ['nullable', 'string', 'max:50'],
-            'government_ids.tin_no' => ['nullable', 'string', 'max:50'],
-            'government_ids.voters_no' => ['nullable', 'string', 'max:50'],
+
+            'government_ids.gsis_sss_no.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.gsis_sss_no.expiry_date' => ['nullable'],
+
+            'government_ids.philhealth_no.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.philhealth_no.expiry_date' => ['nullable'],
+
+            'government_ids.pagibig_no.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.pagibig_no.expiry_date' => ['nullable'],
+
+            'government_ids.tin_no.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.tin_no.expiry_date' => ['nullable'],
+
+            'government_ids.voters_no.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.voters_no.expiry_date' => ['nullable', 'string', 'max:50'],
+
             'government_ids.precinct_no' => ['nullable', 'string', 'max:50'],
 
             // barangay positions
-            'barangay_positions' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
-            'barangay_positions.*.position' => ['required_with:barangay_positions', 'string', 'max:255'],
-            'barangay_positions.*.start_date' => ['required_with:barangay_positions', 'date'],
-            'barangay_positions.*.currently_holding' => ['required_with:barangay_positions', 'boolean'],
-            'barangay_positions.*.end_date' => ['nullable', 'date', 'after_or_equal:barangay_positions.*.start_date'],
+            'barangay_position' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
+            'barangay_position.position' => ['required_with:barangay_position', 'string', 'max:255'],
+            'barangay_position.start_date' => ['required_with:barangay_position', 'date'],
+            'barangay_position.end_date' => ['required_with:barangay_position', 'date', 'after_or_equal:barangay_positions.start_date'],
 
             // educational attainment
             'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
@@ -101,7 +113,7 @@ class UpdateRequest extends FormRequest
             'work_experiences.*.company_name' => ['required_with:work_experiences', 'string', 'max:255'],
             'work_experiences.*.position' => ['required_with:work_experiences', 'string', 'max:255'],
             'work_experiences.*.start_date' => ['required_with:work_experiences', 'date'],
-            'work_experiences.*.currently_working' => ['required_with:work_experiences', 'boolean'],
+            'work_experiences.*.currently_working' => ['required_without:work_experiences', 'boolean'],
             'work_experiences.*.end_date' => ['nullable', 'date', 'after_or_equal:work_experiences.*.start_date'],
 
             // emergency contact

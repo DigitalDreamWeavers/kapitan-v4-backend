@@ -108,17 +108,18 @@ class ResidentController extends Controller
             'date_of_birth' => 'required|date',
         ]);
 
-        $existingResident = Resident::where('first_name', $request->first_name)
-            ->where('middle_name', $request->middle_name)
-            ->where('last_name', $request->last_name)
-            ->whereDate('date_of_birth', $request->date_of_birth)
+        $existingResident = Resident::whereRaw('LOWER(first_name) = ?', [strtolower($request->first_name)])
+            ->whereRaw('LOWER(middle_name) = ?', [strtolower($request->middle_name)])
+            ->whereRaw('LOWER(last_name) = ?', [strtolower($request->last_name)])
+            ->whereDate('date_of_birth', \Carbon\Carbon::parse($request->date_of_birth))
             ->first();
+
 
         if ($existingResident) {
             return response()->json([
                 'message' => "Resident already exists.",
                 'resident' => ListResource::make($existingResident)
-            ]);
+            ], 422);
         } else {
             return response()->json(['exists' => "Resident does not exist."]);
         }
@@ -185,5 +186,25 @@ class ResidentController extends Controller
         return response()->json(
             $activities,
         );
+    }
+
+    public function basicInfo($tenant, $id)
+    {
+        return $this->residentRepository->basicInfo($id);
+    }
+
+    public function personalInfo($tenant, $id)
+    {
+        return $this->residentRepository->personalInfo($id);
+    }
+
+    public function logs($tenant, $id)
+    {
+        return $this->residentRepository->logs($id);
+    }
+
+    public function locations()
+    {
+        return $this->residentRepository->locations();
     }
 }
