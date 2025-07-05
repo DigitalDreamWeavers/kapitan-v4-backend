@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Resident;
 
+use App\Models\ResidentInformation;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,6 +15,8 @@ class ListResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $residentInformationModel = new ResidentInformation();
+
         return [
             'id' => $this->id,
             'code' => $this->code,
@@ -22,7 +25,7 @@ class ListResource extends JsonResource
             'age' => $this->age(),
             'gender' => $this->gender,
             'address' => $this->address,
-            'civil_status' => $this->information->civil_status ?? 'N/A',
+            'civil_status' => $this->information->civil_status ? $residentInformationModel->civilStatuses[$this->information->civil_status] : 'N/A',
             'created_at' => $this->created_at->format('Y-m-d H:i:s'),
         ];
     }

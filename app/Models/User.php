@@ -95,7 +95,7 @@ class User extends Authenticatable
 
     public function activities()
     {
-        return $this->morphMany(Activity::class, 'module');
+        return $this->hasMany(Activity::class, 'created_by');
     }
 
     public function assignRole($roleName, $barangayProfileId = null)
