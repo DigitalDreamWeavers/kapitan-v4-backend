@@ -323,5 +323,109 @@ class ResidentRepository
             ];
         }));
     }
+
+    public function edit($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'id' => $resident->id,
+            'resident_id' => $resident->id,
+            "profile" => [
+                'gender' => $resident->gender,
+                'first_name' => $resident->first_name,
+                'middle_name' => $resident->middle_name,
+                'last_name' => $resident->last_name,
+                'suffix' => $resident->suffix,
+                'contact_no' => $resident->contact_no,
+                'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
+                'date_of_birth' => $resident->date_of_birth ? Carbon::parse($resident->date_of_birth)->format('Y-m-d') : null,
+                'place_of_birth' => $resident->information->place_of_birth,
+                'is_house_hold' => $resident->information->is_household ? 1 : 0,
+                'civilStatus' => $resident->information->civil_status,
+            ],
+            "other_information" => [
+                'current_employment_status' => null,
+                'email' => $resident->email,
+                'precinct_no' => $resident->information->government_ids['precinct_no'] ?? null,
+                'citizenship' => $resident->information->citizenship,
+                'religion' => $resident->information->religion,
+                'blood_type' => $resident->information->blood_type,
+                'is_organ_donor' => $resident->information->organ_donor,
+                'health_history' => $resident->information->health_history,
+                'skills' => $resident->information->skills,
+                'other_remarks' => null,
+            ],
+            "current_address" => [
+                'province' => $resident->province->name,
+                'city' => $resident->city->name,
+                'barangay' => $resident->barangay->name,
+                'purok_sitio' => $resident->barangay_purok_id ? $resident->purok->name : null,
+                'street' => $resident->barangay_street_id ? $resident->street->name : null,
+                'house_no' => $resident->house_number,
+                'resident_type' => $resident->information->resident_type,
+                'map' => [
+                    'latitude' => $resident->information->latitude,
+                    'longitude' => $resident->information->longitude
+                ]
+            ],
+            "educational_attainment" => collect($resident->information->educational_attainment)->map(function ($education) {
+                return [
+                    'level' => $education['level'] ?? null,
+                    'school' => $education['school'] ?? null,
+                    'course' => $education['course'] ?? null,
+                    'start_date' => isset($education['start_date']) ? Carbon::parse($education['start_date'])->format('Y-m-d') : null,
+                    'end_date' => isset($education['end_date']) ? Carbon::parse($education['end_date'])->format('Y-m-d') : null,
+                    'currently_studying' => !empty($education['currently_studying']),
+                ];
+            })->values(),
+            "work_experience" => collect($resident->information->work_experiences)->map(function ($work) {
+                return [
+                    'position' => $work['position'] ?? null,
+                    'company' => $work['company_name'] ?? null,
+                    'start_date' => isset($work['start_date']) ? Carbon::parse($work['start_date'])->format('Y-m-d') : null,
+                    'end_date' => isset($work['end_date']) ? Carbon::parse($work['end_date'])->format('Y-m-d') : null,
+                    'currently_working' => !empty($work['currently_working']),
+                    'type_of_employment' => $work['type_of_employment'] ?? null,
+                    'job_description' => $work['job_description'] ?? null,
+                ];
+            })->values(),
+            "government_ids" => [
+                'ids' => [
+                    'gsis_sss_no' => $resident->information->government_ids['gsis_sss_no']['no'] ?? null,
+                    'gsis_sss_expiration' => $resident->information->government_ids['gsis_sss_no']['expiry_date'] ?? null,
+                    'philhealth' => $resident->information->government_ids['philhealth_no']['no'] ?? null,
+                    'philhealth_expiration' => $resident->information->government_ids['philhealth_no']['expiry_date'] ?? null,
+                    'pagibig' => $resident->information->government_ids['pagibig_no']['no'] ?? null,
+                    'pagibig_expiration' => $resident->information->government_ids['pagibig_no']['expiry_date'] ?? null,
+                    'tin' => $resident->information->government_ids['tin_no']['no'] ?? null,
+                    'tin_expiration' => $resident->information->government_ids['tin_no']['expiry_date'] ?? null,
+                    'voter_no' => $resident->information->government_ids['voters_no']['no'] ?? null,
+                    'voter_no_expiration' => $resident->information->government_ids['voters_no']['expiry_date'] ?? null,
+                ],
+                'barangay' => [
+                    'position' => $resident->information->barangay_position['position'] ?? null,
+                    'start_date' => $resident->information->barangay_position['start_date'] ? Carbon::parse($resident->information->barangay_position['start_date'])->format('Y-m-d') : null,
+                    'end_date' => $resident->information->barangay_position['end_date'] ? Carbon::parse($resident->information->barangay_position['end_date'])->format('Y-m-d') : null,
+                ],
+            ],
+            "emergency_contact" => [
+                'full_name' => $resident->information->emergency_contact['name'] ?? null,
+                'address' => $resident->information->emergency_contact['address'] ?? null,
+                'contact_no' => $resident->information->emergency_contact['contact_no'] ?? null,
+                'relationship' => $resident->information->emergency_contact['relationship'] ?? null,
+            ],
+            "thumbmark" => [
+                'left' => $resident->information->left_thumbmark ? asset('storage/' . $resident->information->left_thumbmark) : null,
+                'right' => $resident->information->right_thumbmark ? asset('storage/' . $resident->information->right_thumbmark) : null,
+            ]
+        ]);
+    }
 }
 

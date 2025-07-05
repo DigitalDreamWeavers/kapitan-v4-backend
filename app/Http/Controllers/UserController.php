@@ -132,7 +132,9 @@ class UserController extends Controller
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }
-        return response()->json($user->activities);
+        return response()->json(
+            $user->activities()->orderBy('created_at', 'desc')->get()
+        );
     }
 
     public function destroy($tenant, $id)

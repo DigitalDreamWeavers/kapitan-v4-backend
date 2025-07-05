@@ -11,6 +11,7 @@ Route::prefix('residents')->middleware(['hasPermission:manage barangay residents
     Route::get('/{id}/documents', [ResidentController::class, 'documents']);
     Route::get('/{id}/cases', [ResidentController::class, 'cases']);
     Route::get('/locations', [ResidentController::class, 'locations']);
+    Route::get('/{id}/edit', [ResidentController::class, 'edit']);
 
     Route::get('/', [ResidentController::class, 'index']);
     Route::get('/{id}', [ResidentController::class, 'show']);

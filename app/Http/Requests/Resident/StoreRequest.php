@@ -112,16 +112,18 @@ class StoreRequest extends FormRequest
             'work_experiences' => ['nullable', 'array'], // { 'company_name', 'position', 'start_date', 'end_date', 'currently_working' }
             'work_experiences.*.company_name' => ['required_with:work_experiences', 'string', 'max:255'],
             'work_experiences.*.position' => ['required_with:work_experiences', 'string', 'max:255'],
+            'work_experiences.*.type_of_employment' => ['nullable', 'string', 'max:255'],
+            'work_experiences.*.job_description' => ['nullable', 'string', 'max:255'],
             'work_experiences.*.start_date' => ['required_with:work_experiences', 'date'],
             'work_experiences.*.currently_working' => ['required_with:work_experiences', 'boolean'],
             'work_experiences.*.end_date' => ['nullable', 'date', 'after_or_equal:work_experiences.*.start_date'],
 
             // emergency contact
             'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
-            'emergency_contact.name' => ['required_with:emergency_contact', 'string', 'max:255'],
-            'emergency_contact.address' => ['required_with:emergency_contact', 'string', 'max:255'],
-            'emergency_contact.relationship' => ['required_with:emergency_contact', 'string', 'max:255'],
-            'emergency_contact.contact_no' => ['required_with:emergency_contact', 'string', 'max:15', new ValidPhoneNumber],
+            'emergency_contact.name' => ['nullable', 'string', 'max:255'],
+            'emergency_contact.address' => ['required_with:emergency_contact.name', 'string', 'max:255'],
+            'emergency_contact.relationship' => ['required_with:emergency_contact.name', 'string', 'max:255'],
+            'emergency_contact.contact_no' => ['required_with:emergency_contact.name', 'string', 'max:15', new ValidPhoneNumber],
         ];
     }
 }

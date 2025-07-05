@@ -23,27 +23,27 @@ class ResidentController extends Controller
     public function index(Request $request)
     {
         $query = Resident::query()
-            ->when($request->filled('first_name'), function ($query) use ($request) {
-                $query->where('first_name', 'like', '%' . $request->first_name . '%');
+            ->when($request->filled('firstName'), function ($query) use ($request) {
+                $query->where('first_name', 'like', '%' . $request->firstName . '%');
             })
-            ->when($request->filled('middle_name'), function ($query) use ($request) {
-                $query->where('middle_name', 'like', '%' . $request->middle_name . '%');
+            ->when($request->filled('middleName'), function ($query) use ($request) {
+                $query->where('middle_name', 'like', '%' . $request->middleName . '%');
             })
-            ->when($request->filled('last_name'), function ($query) use ($request) {
-                $query->where('last_name', 'like', '%' . $request->last_name . '%');
+            ->when($request->filled('lastName'), function ($query) use ($request) {
+                $query->where('last_name', 'like', '%' . $request->lastName . '%');
             })
             ->when($request->filled('gender'), function ($query) use ($request) {
                 $query->where('gender', $request->gender);
             })
-            ->when($request->filled('is_household'), function ($query) use ($request) {
+            ->when($request->filled('isHousehold'), function ($query) use ($request) {
                 $query->whereHas('information', function ($q) use ($request) {
-                    $q->where('is_household', $request->is_household);
+                    $q->where('is_household', $request->isHousehold);
                 });
             })
-            ->when($request->filled('start_date') && $request->filled('end_date'), function ($query) use ($request) {
+            ->when($request->filled('startDate') && $request->filled('endDate'), function ($query) use ($request) {
                 $query->whereBetween('created_at', [
-                    $request->start_date . ' 00:00:00',
-                    $request->end_date . ' 23:59:59'
+                    $request->startDate . ' 00:00:00',
+                    $request->endDate . ' 23:59:59'
                 ]);
             })
             ->with(['barangay', 'city', 'province'])
@@ -112,6 +112,9 @@ class ResidentController extends Controller
             ->whereRaw('LOWER(middle_name) = ?', [strtolower($request->middle_name)])
             ->whereRaw('LOWER(last_name) = ?', [strtolower($request->last_name)])
             ->whereDate('date_of_birth', \Carbon\Carbon::parse($request->date_of_birth))
+            ->when($request->filled('id'), function ($query) use ($request) {
+                $query->where('id', '!=', $request->id);
+            })
             ->first();
 
 
@@ -206,5 +209,10 @@ class ResidentController extends Controller
     public function locations()
     {
         return $this->residentRepository->locations();
+    }
+
+    public function edit($tenant, $id)
+    {
+        return $this->residentRepository->edit($id);
     }
 }

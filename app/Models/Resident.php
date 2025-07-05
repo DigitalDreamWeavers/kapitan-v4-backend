@@ -13,7 +13,7 @@ use App\Observers\ResidentObserver as Observer;
 
 class Resident extends Model
 {
-    use SoftDeletes, HasTenantScope, Observer;
+    use SoftDeletes, HasTenantScope;
 
     protected $fillable = [
         'code',
