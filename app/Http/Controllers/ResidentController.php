@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
 use App\Http\Requests\Resident\UpdateRequest;
 use Exception;
 use App\Models\Resident;
@@ -15,6 +16,7 @@ use App\Http\Repositories\Base\ResidentRepository;
 class ResidentController extends Controller
 {
     private $residentRepository;
+    use FileStorage;
 
     public function __construct()
     {
@@ -90,7 +92,6 @@ class ResidentController extends Controller
             DB::commit();
 
             return $response;
-
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -137,7 +138,6 @@ class ResidentController extends Controller
             return response()->json([
                 'message' => 'Resident not found',
             ], 404);
-
         }
 
         return response()->json($resident);
@@ -154,7 +154,10 @@ class ResidentController extends Controller
                     'message' => 'Resident not found',
                 ], 404);
             }
-
+            $this->deleteFileAndPhoto($resident->photo);
+            $this->deleteFileAndPhoto($resident->information->left_thumbmark);
+            $this->deleteFileAndPhoto($resident->information->right_thumbmark);
+            $this->deleteFileAndPhoto($resident->information->signature);
             $resident->information->delete();
 
             $resident->delete();

@@ -46,6 +46,7 @@ class UpdateRequest extends FormRequest
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
+            'is_voter' => ['nullable', 'integer'],
             'house_number' => ['nullable', 'string', 'max:50'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
