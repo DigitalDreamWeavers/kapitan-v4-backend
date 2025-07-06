@@ -1,16 +1,19 @@
 <?php
 
+use App\Http\Controllers\Resident\PetController;
+use App\Http\Controllers\Resident\VotersController;
 use App\Http\Controllers\ResidentController;
+use Illuminate\Support\Facades\Route;
 
+Route::middleware(['hasPermission:manage barangay residents'])->group(function () {
+    Route::resource('residents', ResidentController::class);
+    Route::post('residents/check', [ResidentController::class, 'checkExistingResident']);
+    Route::get('residents/activities/{id}', [ResidentController::class, 'activities']);
 
-Route::prefix('residents')->middleware(['hasPermission:manage barangay residents'])->group(function () {
-    Route::get('/', [ResidentController::class, 'index']);
-    Route::get('/{id}', [ResidentController::class, 'show']);
-    Route::post('/', [ResidentController::class, 'store']);
-    Route::post('/check', [ResidentController::class, 'checkExistingResident']);
-    Route::post('/{id}', [ResidentController::class, 'update']);
-    Route::delete('/{id}', [ResidentController::class, 'destroy']);
-    Route::get('/activities/{id}', [ResidentController::class, 'activities']);
+    //voters
+    Route::post('residents/voters', VotersController::class);
 
-    // Add more tenant-specific routes here
+    //pets
+    Route::resource('residents/pets', PetController::class)->except(['index']);
+    Route::get('residents/{resident}/pets', [PetController::class, 'index']);
 });

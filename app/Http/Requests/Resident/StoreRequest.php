@@ -36,6 +36,7 @@ class StoreRequest extends FormRequest
             'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'house_number' => ['nullable', 'string', 'max:50'],
+            'is_voter' => ['nullable', 'integer'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
 
@@ -65,7 +66,7 @@ class StoreRequest extends FormRequest
             'skills.*' => ['required', 'string', 'max:255'], // Array of skills
 
             // Health history
-            'health_history' => ['nullable', 'array'],// { 'disease', 'date_diagnosed', 'treatment', 'doctor_name' }
+            'health_history' => ['nullable', 'array'], // { 'disease', 'date_diagnosed', 'treatment', 'doctor_name' }
             'health_history.*.disease' => ['required_with:health_history', 'string', 'max:255'],
             'health_history.*.date_diagnosed' => ['required_with:health_history', 'date'],
             'health_history.*.treatment' => ['nullable', 'string', 'max:255'],
