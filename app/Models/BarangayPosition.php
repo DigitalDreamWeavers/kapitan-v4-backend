@@ -31,18 +31,10 @@ class BarangayPosition extends Model
     public function toArray()
     {
         $arr = [
+            'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description
         ];
-
-        if (
-            request()->has('admin-barangay-options') ||
-            request()->has('admin-barangays-related') ||
-            request()->has('my-barangay-options') ||
-            request()->has('my-barangay-related')
-        ):
-            $arr['id'] = $this->id;
-        endif;
 
         return $arr;
     }

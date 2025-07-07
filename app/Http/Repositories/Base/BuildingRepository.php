@@ -120,9 +120,10 @@ class BuildingRepository
         return rtrim(strtoupper($address), ', ');
     }
 
+
     private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
     {
-        $photoPath = null;
+        $photoPath = $existingPhotoPath;
 
         if ($uploadedFile) {
 
