@@ -19,25 +19,15 @@ class UserRepository
             'password' => Hash::make($request['password']),
         ])->assignRole($request['role']);
 
-        $photoPath = null;
-        if ($request->hasFile('photo')) {
-            $photo = $request['photo'];
-            $fileName = randomFileName();
-            $filePath = randomFilePath('account/photo', $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
         Profile::create([
             'user_id' => $user->id,
             'first_name' => strtoupper($request['first_name']),
             'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
             'last_name' => strtoupper($request['last_name']),
-            'photo' => $photoPath,
+            'photo' => $this->storeAndGetImgUrl(
+                $request->file('photo'),
+                'account/photo'
+            ),
             'barangay_profile_id' => tenant('id'),
         ]);
 
@@ -62,16 +52,38 @@ class UserRepository
 
         $user->assignRole($request['role']);
 
-        $photoPath = null;
-        if ($request->hasFile('photo')) {
-            // Delete old photo if exists
-            if ($user->profile && $user->profile->photo) {
-                $this->deleteFile($user->profile->photo);
+        $user->profile->update([
+            'first_name' => strtoupper($request['first_name']),
+            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
+            'last_name' => strtoupper($request['last_name']),
+            'photo' => $this->storeAndGetImgUrl(
+                $request->file('photo'),
+                'account/photo',
+                $user->profile->photo
+            ),
+            'updated_by' => auth()->user()->id,
+        ]);
+
+        return response()->json([
+            'message' => 'User updated successfully',
+            'user' => $user->load('profile'),
+        ]);
+    }
+
+    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
+    {
+        $photoPath = $existingPhotoPath;
+
+        if ($uploadedFile) {
+
+            if ($existingPhotoPath) {
+                // Delete old photo if exists
+                $this->deleteFile($existingPhotoPath);
             }
 
-            $photo = $request['photo'];
+            $photo = $uploadedFile;
             $fileName = randomFileName();
-            $filePath = randomFilePath('account/photo', $fileName);
+            $filePath = randomFilePath($path, $fileName);
 
             $photoPath = $this->saveFile(
                 $filePath,
@@ -80,18 +92,7 @@ class UserRepository
             );
         }
 
-        $user->profile->update([
-            'first_name' => strtoupper($request['first_name']),
-            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
-            'last_name' => strtoupper($request['last_name']),
-            'photo' => $photoPath,
-            'updated_by' => auth()->user()->id,
-        ]);
-
-        return response()->json([
-            'message' => 'User updated successfully',
-            'user' => $user->load('profile'),
-        ]);
+        return $photoPath;
     }
 
     public function delete(User $user)

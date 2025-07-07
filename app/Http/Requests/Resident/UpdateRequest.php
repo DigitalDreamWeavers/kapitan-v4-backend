@@ -91,6 +91,11 @@ class UpdateRequest extends FormRequest
             'government_ids.voters_no.no' => ['nullable', 'string', 'max:50'],
             'government_ids.voters_no.expiry_date' => ['nullable', 'string', 'max:50'],
 
+            'government_ids.pwd_id.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.pwd_id.expiry_date' => ['nullable', 'string', 'max:50'],
+
+            'government_ids.senior_citizen_id.no' => ['nullable', 'string', 'max:50'],
+
             'government_ids.precinct_no' => ['nullable', 'string', 'max:50'],
 
             // barangay positions

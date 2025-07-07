@@ -188,7 +188,7 @@ class ResidentRepository
 
     private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
     {
-        $photoPath = null;
+        $photoPath = $existingPhotoPath;
 
         if ($uploadedFile) {
 
@@ -408,6 +408,9 @@ class ResidentRepository
                     'tin_expiration' => $resident->information->government_ids['tin_no']['expiry_date'] ?? null,
                     'voter_no' => $resident->information->government_ids['voters_no']['no'] ?? null,
                     'voter_no_expiration' => $resident->information->government_ids['voters_no']['expiry_date'] ?? null,
+                    'pwd_id' => $resident->information->government_ids['pwd_id']['no'] ?? null,
+                    'pwd_id_expiration' => $resident->information->government_ids['pwd_id']['expiry_date'] ?? null,
+                    'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id']['no'] ?? null,
                 ],
                 'barangay' => [
                     'position' => $resident->information->barangay_position['position'] ?? null,

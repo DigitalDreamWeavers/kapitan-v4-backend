@@ -6,7 +6,9 @@ use App\Http\Repositories\Base\BarangayOfficialRepository;
 use App\Http\Repositories\Base\BarangayProfileRepository;
 use App\Http\Requests\BarangayOfficial\StoreRequest;
 use App\Http\Requests\BarangayOfficial\UpdateRequest;
+use App\Http\Resources\BarangayOfficial\ListResource;
 use App\Models\BarangayOfficial;
+use App\Models\BarangayPosition;
 use App\Models\BarangayProfile;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -23,8 +25,8 @@ class BarangayOfficialController extends Controller
     public function index(Request $request)
     {
         $barangayProfile = BarangayProfile::first();
-        $startDate = $request->get('start_term', Carbon::now()->startOfYear()->toDateString());
-        $endDate = $request->get('end_term', Carbon::now()->copy()->startOfYear()->addYears(3)->toDateString());
+        $startDate = $request->get('startTerm', Carbon::now()->startOfYear()->toDateString());
+        $endDate = $request->get('endTerm');
 
         $officials = $barangayProfile->officials()
             ->when($request->has('search'), function ($query) use ($request) {
@@ -33,17 +35,15 @@ class BarangayOfficialController extends Controller
                 'start_term',
                 '>=',
                 $startDate
-            )->where(
-                'end_term',
-                '<=',
-                $endDate
-            )
+            )->when($endDate, function ($query) use ($endDate) {
+                $query->where('end_term', '<=', $endDate);
+            })
             ->with(['position'])
             ->orderBy('start_term', 'desc')
             ->orderBy('order_no')
             ->paginate(10);
 
-        return $officials;
+        return ListResource::collection($officials);
     }
 
     public function store(StoreRequest $request)
@@ -97,5 +97,18 @@ class BarangayOfficialController extends Controller
         return response()->json([
             'message' => 'Barangay official deleted successfully',
         ]);
+    }
+
+    public function positions()
+    {
+        $positions = BarangayPosition::all();
+
+        if ($positions->isEmpty()) {
+            return response()->json([
+                'message' => 'No positions found',
+            ], 404);
+        }
+
+        return response()->json($positions);
     }
 }
