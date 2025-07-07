@@ -61,7 +61,7 @@ class Profile extends Model
             'middle_name' => $this->middle_name,
             'last_name' => $this->last_name,
             'full_name' => $this->fullName(),
-            'photo' => $this->photo,
+            'photo' => $this->photo ? asset('/storage/' . $this->photo) : null,
         ];
     }
 }

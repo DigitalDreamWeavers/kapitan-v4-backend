@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::table('residents_information', function (Blueprint $table) {
             $table->renameColumn('barangay_positions', 'barangay_position');
             $table->longText('skills')->nullable()->change();
-            $table->boolean('is_voter')->default(false)->after('is_household');
         });
     }
 
