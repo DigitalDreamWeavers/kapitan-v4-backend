@@ -20,6 +20,7 @@ class EstablishmentRepository
             'barangay_purok_id' => $request['purok'],
             'barangay_street_id' => $request['street'],
             'house_number' => strtoupper($request['house_number']),
+            'barangay_business_type_id' => $request['type'],
             'address' => $this->getAddress(
                 $request['purok'],
                 $request['street'],
@@ -55,6 +56,7 @@ class EstablishmentRepository
             'barangay_purok_id' => $request['purok'],
             'barangay_street_id' => $request['street'],
             'house_number' => strtoupper($request['house_number']),
+            'barangay_business_type_id' => $request['type'],
             'address' => $this->getAddress(
                 $request['purok'],
                 $request['street'],

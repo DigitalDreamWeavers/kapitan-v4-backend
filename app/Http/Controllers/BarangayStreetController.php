@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\Street\ListResource;
 use Illuminate\Http\Request;
 use App\Models\BarangayStreet;
 use App\Http\Repositories\Base\BarangayStreetRepository;
@@ -24,7 +25,7 @@ class BarangayStreetController extends Controller
             }
         )->get();
 
-        return response()->json($streets);
+        return ListResource::collection($streets);
     }
 
     public function store(Request $request)

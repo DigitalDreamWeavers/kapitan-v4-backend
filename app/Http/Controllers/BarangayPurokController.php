@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BusinessType\ListResource;
 use Illuminate\Http\Request;
 use App\Models\BarangayPurok;
 use App\Http\Repositories\Base\BarangayPurokRepository;
@@ -23,7 +24,7 @@ class BarangayPurokController extends Controller
             }
         )->get();
 
-        return response()->json($puroks);
+        return ListResource::collection($puroks);
     }
 
     public function store(Request $request)
