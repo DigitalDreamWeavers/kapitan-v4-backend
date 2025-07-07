@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BusinessType\ListResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\BarangayBusinessType;
@@ -24,7 +25,7 @@ class BarangayBusinessTypeController extends Controller
             $businessTypes->where('name', 'like', '%' . $request->input('search') . '%');
         }
 
-        return response()->json($businessTypes->paginate(10));
+        return ListResource::collection($businessTypes->get());
     }
 
     public function store(Request $request)

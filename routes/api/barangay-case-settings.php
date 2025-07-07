@@ -9,4 +9,7 @@ Route::group([
 ], function () {
     Route::get('/', [BarangayCaseSettingController::class, 'index']);
     Route::post('/', [BarangayCaseSettingController::class, 'update']);
+    Route::get('/officials', [BarangayCaseSettingController::class, 'officials']);
+    Route::get('/case-members', [BarangayCaseSettingController::class, 'caseMembers']);
+    Route::get('/case-officers', [BarangayCaseSettingController::class, 'caseOfficers']);
 });

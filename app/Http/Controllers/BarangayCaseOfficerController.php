@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BarangayCaseOfficer\ListResource;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,7 +26,7 @@ class BarangayCaseOfficerController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         });
 
-        return $barangayCaseOfficers->get();
+        return ListResource::collection($barangayCaseOfficers->get());
     }
 
     public function show($tenant, $id)
