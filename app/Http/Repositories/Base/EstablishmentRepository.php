@@ -6,6 +6,7 @@ use App\FileStorage;
 use App\Models\BarangayPurok;
 use App\Models\Establishment;
 use App\Models\BarangayStreet;
+use Carbon\Carbon;
 
 class EstablishmentRepository
 {
@@ -20,7 +21,6 @@ class EstablishmentRepository
             'barangay_purok_id' => $request['purok'],
             'barangay_street_id' => $request['street'],
             'house_number' => strtoupper($request['house_number']),
-            'barangay_business_type_id' => $request['type'],
             'address' => $this->getAddress(
                 $request['purok'],
                 $request['street'],
@@ -56,7 +56,6 @@ class EstablishmentRepository
             'barangay_purok_id' => $request['purok'],
             'barangay_street_id' => $request['street'],
             'house_number' => strtoupper($request['house_number']),
-            'barangay_business_type_id' => $request['type'],
             'address' => $this->getAddress(
                 $request['purok'],
                 $request['street'],
@@ -140,5 +139,75 @@ class EstablishmentRepository
         }
 
         return $photoPath;
+    }
+
+    public function edit($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $establishment->id,
+            'name' => $establishment->name,
+            'purok' => $establishment->barangay_purok_id,
+            'street' => $establishment->barangay_street_id,
+            'type' => $establishment->type,
+            'contact_no' => $establishment->contact_no,
+            'house_number' => $establishment->house_number,
+            'email' => $establishment->email,
+            'owner_name' => $establishment->owner_name,
+            'owner_contact_no' => $establishment->owner_contact_no,
+            'owner_email' => $establishment->owner_email,
+            'owner_address' => $establishment->owner_address,
+            'owner_photo' => $establishment->owner_photo ? asset($establishment->owner_photo) : null,
+        ]);
+    }
+
+    public function basicInfo($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $establishment->id,
+            'name' => $establishment->name,
+            'owner_name' => $establishment->owner_name,
+            'address' => $establishment->address,
+            'photo' => $establishment->owner_photo ? asset($establishment->owner_photo) : null,
+            'created_at' => $establishment->created_at
+                ? Carbon::parse($establishment->created_at)->format('F, d Y')
+                : null,
+        ]);
+    }
+
+    public function businessInfo($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $establishment->id,
+            'name' => $establishment->name,
+            'type' => $establishment->type,
+            'contact_no' => $establishment->contact_no,
+            'email' => $establishment->email,
+            'purok' => $establishment->purok ? $establishment->purok->name : null,
+            'street' => $establishment->street ? $establishment->street->name : null,
+            'address' => $establishment->address,
+
+            'owner_name' => $establishment->owner_name,
+            'owner_contact_no' => $establishment->owner_contact_no,
+            'owner_email' => $establishment->owner_email,
+            'owner_address' => $establishment->owner_address,
+        ]);
     }
 }
