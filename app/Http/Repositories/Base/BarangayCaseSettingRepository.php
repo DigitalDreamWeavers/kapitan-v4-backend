@@ -14,11 +14,6 @@ class BarangayCaseSettingRepository
 
         $setting->update([
             'case_prefix' => strtoupper($request['case_prefix']),
-            'header_border' => $this->storeAndGetImgUrl(
-                $request['header_border'],
-                'case/border',
-                $setting->header_border
-            ),
             'punong_barangay_name' => $request['punong_barangay_name'] ? strtoupper($request['punong_barangay_name']) : null,
             'punong_barangay_position' => $request['punong_barangay_position'] ? strtoupper($request['punong_barangay_position']) : null,
             'barangay_secretary_name' => $request['barangay_secretary_name'] ? strtoupper($request['barangay_secretary_name']) : null,
@@ -48,9 +43,27 @@ class BarangayCaseSettingRepository
         ]);
     }
 
+    public function updateHeaderBorder($request)
+    {
+        $setting = BarangayCaseSetting::first();
+
+        $setting->update([
+            'header_border' => $this->storeAndGetImgUrl(
+                $request['header_border'],
+                'case/border',
+                $setting->header_border
+            ),
+        ]);
+
+        return response()->json([
+            'message' => 'Barangay case header border updated successfully',
+            'setting' => $setting
+        ]);
+    }
+
     private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
     {
-        $photoPath = null;
+        $photoPath = $existingPhotoPath;
 
         if ($uploadedFile) {
 

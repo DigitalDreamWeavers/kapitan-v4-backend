@@ -48,6 +48,34 @@ class BarangayCaseSettingController extends Controller
         }
     }
 
+    public function updateHeaderBorder(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+
+            $request->validate([
+                'header_border' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            ]);
+
+
+            $response = $this->barangayCaseSettingRepository->updateHeaderBorder($request);
+
+            DB::commit();
+
+            return response()->json($response);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            DB::rollBack();
+            return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors()], 422);
+        } catch (\Exception $e) {
+             DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update header border',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function officials(Request $request)
     {
         $officials = BarangayOfficial::all();
