@@ -245,6 +245,12 @@ class Resident extends Model
         return $this->belongsTo(User::class, 'updated_by');
     }
 
+    public function pets()
+    {
+        return $this->hasMany(Pet::class);
+    }
+
+
     public function fullName($format = 'L, F S M')
     {
         switch ($format):
@@ -293,6 +299,7 @@ class Resident extends Model
 
         return $count;
     }
+
 
     public function toArray()
     {

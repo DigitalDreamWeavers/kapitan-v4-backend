@@ -47,6 +47,7 @@ class StoreRequest extends FormRequest
             'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'house_number' => ['nullable', 'string', 'max:50'],
+            'is_voter' => ['nullable', 'integer'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
 

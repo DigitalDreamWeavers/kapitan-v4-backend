@@ -22,10 +22,8 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'resident/photo'
-            ),
+            'is_voter' => $request['is_voter'],
+            'photo' => $this->saveFileAndPhoto("residents/photos/", $request),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -48,18 +46,9 @@ class ResidentRepository
             'latitude' => $request['latitude'],
             'longitude' => $request['longitude'],
             'civil_status' => $request['civil_status'],
-            'left_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('left_thumbmark'),
-                'resident/thumbmark/left'
-            ),
-            'right_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('right_thumbmark'),
-                'resident/thumbmark/right'
-            ),
-            'signature' => $this->storeAndGetImgUrl(
-                $request->file('signature'),
-                'resident/signature'
-            ),
+            'left_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/left/", $request, 'left_thumbmark'),
+            'right_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/right/", $request, 'right_thumbmark'),
+            'signature' => $this->saveFileAndPhoto("rresident/signature/", $request, 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -94,11 +83,7 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'resident/photo',
-                $resident->photo
-            ),
+            'photo' =>  $this->updateFileAndPhoto($request, $resident->photo, "residents/pets/photos/"),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -121,21 +106,9 @@ class ResidentRepository
             'latitude' => $request['latitude'],
             'longitude' => $request['longitude'],
             'civil_status' => $request['civil_status'],
-            'left_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('left_thumbmark'),
-                'resident/thumbmark/left',
-                $resident->information->left_thumbmark
-            ),
-            'right_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('right_thumbmark'),
-                'resident/thumbmark/right',
-                $resident->information->right_thumbmark
-            ),
-            'signature' => $this->storeAndGetImgUrl(
-                $request->file('signature'),
-                'resident/signature',
-                $resident->information->signature
-            ),
+            'left_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->left_thumbmark,  'resident/thumbmark/left', 'left_thumbmark'),
+            'right_thumbmark' =>  $this->updateFileAndPhoto($request, $resident->information->right_thumbmark,  'resident/thumbmark/right', 'right_thumbmark'),
+            'signature' => $this->updateFileAndPhoto($request, $resident->information->signature,  'resident/signature', 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -186,7 +159,7 @@ class ResidentRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
+    private function storeAndGetImgUrl($barangay_id, $uploadedFile, $path, $existingPhotoPath = null)
     {
         $photoPath = $existingPhotoPath;
 
@@ -202,6 +175,7 @@ class ResidentRepository
             $filePath = randomFilePath($path, $fileName);
 
             $photoPath = $this->saveFile(
+                $barangay_id,
                 $filePath,
                 $photo,
                 true
