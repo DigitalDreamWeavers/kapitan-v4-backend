@@ -29,4 +29,8 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
 
     //Generating reports
     Route::post('residents/generate-reports', GenerateReports::class);
+
+
+    //test sms
+    Route::post('residents/sms', [ResidentController::class, 'sendBarangaySms']);
 });
