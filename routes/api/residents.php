@@ -21,6 +21,9 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
             Route::post('/pets/{pet}', [PetController::class, 'update']);
         });
 
+        //Generating reports
+        Route::post('/generate-reports', GenerateReports::class);
+
         //resident details
         Route::get('/{id}/personal-info', [ResidentController::class, 'personalInfo']);
         Route::get('/{id}/basic-info', [ResidentController::class, 'basicInfo']);
@@ -33,7 +36,5 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::post('/check', [ResidentController::class, 'checkExistingResident']);
         Route::get('/activities/{id}', [ResidentController::class, 'activities']);
         Route::post('/{id}', [ResidentController::class, 'update']);
-
-    //Generating reports
-    Route::post('residents/generate-reports', GenerateReports::class);
+    });
 });
