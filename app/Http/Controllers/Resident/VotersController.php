@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers\Resident;
 
+use App\Models\Resident;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Resident\VotersRequest;
-use App\Models\Resident;
 
 
 class VotersController extends Controller
@@ -14,16 +15,33 @@ class VotersController extends Controller
      */
     public function __invoke(VotersRequest $request)
     {
-        $req = $request->validated();
+        DB::beginTransaction();
+        try {
+            $req = $request->validated();
 
-        $resident = Resident::find($req->id);
-        if (!$resident) {
+            $resident = Resident::find($req['id']);
+            if (!$resident) {
+                return response()->json([
+                    'message' => 'Resident not found',
+                ], 404);
+            }
+
+            if ($resident->is_voter) {
+                return response()->json([
+                    'message' => 'Resident is already a voter',
+                ], 400);
+            }
+
+            $response = $resident->update(['is_voter' => 1]);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json([
-                'message' => 'Resident not found',
-            ], 404);
+                'message' => 'Error occurred while marking resident as voter: ' . $e->getMessage(),
+            ], 500);
         }
-
-        $response = $resident->update(['is_voter' => $req->is_voter]);
-        return $response;
     }
 }

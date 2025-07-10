@@ -61,7 +61,7 @@ class BarangayCaseSetting extends Model
     {
         $arr = [
             'case_prefix' => $this->case_prefix,
-            'header_border' => $this->header_border ? asset('/storage/' . $this->header_border) : null, 
+            'header_border' => $this->header_border ? getDOAsset($this->header_border) : null,
             'punong_barangay_name' => $this->punong_barangay_name,
             'punong_barangay_position' => $this->punong_barangay_position,
             'barangay_secretary_name' => $this->barangay_secretary_name,

@@ -26,6 +26,7 @@ class UpdateRequest extends FormRequest
             'government_ids' => json_decode($this->input('government_ids'), true),
             'work_experiences' => json_decode($this->input('work_experiences'), true),
             'educational_attainment' => json_decode($this->input('educational_attainment'), true),
+            'organizations' => json_decode($this->input('organizations'), true),
         ]);
     }
 
@@ -46,7 +47,7 @@ class UpdateRequest extends FormRequest
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
-            'is_voter' => ['nullable', 'integer'],
+            'is_voter' => ['nullable', 'boolean'],
             'house_number' => ['nullable', 'string', 'max:50'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
@@ -68,6 +69,12 @@ class UpdateRequest extends FormRequest
             'organ_donor' => ['nullable', 'in:YES,NO'],
             'skills' => ['nullable', 'string'],
             'health_history' => ['nullable', 'string'],
+            'other_remarks' => ['nullable', 'string'],
+
+            // organizations
+            'organizations' => ['nullable', 'array'], // { 'name', 'selected' }
+            'organizations.*.name' => ['required_with:organizations', 'string', 'max:255'],
+            'organizations.*.selected' => ['required_with:organizations', 'boolean'],
 
             // Eligibility
             'eligibilities' => ['nullable', 'array'], // { 'name', 'date_taken' }
@@ -95,7 +102,7 @@ class UpdateRequest extends FormRequest
             'government_ids.pwd_id.no' => ['nullable', 'string', 'max:50'],
             'government_ids.pwd_id.expiry_date' => ['nullable', 'string', 'max:50'],
 
-            'government_ids.senior_citizen_id.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.senior_citizen_id' => ['nullable', 'string', 'max:50'],
 
             'government_ids.precinct_no' => ['nullable', 'string', 'max:50'],
 

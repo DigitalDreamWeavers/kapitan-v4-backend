@@ -22,8 +22,7 @@ class VotersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => 'required',
-            'is_voter' => ['required', 'integer']
+            'id' => 'required'
         ];
     }
 }

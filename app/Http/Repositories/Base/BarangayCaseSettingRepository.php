@@ -48,10 +48,11 @@ class BarangayCaseSettingRepository
         $setting = BarangayCaseSetting::first();
 
         $setting->update([
-            'header_border' => $this->storeAndGetImgUrl(
-                $request['header_border'],
+            'header_border' => $this->updateFileAndPhoto(
+                $request,
+                $setting->header_border,
                 'case/border',
-                $setting->header_border
+                'header_border'
             ),
         ]);
 
@@ -59,30 +60,5 @@ class BarangayCaseSettingRepository
             'message' => 'Barangay case header border updated successfully',
             'setting' => $setting
         ]);
-    }
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
     }
 }

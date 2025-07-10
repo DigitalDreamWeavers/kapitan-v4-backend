@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Province extends Model
 {
-    protected $connection = 'pulitikadb';
-    // protected $connection = 'pulitikaph';
+    // protected $connection = 'pulitikadb';
+    protected $connection = 'pulitikaph';
 
     protected $fillable = [
         'psgc_code',

@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('pets', function (Blueprint $table) {
             $table->id();
 
-            $table->string('full_name', 100);
+            $table->string('name', 100);
             $table->string('photo', 100)->nullable();
             $table->date('date_of_birth')->nullable();
-            $table->string('type', 20);
-            $table->string('gender', 20)->nullable();
+            $table->tinyInteger('type'); // 1. dog, 2. cat, 3. bird, 4. fish, 5. other
+            $table->tinyInteger('gender')->nullable(); // 1. male, 2. female
             $table->unsignedBigInteger('resident_id');
             $table->foreign('resident_id')->references('id')->on('residents')->onDelete('cascade');
             $table->timestamps();
