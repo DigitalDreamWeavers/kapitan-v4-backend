@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Barangay extends Model
 {
-    protected $connection = 'pulitikadb';
-    // protected $connection = 'pulitikaph';
+    // protected $connection = 'pulitikadb';
+    protected $connection = 'pulitikaph';
 
     public $searchFields = [
         'name' => ':name',

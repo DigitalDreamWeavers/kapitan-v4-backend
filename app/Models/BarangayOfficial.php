@@ -85,10 +85,10 @@ class BarangayOfficial extends Model
             'start_term' => $this->start_term,
             'end_term' => $this->end_term,
             'photo' => $this->photo
-                ? asset('/storage/' . $this->photo)
+                ? getDOAsset($this->photo)
                 : null,
             'signature' => $this->signature
-                ? asset('/storage/' . $this->signature)
+                ? getDOAsset($this->signature)
                 : null,
             'committees' => $this->committees,
             'order_no' => $this->order_no,

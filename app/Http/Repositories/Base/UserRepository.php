@@ -24,10 +24,7 @@ class UserRepository
             'first_name' => strtoupper($request['first_name']),
             'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
             'last_name' => strtoupper($request['last_name']),
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'account/photo'
-            ),
+            'photo' => $this->saveFileAndPhoto('account/photo', $request),
             'barangay_profile_id' => tenant('id'),
         ]);
 
@@ -56,10 +53,10 @@ class UserRepository
             'first_name' => strtoupper($request['first_name']),
             'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
             'last_name' => strtoupper($request['last_name']),
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'account/photo',
-                $user->profile->photo
+            'photo' => $this->updateFileAndPhoto(
+                $request,
+                $user->profile->photo,
+                'account/photo'
             ),
             'updated_by' => auth()->user()->id,
         ]);
@@ -68,31 +65,6 @@ class UserRepository
             'message' => 'User updated successfully',
             'user' => $user->load('profile'),
         ]);
-    }
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
     }
 
     public function delete(User $user)

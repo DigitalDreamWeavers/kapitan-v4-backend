@@ -17,7 +17,7 @@ class DashboardResource extends JsonResource
         return [
             'id' => $this->id,
             'full_name' => $this->fullName(),
-            'photo' => $this->photo ? asset('storage/' . $this->photo) : null,
+            'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'age' => $this->age(),
             'created_at' => $this->created_at->diffForHumans(),
             'created_by' => $this->createdBy ? [

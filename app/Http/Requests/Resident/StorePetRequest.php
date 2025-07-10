@@ -22,13 +22,11 @@ class StorePetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'full_name' => 'required|string|max:100',
+            'name' => 'required|string|max:100',
             'photo' => 'nullable',
             'date_of_birth' => 'nullable',
-            'gender' => 'sometimes|required|in:Male,Female',
-            'type' => 'required|string|max:20',
-            'resident_id' => 'required|exists:residents,id',
-
+            'type' => 'required|in:1,2,3,4,5',
+            'gender' => 'nullable|in:1,2',
         ];
     }
 }

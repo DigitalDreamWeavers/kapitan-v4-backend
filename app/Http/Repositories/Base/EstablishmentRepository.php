@@ -34,9 +34,10 @@ class EstablishmentRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request->file('owner_photo'),
-                'establishment/owner'
+            'owner_photo' => $this->saveFileAndPhoto(
+                'establishment/owner',
+                $request,
+                'owner_photo'
             ),
             'created_by' => auth()->user()->id,
         ]);
@@ -69,10 +70,11 @@ class EstablishmentRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request->file('owner_photo'),
+            'owner_photo' => $this->updateFileAndPhoto(
+                $request,
+                $establishment->owner_photo,
                 'establishment/owner',
-                $establishment->owner_photo
+                'owner_photo'
             ),
             'created_by' => auth()->user()->id,
         ]);
@@ -115,32 +117,6 @@ class EstablishmentRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function edit($id)
     {
         $establishment = Establishment::find($id);
@@ -162,7 +138,7 @@ class EstablishmentRepository
             'owner_contact_no' => $establishment->owner_contact_no,
             'owner_email' => $establishment->owner_email,
             'owner_address' => $establishment->owner_address,
-            'owner_photo' => $establishment->owner_photo ? asset($establishment->owner_photo) : null,
+            'owner_photo' => $establishment->owner_photo ? getDOAsset($establishment->owner_photo) : null,
         ]);
     }
 
@@ -179,7 +155,7 @@ class EstablishmentRepository
             'name' => $establishment->name,
             'owner_name' => $establishment->owner_name,
             'address' => $establishment->address,
-            'photo' => $establishment->owner_photo ? asset($establishment->owner_photo) : null,
+            'photo' => $establishment->owner_photo ? getDOAsset($establishment->owner_photo) : null,
             'created_at' => $establishment->created_at
                 ? Carbon::parse($establishment->created_at)->format('F, d Y')
                 : null,

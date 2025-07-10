@@ -22,8 +22,8 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'is_voter' => $request['is_voter'],
-            'photo' => $this->saveFileAndPhoto("residents/photos/", $request),
+            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
+            'photo' => $this->saveFileAndPhoto("resident/photo/", $request),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -48,7 +48,7 @@ class ResidentRepository
             'civil_status' => $request['civil_status'],
             'left_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/left/", $request, 'left_thumbmark'),
             'right_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/right/", $request, 'right_thumbmark'),
-            'signature' => $this->saveFileAndPhoto("rresident/signature/", $request, 'signature'),
+            'signature' => $this->saveFileAndPhoto("resident/signature/", $request, 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -56,6 +56,8 @@ class ResidentRepository
             'blood_type' => strtoupper($request['blood_type']),
             'pending' => strtoupper($request['pending']),
             'organ_donor' => strtoupper($request['organ_donor']),
+            'other_remarks' => $request['other_remarks'],
+            'organizations' => $request['organizations'] ? $request['organizations'] : null,
             'eligibilities' => $request['eligibilities'] ? $request['eligibilities'] : null,
             'skills' => $request['skills'] ? $request['skills'] : null,
             'health_history' => $request['health_history'] ? $request['health_history'] : null,
@@ -83,7 +85,7 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'photo' =>  $this->updateFileAndPhoto($request, $resident->photo, "residents/pets/photos/"),
+            'photo' => $this->updateFileAndPhoto($request, $resident->photo, "resident/photo/"),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -97,6 +99,7 @@ class ResidentRepository
             'barangay_id' => tenant('barangay_id'),
             'city_id' => tenant('city_id'),
             'province_id' => tenant('province_id'),
+            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
             'updated_by' => auth()->user()->id,
         ]);
 
@@ -106,9 +109,9 @@ class ResidentRepository
             'latitude' => $request['latitude'],
             'longitude' => $request['longitude'],
             'civil_status' => $request['civil_status'],
-            'left_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->left_thumbmark,  'resident/thumbmark/left', 'left_thumbmark'),
-            'right_thumbmark' =>  $this->updateFileAndPhoto($request, $resident->information->right_thumbmark,  'resident/thumbmark/right', 'right_thumbmark'),
-            'signature' => $this->updateFileAndPhoto($request, $resident->information->signature,  'resident/signature', 'signature'),
+            'left_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->left_thumbmark, 'resident/thumbmark/left/', 'left_thumbmark'),
+            'right_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->right_thumbmark, 'resident/thumbmark/right/', 'right_thumbmark'),
+            'signature' => $this->updateFileAndPhoto($request, $resident->information->signature, 'resident/signature/', 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -116,6 +119,8 @@ class ResidentRepository
             'blood_type' => strtoupper($request['blood_type']),
             'pending' => strtoupper($request['pending']),
             'organ_donor' => strtoupper($request['organ_donor']),
+            'other_remarks' => $request['other_remarks'],
+            'organizations' => $request['organizations'] ? $request['organizations'] : null,
             'eligibilities' => $request['eligibilities'] ? $request['eligibilities'] : null,
             'skills' => $request['skills'] ? $request['skills'] : null,
             'health_history' => $request['health_history'] ? $request['health_history'] : null,
@@ -159,32 +164,6 @@ class ResidentRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-    private function storeAndGetImgUrl($barangay_id, $uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $barangay_id,
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function generateCode()
     {
         $count = Resident::where('barangay_id', tenant()->barangay_id)->withTrashed()->count();
@@ -204,7 +183,7 @@ class ResidentRepository
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'age' => $resident->age(),
             'full_name' => $resident->fullName(),
-            'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
+            'photo' => $resident->photo ? getDOAsset($resident->photo) : null,
             'barangay' => $resident->barangay->name,
             'city' => $resident->city->name,
             'province' => $resident->province->name,
@@ -231,8 +210,8 @@ class ResidentRepository
                     'latitude' => $resident->information->latitude,
                     'longitude' => $resident->information->longitude
                 ],
-                'purok' => $resident->barangayPurok ? $resident->barangayPurok->name : null,
-                'street' => $resident->barangayStreet ? $resident->barangayStreet->name : null,
+                'purok' => $resident->barangay_purok_id ? $resident->purok->name : null,
+                'street' => $resident->barangay_street_id ? $resident->street->name : null,
                 'resident_type' => $resident->information->resident_type
             ],
             'date_of_birth' => $resident->date_of_birth ? Carbon::parse($resident->date_of_birth)->format('Y-m-d') : null,
@@ -318,11 +297,11 @@ class ResidentRepository
                 'last_name' => $resident->last_name,
                 'suffix' => $resident->suffix,
                 'contact_no' => $resident->contact_no,
-                'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
+                'photo' => $resident->photo ? getDOAsset($resident->photo) : null,
                 'date_of_birth' => $resident->date_of_birth ? Carbon::parse($resident->date_of_birth)->format('Y-m-d') : null,
                 'place_of_birth' => $resident->information->place_of_birth,
                 'is_house_hold' => $resident->information->is_household ? 1 : 0,
-                'civilStatus' => $resident->information->civil_status,
+                'civil_status' => $resident->information->civil_status,
             ],
             "other_information" => [
                 'current_employment_status' => null,
@@ -334,14 +313,15 @@ class ResidentRepository
                 'is_organ_donor' => $resident->information->organ_donor,
                 'health_history' => $resident->information->health_history,
                 'skills' => $resident->information->skills,
-                'other_remarks' => null,
+                'other_remarks' => $resident->information->other_remarks,
+                'sector_orgs' => $resident->information->organizations ? $resident->information->organizations : null,
             ],
             "current_address" => [
                 'province' => $resident->province->name,
                 'city' => $resident->city->name,
                 'barangay' => $resident->barangay->name,
-                'purok_sitio' => $resident->barangay_purok_id ? $resident->purok->name : null,
-                'street' => $resident->barangay_street_id ? $resident->street->name : null,
+                'purok_sitio' => $resident->barangay_purok_id,
+                'street' => $resident->barangay_street_id,
                 'house_no' => $resident->house_number,
                 'resident_type' => $resident->information->resident_type,
                 'map' => [
@@ -384,7 +364,7 @@ class ResidentRepository
                     'voter_no_expiration' => $resident->information->government_ids['voters_no']['expiry_date'] ?? null,
                     'pwd_id' => $resident->information->government_ids['pwd_id']['no'] ?? null,
                     'pwd_id_expiration' => $resident->information->government_ids['pwd_id']['expiry_date'] ?? null,
-                    'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id']['no'] ?? null,
+                    'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id'] ?? null,
                 ],
                 'barangay' => [
                     'position' => $resident->information->barangay_position['position'] ?? null,
@@ -399,8 +379,8 @@ class ResidentRepository
                 'relationship' => $resident->information->emergency_contact['relationship'] ?? null,
             ],
             "thumbmark" => [
-                'left' => $resident->information->left_thumbmark ? asset('storage/' . $resident->information->left_thumbmark) : null,
-                'right' => $resident->information->right_thumbmark ? asset('storage/' . $resident->information->right_thumbmark) : null,
+                'left' => $resident->information->left_thumbmark ? getDOAsset($resident->information->left_thumbmark) : null,
+                'right' => $resident->information->right_thumbmark ? getDOAsset($resident->information->right_thumbmark) : null,
             ]
         ]);
     }

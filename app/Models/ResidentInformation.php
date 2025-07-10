@@ -26,6 +26,8 @@ class ResidentInformation extends Model
         'citizenship',
         'religion',
         'eligibilities',
+        'other_remarks',
+        'organizations',
         'blood_type',
         'health_history',
         'skills',
@@ -48,6 +50,7 @@ class ResidentInformation extends Model
         'emergency_contact' => 'json', // { 'name', 'address', 'contact_no', 'relationship' }
         'government_ids' => 'json', // { 'gsis_sss_no', 'philhealth_no', 'pagibig_no', 'tin_no', 'voters_no', 'precinct_no' }
         'eligibilities' => 'array', // { 'name', 'date_taken' }
+        'organizations' => 'array', // { 'name', 'selected' }
         'is_household' => 'boolean',
         'is_voter' => 'boolean',
     ];

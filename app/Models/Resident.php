@@ -33,11 +33,15 @@ class Resident extends Model
         'email',
         'house_number',
         'address',
+        'is_voter',
         'created_by',
         'updated_by',
         'deleted_by',
     ];
 
+    protected $casts = [
+        'is_voter' => 'boolean',
+    ];
 
     public $searchFields = [
         'firstName' => ':first_name',

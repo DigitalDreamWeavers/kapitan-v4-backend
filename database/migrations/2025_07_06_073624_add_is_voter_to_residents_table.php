@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('residents', function (Blueprint $table) {
-            $table->smallInteger('is_voter')->default(0);
+            $table->smallInteger('is_voter')->default(0)->after('date_of_birth');
         });
     }
 
