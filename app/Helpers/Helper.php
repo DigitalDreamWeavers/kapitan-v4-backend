@@ -2,8 +2,7 @@
 
 use Illuminate\Support\Str;
 
-if(!function_exists('randomString'))
-{
+if (!function_exists('randomString')) {
     function randomString($length = 10)
     {
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -16,22 +15,20 @@ if(!function_exists('randomString'))
     }
 }
 
-if(!function_exists('randomNumbers'))
-{
-    function randomNumbers($length = 10) 
+if (!function_exists('randomNumbers')) {
+    function randomNumbers($length = 10)
     {
-		$result = '';
-	
-		for($i = 1; $i <= $length; $i++) {
-			$result .= mt_rand(1, 9);
-		}
-	
-		return $result;
+        $result = '';
+
+        for ($i = 1; $i <= $length; $i++) {
+            $result .= mt_rand(1, 9);
+        }
+
+        return $result;
     }
 }
 
-if(!function_exists('customDateFormat'))
-{
+if (!function_exists('customDateFormat')) {
     function customDateFormat($date, $format = 'MMDDYY')
     {
         $exploded = explode('-', $date);
@@ -41,21 +38,21 @@ if(!function_exists('customDateFormat'))
         $month = $exploded[1];
 
         $day = $exploded[2];
-        
+
         $formattedDate = $date;
 
-        switch($format):
+        switch ($format):
 
             case 'MMDDYY':
 
                 $formattedDate = $month . $day . $year[2] . $year[3];
-            break;
+                break;
 
             case 'MMYYYY':
 
                 $formattedDate = $month . $year;
 
-            break;
+                break;
 
             default:
                 $year = $exploded[0];
@@ -65,7 +62,7 @@ if(!function_exists('customDateFormat'))
                 $day = $exploded[2];
 
                 $formattedDate = $month . $day . $year[2] . $year[3];
-            break;
+                break;
 
         endswitch;
 
@@ -73,8 +70,7 @@ if(!function_exists('customDateFormat'))
     }
 }
 
-if(!function_exists('generateFilename'))
-{
+if (!function_exists('generateFilename')) {
     function generateFilename($file, $folder)
     {
         $name = Str::random(16);
@@ -94,8 +90,7 @@ if(!function_exists('generateFilename'))
     }
 }
 
-if(!function_exists('randomFileName'))
-{
+if (!function_exists('randomFileName')) {
     function randomFileName($extensionName = '.jpg')
     {
         $fileName = Str::random(16);
@@ -106,8 +101,7 @@ if(!function_exists('randomFileName'))
     }
 }
 
-if(!function_exists('randomFilePath'))
-{
+if (!function_exists('randomFilePath')) {
     function randomFilePath($folder, $fileName)
     {
         $filePath = $folder . '/';
@@ -120,8 +114,7 @@ if(!function_exists('randomFilePath'))
     }
 }
 
-if(!function_exists('leadingZeros'))
-{
+if (!function_exists('leadingZeros')) {
     function leadingZeros($string, $strType = 's', $padChar = 0, $padLength = 4)
     {
         $format = "%{$padChar}{$padLength}{$strType}";
@@ -130,9 +123,8 @@ if(!function_exists('leadingZeros'))
     }
 }
 
-if(!function_exists('formPath'))
-{
-    function formPath($folderName, $name) 
+if (!function_exists('formPath')) {
+    function formPath($folderName, $name)
     {
         $path = $folderName;
         $path .= now()->format('Y') . '/';
@@ -144,9 +136,8 @@ if(!function_exists('formPath'))
     }
 }
 
-if(!function_exists('formDocumentTable'))
-{
-    function formDocumentTable($table) 
+if (!function_exists('formDocumentTable')) {
+    function formDocumentTable($table)
     {
         $fields = $table->fields;
         $values = $table->values;
@@ -156,7 +147,7 @@ if(!function_exists('formDocumentTable'))
         $html .= "<thead>";
         $html .= "<tr>";
 
-        foreach($fields as $key => $field):
+        foreach ($fields as $key => $field):
             $html .= "<th><small>{$field->label}</small></th>";
         endforeach;
 
@@ -164,15 +155,16 @@ if(!function_exists('formDocumentTable'))
         $html .= "</thead>";
         $html .= "<tbody>";
 
-        foreach($values as $value):
+        foreach ($values as $value):
 
             $html .= "<tr>";
 
-            foreach($fields as $key => $field):
+            foreach ($fields as $key => $field):
 
-                $html .= "<td><small>{$value->{$field->key}}</small></td>";
+                $html .= "<td><small>{$value->{$field->key} }</small></td>";
 
-                if ($key == count($fields)-1) $html .= "</tr>";
+                if ($key == count($fields) - 1)
+                    $html .= "</tr>";
 
             endforeach;
 
@@ -184,8 +176,7 @@ if(!function_exists('formDocumentTable'))
     }
 }
 
-if(!function_exists('formatMobileNumber'))
-{
+if (!function_exists('formatMobileNumber')) {
     function formatMobileNumber($mobile)
     {
         $trim = ltrim($mobile, '0');
@@ -194,34 +185,33 @@ if(!function_exists('formatMobileNumber'))
     }
 }
 
-if(!function_exists('readableFileSize'))
-{
-    function readableFileSize($bytes, $dec = 2) {
-        $size   = ['B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+if (!function_exists('readableFileSize')) {
+    function readableFileSize($bytes, $dec = 2)
+    {
+        $size = ['B', 'kB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
         $factor = floor((strlen($bytes) - 1) / 3);
 
         return sprintf("%.{$dec}f %s", $bytes / (1024 ** $factor), $size[$factor]);
-      }
+    }
 }
 
-if(!function_exists('computeMessageCreditCharge'))
-{
+if (!function_exists('computeMessageCreditCharge')) {
     function computeMessageCreditCharge($message, $chargePerSms, $maxChar = 159)
     {
         if (strlen($message) <= $maxChar):
             $smsCount = 1;
         else:
-            if ($maxChar <= 0) $maxChar = 159;
-            
+            if ($maxChar <= 0)
+                $maxChar = 159;
+
             $smsCount = round(strlen($message) / $maxChar);
         endif;
 
-        return $smsCount *  $chargePerSms;
+        return $smsCount * $chargePerSms;
     }
 }
 
-if(!function_exists('computeNoOfCredit'))
-{
+if (!function_exists('computeNoOfCredit')) {
     function computeNoOfCredit($message, $maxChar = 159)
     {
         if (strlen($message) <= $maxChar):
@@ -234,8 +224,7 @@ if(!function_exists('computeNoOfCredit'))
     }
 }
 
-if(!function_exists('mobileNumberValidator'))
-{
+if (!function_exists('mobileNumberValidator')) {
     function mobileNumberValidator($mobileNumber)
     {
         if (!$mobileNumber || $mobileNumber[0] != '0' || $mobileNumber[1] != '9' || strlen($mobileNumber) != 11)
@@ -245,17 +234,16 @@ if(!function_exists('mobileNumberValidator'))
     }
 }
 
-if(!function_exists('formSmsMessage'))
-{
+if (!function_exists('formSmsMessage')) {
     function formSmsMessage($message, $headerName, $footerName, $insertFooter)
     {
         $newMessage = $headerName
             ? $headerName . PHP_EOL
             : '';
-        
+
         $newMessage .= $message;
 
-        if($insertFooter):
+        if ($insertFooter):
             $newMessage .= PHP_EOL . PHP_EOL;
             $newMessage .= $footerName;
         endif;
@@ -264,13 +252,21 @@ if(!function_exists('formSmsMessage'))
     }
 }
 
-if(!function_exists('diafaanMobileNumber'))
-{
+if (!function_exists('diafaanMobileNumber')) {
     function diafaanMobileNumber($mobile)
     {
         $trim = ltrim($mobile, '0');
 
         return '+63' . $trim;
+    }
+}
+
+if (!function_exists('getDOAsset')) {
+    function getDOAsset($path)
+    {
+        $endpoint = env('DO_ENDPOINT');
+
+        return $endpoint . '/' . $path;
     }
 }
 

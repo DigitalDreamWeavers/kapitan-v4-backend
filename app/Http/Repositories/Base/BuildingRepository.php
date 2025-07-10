@@ -36,9 +36,10 @@ class BuildingRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request['owner_photo'],
-                'building/owner'
+            'owner_photo' => $this->saveFileAndPhoto(
+                'building/owner',
+                $request,
+                'owner_photo'
             ),
             'created_by' => auth()->user()->id,
         ]);
@@ -74,10 +75,11 @@ class BuildingRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request['owner_photo'],
+            'owner_photo' => $this->updateFileAndPhoto(
+                $request,
+                $building->owner_photo,
                 'building/owner',
-                $building->owner_photo
+                'owner_photo'
             ),
             'updated_by' => auth()->user()->id,
         ]);
@@ -121,32 +123,6 @@ class BuildingRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function edit($id)
     {
         $building = Building::find($id);
@@ -170,7 +146,7 @@ class BuildingRepository
             'owner_contact_no' => $building->owner_contact_no,
             'owner_email' => $building->owner_email,
             'owner_address' => $building->owner_address,
-            'owner_photo' => $building->owner_photo ? asset('/storage/' . $building->owner_photo) : null,
+            'owner_photo' => $building->owner_photo ? getDOAsset($building->owner_photo) : null,
         ]);
     }
 
@@ -184,7 +160,7 @@ class BuildingRepository
 
         return response()->json([
             'id' => $building->id,
-            'photo' => $building->owner_photo ? asset($building->owner_photo) : null,
+            'photo' => $building->owner_photo ? getDOAsset($building->owner_photo) : null,
             'name' => $building->owner_name,
             'address' => $building->address,
             'created_at' => $building->created_at

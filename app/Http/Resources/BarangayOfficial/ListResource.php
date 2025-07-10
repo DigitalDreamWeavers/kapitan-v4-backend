@@ -19,7 +19,7 @@ class ListResource extends JsonResource
             'name' => $this->name,
             'position' => $this->position->name ?? null,
             'term' => $this->start_term . ' - ' . $this->end_term,
-            'photo' => $this->photo ? asset('storage/' . $this->photo) : null,
+            'photo' => $this->photo ? getDOAsset($this->photo) : null,
         ];
     }
 }

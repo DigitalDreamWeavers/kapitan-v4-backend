@@ -22,32 +22,6 @@ class BarangayOfficialRepository
         if ($official)
             $orderNo = $official->order_no + 1;
 
-        $photoFilePath = null;
-        if ($request->hasFile('photo')) {
-            $photo = $request['photo'];
-            $fileName = randomFileName();
-            $filePath = randomFilePath('official/photo', $fileName);
-
-            $photoFilePath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        $signatureFilePath = null;
-        if ($request->hasFile('signature')) {
-            $signature = $request['signature'];
-            $fileName = randomFileName();
-            $filePath = randomFilePath('official/signature', $fileName);
-
-            $signatureFilePath = $this->saveFile(
-                $filePath,
-                $signature,
-                true
-            );
-        }
-
         $newBarangayOfficial = BarangayOfficial::create([
             'code' => self::generateCode($barangayProfile),
             'position_id' => $request['position'],
@@ -64,8 +38,12 @@ class BarangayOfficialRepository
             'show_certificate_committees' => $request['show_certificate_committees'],
             'start_term' => $request['start_term'],
             'end_term' => $request['end_term'],
-            'photo' => $photoFilePath,
-            'signature' => $signatureFilePath,
+            'photo' => $this->saveFileAndPhoto('official/photo', $request),
+            'signature' => $this->saveFileAndPhoto(
+                'official/signature',
+                $request,
+                'signature'
+            ),
             'created_by' => Auth::user()->id
         ]);
 
@@ -90,15 +68,17 @@ class BarangayOfficialRepository
             'show_certificate_committees' => $request['show_certificate_committees'],
             'start_term' => $request['start_term'],
             'end_term' => $request['end_term'],
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
+            'photo' => $this->updateFileAndPhoto(
+                $request,
+                $barangayOfficial->photo,
                 'official/photo',
-                $barangayOfficial->photo
+
             ),
-            'signature' => $this->storeAndGetImgUrl(
-                $request->file('signature'),
+            'signature' => $this->updateFileAndPhoto(
+                $request,
+                $barangayOfficial->signature,
                 'official/signature',
-                $barangayOfficial->signature
+                'signature'
             ),
             'updated_by' => Auth::user()->id
         ]);
@@ -115,30 +95,5 @@ class BarangayOfficialRepository
         $psgcCode = $barangay->barangay->psgc_code;
 
         return 'BRGY' . $psgcCode . '-OFF-' . leadingZeros($count + 1);
-    }
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
     }
 }

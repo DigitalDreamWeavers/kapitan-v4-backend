@@ -22,13 +22,11 @@ class UpdatePetRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'full_name' => 'sometimes|required|string|max:100',
-            'date_of_birth' => 'sometimes|required|date',
-            'sex' => 'sometimes|required|in:Male,Female',
-            'type' => 'sometimes|required|string|max:50',
+            'name' => 'required|string|max:100',
             'photo' => 'nullable',
-            'resident_id' => 'sometimes|required|exists:residents,id',
-
+            'date_of_birth' => 'nullable',
+            'type' => 'required|in:1,2,3,4,5',
+            'gender' => 'nullable|in:1,2',
         ];
     }
 }
