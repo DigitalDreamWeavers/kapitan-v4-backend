@@ -182,6 +182,7 @@ trait FileStorage
             }
 
             $file = $request->file($fieldName);
+            $file = $request->file($fieldName);
             $fileName = Str::random(16) . time() . '.' . $file->getClientOriginalExtension();
             $filePath = $folderName . now()->format('Y/m/d') . '/' . $fileName;
 
@@ -196,7 +197,10 @@ trait FileStorage
     {
 
         $disk = 'spaces';
-        if (!Storage::disk($disk)->exists($path))  return false;
+        if ($path == null || $path == '')
+            return false;
+        if (!Storage::disk($disk)->exists($path))
+            return false;
 
         if (!$path) {
             Log::warning('deleteFileAndPhoto called with null path');
