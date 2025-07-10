@@ -16,7 +16,7 @@ class PetController extends Controller
      * Display a listing of the resource.
      */
     use FileStorage;
-    public function index($id)
+    public function index($tenant, $id)
     {
         $pets = Pet::where('resident_id', $id)->paginate(10);
 

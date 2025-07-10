@@ -18,7 +18,7 @@ class PetResource extends JsonResource
         return [
             'id' => $this->id,
             'fullName' => $this->full_name,
-            'photo' => $this->photo,
+            'photo' => $this->photo ? Storage::disk('spaces')->url($this->photo) : null,
             'dateOfBirth' => $this->date_of_birth,
             'sex' => $this->gender,
             'petType' => $this->type,

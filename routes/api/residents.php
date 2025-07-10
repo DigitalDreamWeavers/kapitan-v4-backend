@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Resident\GenerateReports;
 use App\Http\Controllers\Resident\PetController;
 use App\Http\Controllers\Resident\VotersController;
 use App\Http\Controllers\ResidentController;
@@ -16,4 +17,7 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
     //pets
     Route::resource('residents/pets', PetController::class)->except(['index']);
     Route::get('residents/{resident}/pets', [PetController::class, 'index']);
+
+    //Generating reports
+    Route::post('residents/generate-reports', GenerateReports::class);
 });

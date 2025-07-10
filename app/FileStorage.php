@@ -73,7 +73,7 @@ trait FileStorage
         $disk = 'spaces';
 
         $fullPath = "{$diskPath}/{$barangay}/{$path}";
-        $contents = !$isBase64 ? file_get_contents($file) : $file;
+        $contents = !$isBase64 ? fopen($file, 'r') : $file;
 
         $success = Storage::disk($disk)->put($fullPath, $contents, 'public');
 
@@ -144,8 +144,26 @@ trait FileStorage
     public function saveFileAndPhoto($folderName, $request, $fieldName = 'photo')
     {
         if ($request->hasFile($fieldName)) {
-            $file = $request->file('photo');
-            $fileName = Str::random(16) . time() . '.' . $file->getClientOriginalExtension();
+            $file = $request->file($fieldName);
+            $extension = $file->getClientOriginalExtension();
+
+            Log::info("File info", [
+                'original_name' => $file->getClientOriginalName(),
+                'path' => $file->getPathname(),
+                'is_valid' => $file->isValid(),
+                'mime_type' => $file->getMimeType(),
+                'size_kb' => $file->getSize() / 1024,
+            ]);
+
+            // Add extension that acceptable in here
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'xls', 'xlsx'];
+
+            if (!in_array(strtolower($extension), $allowedExtensions)) {
+                Log::warning("Unsupported file extension: $extension");
+                return '';
+            }
+
+            $fileName = Str::random(16) . time() . '.' . $extension;
             $filePath = $folderName . now()->format('Y/m/d') . '/' . $fileName;
 
             return $this->saveFile(tenant('barangay_id'), $filePath, $file->getPathname(), false);
@@ -178,10 +196,15 @@ trait FileStorage
     {
 
         $disk = 'spaces';
-        if (!Storage::disk($disk)->exists($path))  return false;
 
-        return Storage::disk($disk)->delete(
-            $path
-        );
+        if (!$path) {
+            Log::warning('deleteFileAndPhoto called with null path');
+            return false;
+        }
+        if (Storage::disk($disk)->exists($path))
+            return Storage::disk($disk)->delete(
+                $path
+            );
+        return false;
     }
 }
