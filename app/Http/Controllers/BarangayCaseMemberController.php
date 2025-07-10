@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BarangayCaseMember\ListResource;
 use App\Models\BarangayCaseMember;
 use DB;
 use Exception;
@@ -25,7 +26,7 @@ class BarangayCaseMemberController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         });
 
-        return $barangayCaseMembers->get();
+        return ListResource::collection($barangayCaseMembers->get());
     }
 
     public function show($tenant, $id)

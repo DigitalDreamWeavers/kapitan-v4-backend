@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -79,7 +80,61 @@ class UserController extends Controller
         if (!$user) {
             return response()->json(['message' => 'User not found'], 404);
         }
-        return response()->json(ListResource::make($user));
+        return response()->json($user);
+    }
+
+    public function personalInfo($tenant, $id)
+    {
+        $user = User::with(['profile', 'role'])->find($id); // include 'role' if you access it later
+
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+
+        return response()->json([
+            'first_name' => $user->profile->first_name,
+            'middle_name' => $user->profile->middle_name,
+            'last_name' => $user->profile->last_name,
+            'mobile_no' => $user->profile->mobile_no,
+            'email' => $user->email
+        ]);
+    }
+
+    public function basicInfo($tenant, $id)
+    {
+        $user = User::with(['profile', 'role'])->find($id); // include 'role' if you access it later
+
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+
+        return response()->json([
+            'username' => $user->username,
+            'role' => $user->role ? $user->role->name : null,
+            'photo' => $user->profile->photo ? asset('storage/' . $user->profile->photo) : null,
+            'created_at' => $user->created_at,
+            'updated_at' => $user->updated_at,
+        ]);
+    }
+
+    public function rolesPermissions($tenant, $id)
+    {
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        return response()->json($user->role->load('permissions'));
+    }
+
+    public function logs($tenant, $id)
+    {
+        $user = User::with('activities')->find($id);
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
+        return response()->json(
+            $user->activities()->orderBy('created_at', 'desc')->get()
+        );
     }
 
     public function destroy($tenant, $id)
@@ -108,9 +163,9 @@ class UserController extends Controller
         try {
             $user = User::withTrashed()->find($id);
 
-            if (!$user) {
-                return response()->json(['message' => 'User not found'], 404);
-            }
+            // if (!$user) {
+            //     return response()->json(['message' => 'User not found'], 404);
+            // }
 
             $response = $this->userRepository->restore($user);
 
@@ -120,5 +175,12 @@ class UserController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'An error occurred while restoring the user.'], 500);
         }
+    }
+
+    public function getRoles()
+    {
+        $roles = Role::all();
+
+        return response()->json(\App\Http\Resources\Role\ListResource::collection($roles), 200);
     }
 }

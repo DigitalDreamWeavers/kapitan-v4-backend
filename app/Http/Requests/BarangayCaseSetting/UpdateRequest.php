@@ -23,7 +23,6 @@ class UpdateRequest extends FormRequest
     {
         return [
             'case_prefix' => ['required', 'string', 'max:10'],
-            'header_border' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
             "punong_barangay_name" => ['nullable', 'string', 'max:255'],
             "punong_barangay_position" => ['required_with:punong_barangay_name', 'string', 'max:255'],
             "barangay_secretary_name" => ['nullable', 'string', 'max:255'],

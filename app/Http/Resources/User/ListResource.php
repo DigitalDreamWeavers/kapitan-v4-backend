@@ -17,9 +17,10 @@ class ListResource extends JsonResource
         return [
             'id' => $this->id,
             'username' => $this->username,
+            'full_name' => $this->profile->fullName(),
+            'photo' => $this->photo ? asset('storage/' . $this->photo) : null,
             'email' => $this->email,
             'role' => $this->role ? $this->role->name : null,
-            'profile' => $this->profile,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

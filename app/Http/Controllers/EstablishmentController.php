@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\Establishment\ListResource;
+use App\Models\BarangayPurok;
+use App\Models\BarangayStreet;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
 use Illuminate\Support\Facades\DB;
@@ -25,15 +28,15 @@ class EstablishmentController extends Controller
                 $query->where('name', 'like', '%' . $request->search . '%')
                     ->orWhere('address', 'like', '%' . $request->search . '%');
             })
-            ->when($request->filled('start_date') && $request->filled('end_date'), function ($query) use ($request) {
+            ->when($request->filled('startDate') && $request->filled('endDate'), function ($query) use ($request) {
                 $query->whereBetween('created_at', [
-                    $request->start_date . ' 00:00:00',
-                    $request->end_date . ' 23:59:59'
+                    $request->startDate . ' 00:00:00',
+                    $request->endDate . ' 23:59:59'
                 ]);
             })
             ->orderBy('updated_at', 'desc');
 
-        return response()->json($query->paginate(10));
+        return ListResource::collection($query->paginate(10));
     }
 
     public function store(StoreRequest $request)
@@ -109,5 +112,57 @@ class EstablishmentController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'Error deleting establishment: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function getPuroks()
+    {
+        $puroks = BarangayPurok::all();
+
+        return response()->json($puroks->map(function ($purok) {
+            return [
+                'id' => $purok->id,
+                'name' => $purok->name,
+            ];
+        }));
+    }
+
+    public function getStreets()
+    {
+        $streets = BarangayStreet::all();
+
+        return response()->json($streets->map(function ($street) {
+            return [
+                'id' => $street->id,
+                'name' => $street->name,
+            ];
+        }));
+    }
+
+    public function edit($tenant, $id)
+    {
+        return $this->establishmentRepository->edit($id);
+    }
+
+    public function basicInfo($tenant, $id)
+    {
+        return $this->establishmentRepository->basicInfo($id);
+    }
+
+    public function businessInfo($tenant, $id)
+    {
+        return $this->establishmentRepository->businessInfo($id);
+    }
+
+    public function logs($tenant, $id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        $logs = $establishment->activities()->orderBy('created_at', 'desc')->get();
+
+        return response()->json($logs);
     }
 }

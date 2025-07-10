@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
 use App\Models\Building;
 use App\Models\BarangayPurok;
@@ -120,9 +121,10 @@ class BuildingRepository
         return rtrim(strtoupper($address), ', ');
     }
 
+
     private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
     {
-        $photoPath = null;
+        $photoPath = $existingPhotoPath;
 
         if ($uploadedFile) {
 
@@ -143,5 +145,78 @@ class BuildingRepository
         }
 
         return $photoPath;
+    }
+
+    public function edit($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json(['message' => 'Building not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $building->id,
+            'purok' => $building->barangay_purok_id,
+            'street' => $building->barangay_street_id,
+            'house_number' => $building->house_number,
+            'classification' => $building->classification,
+            'landmark_north' => $building->landmark_north,
+            'landmark_south' => $building->landmark_south,
+            'landmark_east' => $building->landmark_east,
+            'landmark_west' => $building->landmark_west,
+            'size' => $building->size,
+            'owner_name' => $building->owner_name,
+            'owner_contact_no' => $building->owner_contact_no,
+            'owner_email' => $building->owner_email,
+            'owner_address' => $building->owner_address,
+            'owner_photo' => $building->owner_photo ? asset('/storage/' . $building->owner_photo) : null,
+        ]);
+    }
+
+    public function basicInfo($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json(['message' => 'Building not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $building->id,
+            'photo' => $building->owner_photo ? asset($building->owner_photo) : null,
+            'name' => $building->owner_name,
+            'address' => $building->address,
+            'created_at' => $building->created_at
+                ? Carbon::parse($building->created_at)->format('F, d Y')
+                : null,
+        ]);
+    }
+
+    public function buildingInfo($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json(['message' => 'Building not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $building->id,
+            'classification' => $building->classification ? $building->classifications[$building->classification] : 'N/A',
+            'size' => $building->size,
+            'purok' => $building->barangay_purok_id ? $building->purok->name : null,
+            'street' => $building->barangay_street_id ? $building->street->name : null,
+            'address' => $building->address,
+            'landmark_north' => $building->landmark_north,
+            'landmark_south' => $building->landmark_south,
+            'landmark_east' => $building->landmark_east,
+            'landmark_west' => $building->landmark_west,
+
+            'owner_name' => $building->owner_name,
+            'owner_contact_no' => $building->owner_contact_no,
+            'owner_email' => $building->owner_email,
+            'owner_address' => $building->owner_address,
+        ]);
     }
 }
