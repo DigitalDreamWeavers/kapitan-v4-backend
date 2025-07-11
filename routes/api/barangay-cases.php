@@ -7,6 +7,11 @@ Route::group([
     'prefix' => 'barangay-cases',
     'middleware' => ['hasPermission:manage barangay cases', 'barangay.settings.init']
 ], function () {
+    Route::get('{id}/basic-info', [BarangayCaseController::class, 'basicInfo']);
+    Route::get('{id}/case-details', [BarangayCaseController::class, 'caseDetails']);
+    Route::get('{id}/logs', [BarangayCaseController::class, 'logs']);
+    Route::get('{id}/edit', [BarangayCaseController::class, 'edit']);
+
     Route::get('/', [BarangayCaseController::class, 'index']);
     Route::get('/{id}', [BarangayCaseController::class, 'show']);
     Route::post('/', [BarangayCaseController::class, 'store']);

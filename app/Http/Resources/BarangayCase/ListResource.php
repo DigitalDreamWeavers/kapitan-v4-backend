@@ -19,15 +19,7 @@ class ListResource extends JsonResource
 
         return [
             'id' => $this->id,
-            'case_title' => sprintf(
-                '%s vs %s',
-                $this->complainant_type == 1
-                ? $this->complainantFullName()
-                : $this->complainant_group_name,
-                $this->respondent_type == 1
-                ? $this->respondentFullName()
-                : $this->respondent_group_name
-            ),
+            'case_title' => $this->title(),
             'case_filed_date' => $this->case_filed_date,
             'case_level' => $this->case_level,
             'nature_of_case' => $this->nature_of_case,

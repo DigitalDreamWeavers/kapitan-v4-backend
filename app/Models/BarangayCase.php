@@ -227,6 +227,19 @@ class BarangayCase extends Model
         return $this->caseDocuments->where('case_level', 'CFA');
     }
 
+    public function title()
+    {
+        return sprintf(
+            '%s vs %s',
+            $this->complainant_type == 1
+            ? $this->complainantFullName()
+            : $this->complainant_group_name,
+            $this->respondent_type == 1
+            ? $this->respondentFullName()
+            : $this->respondent_group_name
+        );
+    }
+
     public function caseTitle($format = 'FN MI LN')
     {
         $title = $this->complainant_type == 1

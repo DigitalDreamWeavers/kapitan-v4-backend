@@ -296,4 +296,111 @@ class BarangayCaseRepository
 
         return leadingZeros($arrCaseNo[3] + 1, $strType = 's', $padChar = 0, $padLength = 3);
     }
+
+    public function basicInfo($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'case_no' => $case->case_no,
+            'title' => $case->title(),
+            'case_filed_date' => $case->case_filed_date,
+            'case_type' => $case->case_type,
+            'case_level' => $case->case_level,
+            'nature_of_case' => $case->nature_of_case,
+        ]);
+    }
+
+    public function caseDetails($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'case_no' => $case->case_no,
+            'case_type' => $case->case_type,
+            'nature_of_case' => $case->nature_of_case,
+            'case_level' => $case->case_level,
+            'complainant' => $case->complainantFullName(),
+            'respondent' => $case->respondentFullName(),
+            'action_taken' => $case->action_taken,
+            'status_of_compliance' => $case->status_of_compliance,
+            'remarks' => $case->remarks,
+            'initial_confrontation_date' => $case->initial_confrontation_date,
+            'settlement_or_award_date' => $case->settlement_or_award_date,
+            'execution_of_settlement_or_award_date' => $case->execution_of_settlement_or_award_date,
+        ]);
+    }
+
+    public function logs($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case not found'], 404);
+        }
+
+        $logs = $case->activities()
+            ->orderBy('created_at', 'desc')->get();
+
+        return response()->json($logs);
+    }
+
+    public function edit($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case not found'], 404);
+        }
+
+        return response()->json([
+            'case_filed_date' => $case->case_filed_date,
+            'case_level' => $case->case_level,
+            'nature_of_case' => $case->nature_of_case,
+            'case_type' => $case->case_type,
+
+            'complainant_type' => $case->complainant_type,
+            'complainant_group_name' => $case->complainant_group_name,
+            'complainant_first_name' => $case->complainant_first_name,
+            'complainant_middle_name' => $case->complainant_middle_name,
+            'complainant_last_name' => $case->complainant_last_name,
+            'complainant_address' => $case->complainant_address,
+            'complainant_mobile_no' => $case->complainant_mobile_no,
+
+            'respondent_type' => $case->respondent_type,
+            'respondent_group_name' => $case->respondent_group_name,
+            'respondent_first_name' => $case->respondent_first_name,
+            'respondent_middle_name' => $case->respondent_middle_name,
+            'respondent_last_name' => $case->respondent_last_name,
+            'respondent_address' => $case->respondent_address,
+            'respondent_mobile_no' => $case->respondent_mobile_no,
+
+            'punong_barangay_name' => $case->punong_barangay_name,
+            'punong_barangay_position' => $case->punong_barangay_position,
+            'barangay_secretary_name' => $case->barangay_secretary_name,
+            'barangay_secretary_position' => $case->barangay_secretary_position,
+            'lupon_chairman_name' => $case->lupon_chairman_name,
+            'lupon_chairman_position' => $case->lupon_chairman_position,
+            'lupon_secretary_name' => $case->lupon_secretary_name,
+            'lupon_secretary_position' => $case->lupon_secretary_position,
+            'pangkat_chairman_name' => $case->pangkat_chairman_name,
+            'pangkat_chairman_position' => $case->pangkat_chairman_position,
+            'pangkat_secretary_name' => $case->pangkat_secretary_name,
+            'pangkat_secretary_position' => $case->pangkat_secretary_position,
+            'pangkat_member_name' => $case->pangkat_member_name,
+            'pangkat_member_position' => $case->pangkat_member_position,
+            'warrant_officer_name' => $case->warrant_officer_name,
+            'warrant_officer_position' => $case->warrant_officer_position,
+        ]);
+    }
 }
