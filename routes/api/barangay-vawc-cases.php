@@ -1,0 +1,20 @@
+<?php
+
+use App\Http\Controllers\BarangayVAWCController;
+
+
+Route::group([
+    'prefix' => 'barangay-vawc-cases',
+    'middleware' => ['hasPermission:manage barangay cases', 'barangay.settings.init']
+], function () {
+    Route::get('{id}/basic-info', [BarangayVAWCController::class, 'basicInfo']);
+    Route::get('{id}/case-details', [BarangayVAWCController::class, 'caseDetails']);
+    Route::get('{id}/logs', [BarangayVAWCController::class, 'logs']);
+    Route::get('{id}/edit', [BarangayVAWCController::class, 'edit']);
+
+    Route::get('/', [BarangayVAWCController::class, 'index']);
+    Route::get('/{id}', [BarangayVAWCController::class, 'show']);
+    Route::post('/', [BarangayVAWCController::class, 'store']);
+    Route::post('/{id}', [BarangayVAWCController::class, 'update']);
+    Route::delete('/{id}', [BarangayVAWCController::class, 'destroy']);
+});
