@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['hasPermission:manage barangay residents'])->group(function () {
 
-    Route::resource('residents', ResidentController::class)->except(['update']);
+    Route::resource('residents', ResidentController::class)->except(['update', 'show']);
     Route::prefix(
         'residents'
     )->group(function () {
