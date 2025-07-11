@@ -44,7 +44,7 @@ class StoreRequest extends FormRequest
             'respondent_middle_name' => ['nullable', 'string'],
             'respondent_last_name' => ['required_if:respondent_type,1', 'string'],
             'respondent_address' => ['required', 'string'],
-            'respondent_mobile_no' => ['required', new ValidPhoneNumber],
+            'respondent_mobile_no' => ['nullable', new ValidPhoneNumber],
 
             // Presiding officers
             'punong_barangay_name' => ['nullable', 'string'],

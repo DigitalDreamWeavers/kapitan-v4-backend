@@ -23,6 +23,10 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
             return response()->json(['message' => tenant()]);
         });
 
+        Route::get('/user', function () {
+            return response()->json(auth()->user());
+        });
+        
         include base_path('routes/api/barangay-profiles.php');
         include base_path('routes/api/barangay-officials.php');
         include base_path('routes/api/residents.php');
