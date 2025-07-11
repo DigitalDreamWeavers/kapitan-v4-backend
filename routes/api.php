@@ -23,6 +23,10 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
             return response()->json(['message' => tenant()]);
         });
 
+        Route::get('/user', function () {
+            return response()->json(auth()->user());
+        });
+        
         include base_path('routes/api/barangay-profiles.php');
         include base_path('routes/api/barangay-officials.php');
         include base_path('routes/api/residents.php');
@@ -41,6 +45,7 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
         include base_path('routes/api/business-types.php');
         include base_path('routes/api/dashboard.php');
         include base_path('routes/api/barangay-cases.php');
+        include base_path('routes/api/barangay-vawc-cases.php');
         include base_path('routes/api/barangay-blotters.php');
         include base_path('routes/api/barangay-case-settings.php');
         include base_path('routes/api/barangay-case-members.php');

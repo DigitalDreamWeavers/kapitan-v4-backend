@@ -129,4 +129,24 @@ class BarangayCaseController extends Controller
             ], 500);
         }
     }
+
+    public function basicInfo($tenant, $id)
+    {
+        return $this->barangayCaseRepository->basicInfo($id);
+    }
+
+    public function caseDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->caseDetails($id);
+    }
+
+    public function logs($tenant, $id)
+    {
+        return $this->barangayCaseRepository->logs($id);
+    }
+
+    public function edit($tenant, $id)
+    {
+        return $this->barangayCaseRepository->edit($id);
+    }
 }
