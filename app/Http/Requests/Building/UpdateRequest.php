@@ -25,8 +25,8 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'purok' => ['required', 'integer', new PurokExists],
-            'street' => ['required', 'integer', new StreetExists],
+            'purok' => ['nullable', 'integer', new PurokExists],
+            'street' => ['nullable', 'integer', new StreetExists],
             'house_number' => ['nullable', 'string', 'max:50'],
             'classification' => ['required', 'integer', 'in:1,2,3,4'], // 1: Lot Only, 2: Building Only, 3: Lot And Building, 4: Other,
             'landmark_north' => ['nullable', 'string', 'max:255'],

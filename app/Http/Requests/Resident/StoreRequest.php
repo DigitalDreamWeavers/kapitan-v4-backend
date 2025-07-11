@@ -108,9 +108,9 @@ class StoreRequest extends FormRequest
 
             // barangay positions
             'barangay_position' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
-            'barangay_position.position' => ['required_with:barangay_position', 'string', 'max:255'],
-            'barangay_position.start_date' => ['required_with:barangay_position', 'date'],
-            'barangay_position.end_date' => ['required_with:barangay_position', 'date', 'after_or_equal:barangay_positions.start_date'],
+            'barangay_position.position' => ['nullable', 'string', 'max:255'],
+            'barangay_position.start_date' => ['required_with:barangay_position.position', 'date'],
+            'barangay_position.end_date' => ['required_with:barangay_position.position', 'date', 'after_or_equal:barangay_positions.start_date'],
 
             // educational attainment
             'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }

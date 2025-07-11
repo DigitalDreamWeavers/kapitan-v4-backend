@@ -3,6 +3,7 @@
 namespace App\Exports\Resident;
 
 use App\Models\Resident;
+use App\Models\ResidentInformation;
 use Illuminate\Contracts\Support\Responsable;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithMapping;
@@ -71,6 +72,8 @@ class ResidentReportExport implements FromQuery, WithMapping, WithHeadings, With
     {
         $info = $resident->information;
         $columns = [];
+        $residentModel = new Resident();
+        $residentInformationModel = new ResidentInformation();
 
         foreach ($this->selectedColumns as $column) {
             switch ($column) {
@@ -81,10 +84,10 @@ class ResidentReportExport implements FromQuery, WithMapping, WithHeadings, With
                     $columns[] = strtoupper(trim("{$resident->last_name}, {$resident->first_name} {$resident->middle_name} {$resident->suffix}"));
                     break;
                 case 'Gender':
-                    $columns[] = $resident->gender;
+                    $columns[] = $resident->gender ? $residentModel->genders[$resident->gender] : '';
                     break;
                 case 'Civil Status':
-                    $columns[] = $info->civil_status ?? '';
+                    $columns[] = $info->civil_status ? $residentInformationModel->civilStatuses[$info->civil_status] : '';
                     break;
                 case 'Purok':
                     $columns[] = optional($resident->purok)->name ?? '';
