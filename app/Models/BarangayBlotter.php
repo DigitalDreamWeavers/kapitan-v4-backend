@@ -10,6 +10,41 @@ class BarangayBlotter extends Model
 {
     use Observer, HasTenantScope, SoftDeletes;
 
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'blotter_no',
+        'blotter_date',
+        'blotter_status',
+
+        'complainant_type',
+        'complainant_group_name',
+        'complainant_first_name',
+        'complainant_middle_name',
+        'complainant_last_name',
+        'complainant_address',
+        'complainant_mobile_no',
+
+        'respondent_type',
+        'respondent_group_name',
+        'respondent_first_name',
+        'respondent_middle_name',
+        'respondent_last_name',
+        'respondent_address',
+        'respondent_mobile_no',
+
+        'incident_type',
+        'incident_place',
+        'incident_date',
+        'incident_time',
+        'incident_narrative',
+        'incident_resolution',
+
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
     public $searchFields = [
         'blotterNo' => ':blotter_no',
         'complainantLastName' => ':complainant_last_name',
@@ -87,11 +122,24 @@ class BarangayBlotter extends Model
         return $title;
     }
 
+    public function title()
+    {
+        return sprintf(
+            '%s vs %s',
+            $this->complainant_type == 1
+            ? $this->complainantFullName()
+            : $this->complainant_group_name,
+            $this->respondent_type == 1
+            ? $this->respondentFullName()
+            : $this->respondent_group_name
+        );
+    }
+
     public function complainantFullName($format = 'LN, FN MI')
     {
         $fullName = '';
 
-        switch($format):
+        switch ($format):
 
             case 'LN, F. M.':
 
@@ -144,7 +192,7 @@ class BarangayBlotter extends Model
                 break;
 
             default:
-            
+
                 $fullName = strtoupper($this->complainant_last_name) . ', ';
                 $fullName .= strtoupper($this->complainant_first_name);
                 $fullName .= $this->complainant_middle_name
@@ -153,7 +201,7 @@ class BarangayBlotter extends Model
                 break;
 
         endswitch;
-        
+
         return $fullName;
     }
 
@@ -161,7 +209,7 @@ class BarangayBlotter extends Model
     {
         $fullName = '';
 
-        switch($format):
+        switch ($format):
 
             case 'LN, F. M.':
 
@@ -224,13 +272,14 @@ class BarangayBlotter extends Model
                 break;
 
         endswitch;
-        
+
         return $fullName;
     }
 
     public function toArray()
     {
         $arr = [
+            'id' => $this->id,
             'code' => $this->code,
             'blotter_title' => $this->blotterTitle('LN, F. M'),
             'complainant' => $this->complainant_type == 1
@@ -248,80 +297,6 @@ class BarangayBlotter extends Model
                 : $this->created_at->toDateTimeString()
         ];
 
-        if(request()->has('blotters-related')):
-            $arr['barangay'] = $this->profile->toArrayBlottersRelated();
-            $arr['registered_domain'] = [
-                'id' => $this->registered_domain,
-                'name' => $this->registeredDomainOptions[$this->registered_domain],
-            ];
-        endif;
-        
         return $arr;
-    }
-
-    public function toArrayEdit()
-    {
-        return [
-            'blotter_no' => $this->blotter_no,
-            'blotter_date' => $this->blotter_date,
-            'blotter_status' => $this->blotter_status,
-            'complainant_type' => $this->complainant_type,
-            'complainant_first_name' => $this->complainant_first_name,
-            'complainant_middle_name' => $this->complainant_middle_name,
-            'complainant_last_name' => $this->complainant_last_name,
-            'complainant_group_name' => $this->complainant_group_name,
-            'complainant_address' => $this->complainant_address,
-            'complainant_mobile_no' => $this->complainant_mobile_no,
-            'respondent_type' => $this->respondent_type,
-            'respondent_first_name' => $this->respondent_first_name,
-            'respondent_middle_name' => $this->respondent_middle_name,
-            'respondent_last_name' => $this->respondent_last_name,
-            'respondent_group_name' => $this->respondent_group_name,
-            'respondent_address' => $this->respondent_address,
-            'respondent_mobile_no' => $this->respondent_mobile_no,
-            'incident_type' => $this->incident_type,
-            'incident_place' => $this->incident_place,
-            'incident_date' => $this->incident_date,
-            'incident_time' => (new \Carbon\Carbon($this->incident_time))->format('H:i'),
-            'incident_narrative' => $this->incident_narrative,
-            'incident_resolution' => $this->incident_resolution,
-            'remarks' => $this->remarks,
-        ];
-    }
-
-    public function toArrayBlottersRelated()
-    {
-        return [
-            'code' => $this->code,
-            'blotter_title' => $this->blotterTitle('LN, F. M'),
-            'complainant' => $this->complainant_type == 1
-                ? $this->complainantFullName('LN, FN M.')
-                : $this->complainant_group_name,
-            'respondent' => $this->respondent_type == 1
-                ? $this->respondentFullName('LN, FN M.')
-                : $this->respondent_group_name,
-            'blotter_no' => $this->blotter_no,
-            'blotter_date' => $this->blotter_date,
-            'blotter_status' => [
-                'id' => $this->blotter_status,
-                'name' => $this->blotterStatuses[$this->blotter_status]
-            ],
-            'incident_type' => $this->incident_type,
-            'incident_place' => $this->incident_place,
-            'incident_date' => $this->incident_date,
-            'incident_time' => $this->incident_time,
-            'incident_narrative' => $this->incident_narrative,
-            'incident_resolution' => $this->incident_resolution,
-            'remarks' => $this->remarks,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString(),
-            'barangay' => $this->profile->toArrayBlottersRelated(),
-            'registered_domain' => [
-                'id' => $this->registered_domain,
-                'name' => $this->registeredDomainOptions[$this->registered_domain]
-            ],
-        ];
     }
 }
