@@ -12,7 +12,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Resident\StoreRequest;
 use App\Http\Resources\Resident\ListResource;
 use App\Http\Repositories\Base\ResidentRepository;
-use App\Services\TxtBoxSmsService;
+
 
 class ResidentController extends Controller
 {
@@ -218,12 +218,5 @@ class ResidentController extends Controller
     public function edit($tenant, $id)
     {
         return $this->residentRepository->edit($id);
-    }
-
-
-
-    public function sendBarangaySms(TxtBoxSmsService $sms)
-    {
-        return $sms->send('639694424478', 'Hello from Barangay', 'barangay');
     }
 }

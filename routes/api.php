@@ -44,4 +44,5 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
         include base_path('routes/api/barangay-case-settings.php');
         include base_path('routes/api/barangay-case-members.php');
         include base_path('routes/api/documents.php');
+        include base_path('routes/api/sms.php');
     });
