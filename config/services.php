@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'txtbox' => [
+        'primex' => [
+            'url' => env('PRIMEX_TXTBOX_URL'),
+            'api_key' => env('PRIMEX_TXTBOX_API_KEY'),
+        ],
+        'barangay' => [
+            'url' => env('BARANGAY_TXTBOX_URL'),
+            'api_key' => env('BARANGAY_TXTBOX_API_KEY'),
+        ],
+    ],
+
 ];

@@ -13,6 +13,7 @@ use App\Http\Requests\Resident\StoreRequest;
 use App\Http\Resources\Resident\ListResource;
 use App\Http\Repositories\Base\ResidentRepository;
 
+
 class ResidentController extends Controller
 {
     private $residentRepository;

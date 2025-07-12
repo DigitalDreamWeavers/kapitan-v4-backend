@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Resident;
 use App\Exports\Resident\ResidentReportExport;
 use App\Http\Controllers\Controller;
 use App\FileStorage;
+use App\Models\DocumentReport;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -76,6 +78,12 @@ class GenerateReports extends Controller
         // Generate download URL
         $url = Storage::disk('spaces')->temporaryUrl($storedPath, now()->addMinutes(5));
 
+        DocumentReport::create([
+            'category' => 'Constituent',
+            'code' => $random,
+            'actor' => auth()->user()?->role?->name,
+            'link' => $storedPath
+        ]);
         return response()->json([
             'message' => 'Excel report generated successfully.',
             'download_url' => $url,
