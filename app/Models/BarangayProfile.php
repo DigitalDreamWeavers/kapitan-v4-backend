@@ -47,6 +47,11 @@ class BarangayProfile extends Model
         return $this->belongsTo(Province::class, 'province_id', 'prov_code');
     }
 
+    public function smsTransactionHistories()
+    {
+        return $this->hasMany(SmsTransactionHistory::class, 'barangay_id', 'barangay_id');
+    }
+
     public function city()
     {
         return $this->belongsTo(City::class, 'city_id', 'city_code');

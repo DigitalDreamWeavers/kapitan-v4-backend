@@ -19,7 +19,7 @@ class TxtBoxSmsService
             throw new \Exception("SMS config for sender '{$sender}' not found.");
         }
 
-        $barangay = BarangayProfile::where('barangay_id', $barangayId)->first();
+        $barangay = BarangayProfile::select('sms_credit')->where('barangay_id', $barangayId)->first();
 
         if (!$barangay) {
             throw new \Exception("Barangay profile not found.");
@@ -53,7 +53,7 @@ class TxtBoxSmsService
         $transactionName = "SMSTRNSCT-{$monthYear}{$barangayId}-{$increment}";
         $status = $response->successful() ? 'Approved' : 'Failed';
 
-        DB::transaction(function () use ($barangay, $total, $credits, $transactionName, $status, $message) {
+        DB::transaction(function () use ($barangay, $barangayId, $total, $credits, $transactionName, $status, $message) {
             $barangay->update(['sms_credit' => $total]);
 
             SmsTransactionHistory::create([
@@ -62,6 +62,7 @@ class TxtBoxSmsService
                 'status' => $status,
                 'initiated_by' => auth()->user()?->username ?? 'System',
                 'message' => $message,
+                'barangay_id' => $barangayId,
             ]);
         });
 
@@ -88,7 +89,7 @@ class TxtBoxSmsService
             throw new \Exception("SMS config for sender '{$sender}' not found.");
         }
 
-        $barangay = BarangayProfile::where('barangay_id', $barangayId)->first();
+        $barangay = BarangayProfile::select('sms_credit')->where('barangay_id', $barangayId)->first();
         if (!$barangay) {
             throw new \Exception("Barangay profile not found.");
         }
@@ -137,6 +138,7 @@ class TxtBoxSmsService
                 'status' => $status,
                 'initiated_by' => $username,
                 'message' => $message,
+                'barangay_id' => $barangayId,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
