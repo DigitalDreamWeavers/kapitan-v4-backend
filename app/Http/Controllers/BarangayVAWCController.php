@@ -155,4 +155,14 @@ class BarangayVAWCController extends Controller
     {
         return $this->barangayVAWCCaseRepository->edit($id);
     }
+
+     public function complainantContactDetails($tenant, $id)
+    {
+        return $this->barangayVAWCCaseRepository->complainantContactDetails($id);
+    }
+
+    public function respondentContactDetails($tenant, $id)
+    {
+        return $this->barangayVAWCCaseRepository->respondentContactDetails($id);
+    }
 }

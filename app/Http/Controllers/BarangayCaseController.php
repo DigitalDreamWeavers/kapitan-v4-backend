@@ -33,7 +33,7 @@ class BarangayCaseController extends Controller
                     ->orWhere('respondent_middle_name', 'like', $search)
                     ->orWhere('respondent_last_name', 'like', $search);
             });
-        })
+        })->where('nature_of_case', '!=', 'VAWC')
             ->latest();
 
         return ListResource::collection($cases->paginate(10));
@@ -89,7 +89,9 @@ class BarangayCaseController extends Controller
 
     public function show($tenant, $id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json([
@@ -107,7 +109,9 @@ class BarangayCaseController extends Controller
     {
         DB::beginTransaction();
         try {
-            $case = BarangayCase::find($id);
+            $case = BarangayCase::where('id', $id)
+                ->where('nature_of_case', '!=', 'VAWC')
+                ->first();
 
             if (!$case) {
                 return response()->json([
@@ -148,5 +152,15 @@ class BarangayCaseController extends Controller
     public function edit($tenant, $id)
     {
         return $this->barangayCaseRepository->edit($id);
+    }
+
+    public function complainantContactDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->complainantContactDetails($id);
+    }
+
+    public function respondentContactDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->respondentContactDetails($id);
     }
 }

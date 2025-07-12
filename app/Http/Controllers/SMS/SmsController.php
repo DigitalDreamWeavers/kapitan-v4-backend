@@ -4,6 +4,7 @@ namespace App\Http\Controllers\SMS;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\SendBarangaySmsJob;
+use App\Rules\ValidPhoneNumber;
 use App\Services\TxtBoxSmsService;
 use Illuminate\Http\Request;
 
@@ -14,10 +15,11 @@ class SmsController extends Controller
     {
 
         $validated = $request->validate([
-            'contact_number' => 'required',
-            'message' => 'required'
+            'contact_number' => ['required', new ValidPhoneNumber],
+            'message' => 'required',
+            'recipient' => 'required'
         ]);
-        return $sms->send($validated['contact_number'], $validated['message'], 'barangay');
+        return $sms->send($validated['contact_number'], $validated['message'], $validated['recipient'], 'barangay');
     }
 
 

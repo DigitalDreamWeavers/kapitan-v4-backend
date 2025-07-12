@@ -4,10 +4,11 @@ namespace App\Models;
 
 use App\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Folder extends Model
 {
-    use HasTenantScope;
+    use HasTenantScope, SoftDeletes;
     protected $fillable = [
         'name',
         'owner_id',

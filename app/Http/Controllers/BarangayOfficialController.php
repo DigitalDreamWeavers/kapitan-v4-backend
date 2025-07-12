@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
 use App\Http\Repositories\Base\BarangayOfficialRepository;
 use App\Http\Repositories\Base\BarangayProfileRepository;
 use App\Http\Requests\BarangayOfficial\StoreRequest;
@@ -10,11 +11,13 @@ use App\Http\Resources\BarangayOfficial\ListResource;
 use App\Models\BarangayOfficial;
 use App\Models\BarangayPosition;
 use App\Models\BarangayProfile;
+use App\PrimeXDrive;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class BarangayOfficialController extends Controller
 {
+    use FileStorage, PrimeXDrive;
     private $barangayProfileRepository;
 
     public function __construct()
@@ -90,6 +93,16 @@ class BarangayOfficialController extends Controller
             return response()->json([
                 'message' => 'Barangay official not found',
             ], 404);
+        }
+
+        if ($barangayOfficial->photo) {
+            $this->deletePDriveFile($barangayOfficial->photo);
+            $this->deleteFileAndPhoto($barangayOfficial->photo);
+        }
+
+        if ($barangayOfficial->signature) {
+            $this->deletePDriveFile($barangayOfficial->signature);
+            $this->deleteFileAndPhoto($barangayOfficial->signature);
         }
 
         $barangayOfficial->delete();

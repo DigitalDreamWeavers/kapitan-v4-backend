@@ -15,6 +15,7 @@ class SmsTransactionHistoryResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'credit_amount' => $this->credit_amount,
             'status' => $this->status,

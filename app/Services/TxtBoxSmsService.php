@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Log;
 
 class TxtBoxSmsService
 {
-    public function send(string $recipient, string $message, string $sender = 'barangay')
+    public function send(string $recipient, string $message, $to, string $sender = 'barangay')
     {
         $config = config("services.txtbox.{$sender}");
         $barangayId = tenant('barangay_id') ?? '0000';
@@ -53,7 +53,7 @@ class TxtBoxSmsService
         $transactionName = "SMSTRNSCT-{$monthYear}{$barangayId}-{$increment}";
         $status = $response->successful() ? 'Approved' : 'Failed';
 
-        DB::transaction(function () use ($barangay, $barangayId, $total, $credits, $transactionName, $status, $message) {
+        DB::transaction(function () use ($barangay, $barangayId, $total, $credits, $transactionName, $status, $message, $to, $recipient) {
             $barangay->update(['sms_credit' => $total]);
 
             SmsTransactionHistory::create([
@@ -62,6 +62,7 @@ class TxtBoxSmsService
                 'status' => $status,
                 'initiated_by' => auth()->user()?->username ?? 'System',
                 'message' => $message,
+                'recipient' => "{$to}({$recipient})",
                 'barangay_id' => $barangayId,
             ]);
         });

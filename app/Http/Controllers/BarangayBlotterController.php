@@ -147,4 +147,14 @@ class BarangayBlotterController extends Controller
     {
         return $this->barangayBlotterRepository->edit($id);
     }
+
+    public function complainantContactDetails($tenant, $id)
+    {
+        return $this->barangayBlotterRepository->complainantContactDetails($id);
+    }
+
+    public function respondentContactDetails($tenant, $id)
+    {
+        return $this->barangayBlotterRepository->respondentContactDetails($id);
+    }
 }

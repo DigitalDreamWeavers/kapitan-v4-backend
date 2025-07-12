@@ -25,6 +25,8 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::post('/generate-reports', GenerateReports::class);
 
         //resident details
+        Route::get('{id}/contact-info', [ResidentController::class, 'contactInfo']);
+        Route::get('{id}/emergency-contact', [ResidentController::class, 'emergencyContact']);
         Route::get('/{id}/personal-info', [ResidentController::class, 'personalInfo']);
         Route::get('/{id}/basic-info', [ResidentController::class, 'basicInfo']);
         Route::get('/{id}/logs', [ResidentController::class, 'logs']);

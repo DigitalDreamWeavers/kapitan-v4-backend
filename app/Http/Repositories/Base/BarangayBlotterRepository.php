@@ -259,4 +259,34 @@ class BarangayBlotterRepository
             'incident_narrative' => $blotter->incident_narrative,
         ]);
     }
+
+    public function complainantContactDetails($id)
+    {
+        $blotter = BarangayBlotter::find($id);
+
+        if (!$blotter) {
+            return response()->json(['message' => 'Barangay blotter notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $blotter->id,
+            'name' => $blotter->complainant_type === 1 ? $blotter->complainantFullName() : $blotter->complainant_group_name,
+            'contact_no' => $blotter->complainant_mobile_no,
+        ]);
+    }
+
+    public function respondentContactDetails($id)
+    {
+        $blotter = BarangayBlotter::find($id);
+
+        if (!$blotter) {
+            return response()->json(['message' => 'Barangay blotter notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $blotter->id,
+            'name' => $blotter->respondent_type ? $blotter->respondentFullName() : $blotter->respondent_group_name,
+            'contact_no' => $blotter->respondent_mobile_no,
+        ]);
+    }
 }

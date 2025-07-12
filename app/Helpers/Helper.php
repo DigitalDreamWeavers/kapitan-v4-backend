@@ -270,4 +270,15 @@ if (!function_exists('getDOAsset')) {
     }
 }
 
+if (!function_exists('getFileSizeInMB')) {
+    function getFileSizeInMB($request, $fieldName = 'photo')
+    {
+        if ($request->hasFile($fieldName)) {
+            $file = $request->file($fieldName);
+            return round($file->getSize() / 1024 / 1024, 2); // Convert bytes to MB
+        }
+        return 0;
+    }
+}
+
 ?>

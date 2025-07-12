@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\FileStorage;
 use App\Models\Role;
 use App\Models\User;
+use App\PrimeXDrive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\User\StoreRequest;
