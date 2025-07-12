@@ -6,11 +6,12 @@ use App\FileStorage;
 use App\Models\BarangayPurok;
 use App\Models\Establishment;
 use App\Models\BarangayStreet;
+use App\PrimeXDrive;
 use Carbon\Carbon;
 
 class EstablishmentRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $newEstablishment = Establishment::create([
@@ -42,6 +43,19 @@ class EstablishmentRepository
             'created_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'establishment-owners',
+                    'path' => $newEstablishment->owner_photo,
+                    'name' => $newEstablishment->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => null,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
+
         return response()->json([
             'message' => 'Establishment created successfully',
             'establishment' => $newEstablishment,
@@ -50,6 +64,8 @@ class EstablishmentRepository
 
     public function update($request, Establishment $establishment)
     {
+        $currentOwnerPhoto = $establishment->owner_photo;
+
         $establishment->update([
             'province_id' => tenant('province_id'),
             'city_id' => tenant('city_id'),
@@ -78,6 +94,19 @@ class EstablishmentRepository
             ),
             'created_by' => auth()->user()->id,
         ]);
+
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'establishment-owners',
+                    'path' => $establishment->owner_photo,
+                    'name' => $establishment->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => $currentOwnerPhoto,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Establishment updated successfully',

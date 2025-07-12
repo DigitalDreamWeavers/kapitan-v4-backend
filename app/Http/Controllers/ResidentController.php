@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\FileStorage;
 use App\Http\Requests\Resident\UpdateRequest;
+use App\PrimeXDrive;
 use Exception;
 use App\Models\Resident;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ use App\Http\Repositories\Base\ResidentRepository;
 class ResidentController extends Controller
 {
     private $residentRepository;
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
 
     public function __construct()
     {
@@ -159,6 +160,23 @@ class ResidentController extends Controller
             $this->deleteFileAndPhoto($resident->information->left_thumbmark);
             $this->deleteFileAndPhoto($resident->information->right_thumbmark);
             $this->deleteFileAndPhoto($resident->information->signature);
+
+            if ($resident->information->left_thumbmark) {
+                $this->deletePDriveFile($resident->information->left_thumbmark);
+            }
+
+            if ($resident->information->right_thumbmark) {
+                $this->deletePDriveFile($resident->information->right_thumbmark);
+            }
+
+            if ($resident->information->signature) {
+                $this->deletePDriveFile($resident->information->signature);
+            }
+
+            if ($resident->photo) {
+                $this->deletePDriveFile($resident->photo);
+            }
+
             $resident->information->delete();
 
             $resident->delete();
@@ -218,5 +236,15 @@ class ResidentController extends Controller
     public function edit($tenant, $id)
     {
         return $this->residentRepository->edit($id);
+    }
+
+    public function contactInfo($tenant, $id)
+    {
+        return $this->residentRepository->contactInfo($id);
+    }
+
+    public function emergencyContact($tenant, $id)
+    {
+        return $this->residentRepository->emergencyContact($id);
     }
 }

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
 use App\Models\Building;
+use App\PrimeXDrive;
 use Illuminate\Http\Request;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
@@ -14,6 +16,7 @@ use App\Http\Repositories\Base\BuildingRepository;
 
 class BuildingController extends Controller
 {
+    use FileStorage, PrimeXDrive;
     private $buildingRepository;
 
     public function __construct()
@@ -104,6 +107,12 @@ class BuildingController extends Controller
                 return response()->json(['message' => 'Building not found'], 404);
             }
 
+            $this->deleteFileAndPhoto($building->owner_photo);
+
+            if ($building->owner_photo) {
+                $this->deletePDriveFile($building->owner_photo);
+            }
+
             $building->delete();
 
             DB::commit();
@@ -153,7 +162,7 @@ class BuildingController extends Controller
         return $this->buildingRepository->buildingInfo($id);
     }
 
-     public function logs($tenant, $id)
+    public function logs($tenant, $id)
     {
         $building = Building::find($id);
 

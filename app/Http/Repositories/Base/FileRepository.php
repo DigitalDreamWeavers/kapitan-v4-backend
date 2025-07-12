@@ -9,6 +9,13 @@ use App\Models\Folder;
 class FileRepository
 {
     use FileStorage;
+
+    private $folderRepository;
+
+    public function __construct()
+    {
+        $this->folderRepository = new FolderRepository;
+    }
     public function store($request)
     {
         // Get folder
@@ -23,9 +30,10 @@ class FileRepository
         if (!$folder) {
             $newFile = File::create([
                 'name' => $request['name'],
-                'path' => $this->storeAndGetImgUrl(
-                    $uploaded,
-                    'user/files'
+                'path' => $this->saveFileAndPhoto(
+                    'user/files',
+                    $request,
+                    'path'
                 ),
                 'owner_id' => auth()->id(),
                 'folder_id' => null,
@@ -41,9 +49,10 @@ class FileRepository
 
                 $newFile = File::create([
                     'name' => $request['name'],
-                    'path' => $this->storeAndGetImgUrl(
-                        $uploaded,
-                        'user/files'
+                    'path' => $this->saveFileAndPhoto(
+                        'user/files',
+                        $request,
+                        'path'
                     ),
                     'owner_id' => auth()->id(),
                     'folder_id' => $folder->id,
@@ -60,31 +69,5 @@ class FileRepository
 
         // Return the file path
         return response()->json(['message' => 'File uploaded successfully.', 'path' => $newFile], 201);
-    }
-
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
     }
 }

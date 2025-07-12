@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories\Base;
 
+use App\PrimeXDrive;
 use Carbon\Carbon;
 use App\FileStorage;
 use App\Models\Building;
@@ -10,7 +11,7 @@ use App\Models\BarangayStreet;
 
 class BuildingRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $newBuilding = Building::create([
@@ -44,6 +45,19 @@ class BuildingRepository
             'created_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'building-owners',
+                    'path' => $newBuilding->owner_photo,
+                    'name' => $newBuilding->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => null,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
+
 
         return response()->json([
             'message' => 'Building created successfully',
@@ -53,6 +67,8 @@ class BuildingRepository
 
     public function update($request, Building $building)
     {
+        $currentOwnerPhoto = $building->owner_photo;
+
         $building->update([
             'province_id' => tenant('province_id'),
             'city_id' => tenant('city_id'),
@@ -84,6 +100,18 @@ class BuildingRepository
             'updated_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'building-owners',
+                    'path' => $building->owner_photo,
+                    'name' => $building->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => $currentOwnerPhoto,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Building updated successfully',

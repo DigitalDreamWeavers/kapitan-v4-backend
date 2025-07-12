@@ -2,12 +2,14 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\BarangayCaseSetting;
 
 class BarangayCaseSettingRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function update($request)
     {
         $setting = BarangayCaseSetting::first();
@@ -46,6 +48,7 @@ class BarangayCaseSettingRepository
     public function updateHeaderBorder($request)
     {
         $setting = BarangayCaseSetting::first();
+        $currentPhoto = $setting->header_border;
 
         $setting->update([
             'header_border' => $this->updateFileAndPhoto(
@@ -55,6 +58,17 @@ class BarangayCaseSettingRepository
                 'header_border'
             ),
         ]);
+
+        if ($request->hasFile('header_border')) {
+            $this->uploadPDriveFile([
+                'folder' => 'case-borders',
+                'path' => $setting->header_border,
+                'name' => $setting->case_prefix . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request),
+                'current_path' => $currentPhoto,
+                'mime_type' => $request->file('header_border')->getClientMimeType(),
+            ]);
+        }
 
         return response()->json([
             'message' => 'Barangay case header border updated successfully',

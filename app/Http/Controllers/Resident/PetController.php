@@ -2,18 +2,21 @@
 
 namespace App\Http\Controllers\Resident;
 
+use DB;
+use Carbon\Carbon;
+use App\Models\Pet;
 use App\FileStorage;
+use App\PrimeXDrive;
+use App\Models\Resident;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Resident\PetResource;
 use App\Http\Requests\Resident\StorePetRequest;
 use App\Http\Requests\Resident\UpdatePetRequest;
-use App\Http\Resources\Resident\PetResource;
-use App\Models\Pet;
-use App\Models\Resident;
-use DB;
-use Illuminate\Support\Facades\Log;
 
 class PetController extends Controller
 {
+    use FileStorage, PrimeXDrive;
     /**
      * Display a listing of the resource.
      */
@@ -53,14 +56,24 @@ class PetController extends Controller
 
             $response = $resident->pets()->create($validated);
 
+            if ($request->hasFile('photo')) {
+                $this->uploadPDriveFile([
+                    'folder' => 'resident-pets',
+                    'path' => $response->photo,
+                    'name' => $response->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]);
+            }
+
             DB::commit();
             return new PetResource($response);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error("Error storing pet: " . $e->getMessage());
-            return response()->json(['message' => 'Error storing pet.'], 500);
+            return response()->json(['message' => 'Error storing pet.' . $e->getMessage()], 500);
         }
-
     }
 
     /**
@@ -100,6 +113,8 @@ class PetController extends Controller
 
             $pet = $resident->pets()->find($petId);
 
+            $currentPhoto = $pet->photo;
+
             if (!$pet) {
                 return response()->json(['message' => 'Pet not found.'], 404);
             }
@@ -109,14 +124,25 @@ class PetController extends Controller
             if ($newPhotoPath)
                 $validated['photo'] = $newPhotoPath;
 
-
             $pet->update($validated);
+
+            if ($request->hasFile('photo')) {
+                $this->uploadPDriveFile([
+                    'folder' => 'resident-pets',
+                    'path' => $pet->photo,
+                    'name' => $pet->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentPhoto,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]);
+            }
+
             DB::commit();
             return new PetResource($pet);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error("Error updating pet: " . $e->getMessage());
-            return response()->json(['message' => 'Error updating pet.'], 500);
+            return response()->json(['message' => 'Error updating pet.' . $e->getMessage()], 500);
         }
     }
 
@@ -143,6 +169,7 @@ class PetController extends Controller
                 ], 404);
             }
             $this->deleteFileAndPhoto($pet->photo);
+            $this->deletePDriveFile($pet->photo);
             $pet->delete();
 
             DB::commit();

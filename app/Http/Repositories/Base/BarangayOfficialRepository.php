@@ -3,14 +3,15 @@
 namespace App\Http\Repositories\Base;
 
 use App\FileStorage;
-use App\Models\Barangay;
 use App\Models\BarangayProfile;
 use App\Models\BarangayOfficial;
+use App\PrimeXDrive;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class BarangayOfficialRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
 
     public function store($request)
     {
@@ -47,6 +48,33 @@ class BarangayOfficialRepository
             'created_by' => Auth::user()->id
         ]);
 
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'official-photos',
+                    'path' => $newBarangayOfficial->photo,
+                    'name' => $newBarangayOfficial->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'official-signatures',
+                    'path' => $newBarangayOfficial->signature,
+                    'name' => $newBarangayOfficial->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'signature'),
+                    'current_path' => null,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
+
+
         return response()->json([
             'message' => 'Barangay official created successfully',
             'data' => $newBarangayOfficial->load(['position']),
@@ -55,6 +83,10 @@ class BarangayOfficialRepository
 
     public function update($request, BarangayOfficial $barangayOfficial)
     {
+        // get official current photo and signature
+        $currentPhoto = $barangayOfficial->photo;
+        $currentSignature = $barangayOfficial->signature;
+
         $barangayOfficial->update([
             'position_id' => $request['position'],
             'name' => $request['name'],
@@ -82,6 +114,32 @@ class BarangayOfficialRepository
             ),
             'updated_by' => Auth::user()->id
         ]);
+
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'official-photos',
+                    'path' => $barangayOfficial->photo,
+                    'name' => $barangayOfficial->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentPhoto,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'official-signatures',
+                    'path' => $barangayOfficial->signature,
+                    'name' => $barangayOfficial->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'signature'),
+                    'current_path' => $currentSignature,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Barangay official updated successfully',

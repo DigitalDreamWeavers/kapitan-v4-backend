@@ -43,7 +43,20 @@ class FolderController extends Controller
             'personal_root' => $personalRoot,
             'photos_root' => $photosRoot,
             'documents_root' => $documentsRoot,
-            'files' => $files,
+            'files' => $files->map(function ($file) {
+                return [
+                    "id" => $file->id,
+                    "name" => $file->name,
+                    "owner_id" => $file->owner_id,
+                    "folder_id" => $file->folder_id,
+                    "mime_type" => $file->mime_type,
+                    "size" => $file->size,
+                    "path" => $file->path,
+                    "barangay_profile_id" => $file->barangay_profile_id,
+                    "created_at" => $file->created_at->diffForHumans(),
+                    "updated_at" => $file->updated_at->diffForHumans(),
+                ];
+            }),
         ]);
     }
 

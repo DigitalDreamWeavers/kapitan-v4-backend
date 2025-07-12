@@ -7,11 +7,12 @@ use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
 use App\Models\Resident;
 use App\Models\ResidentInformation;
+use App\PrimeXDrive;
 use Carbon\Carbon;
 
 class ResidentRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $resident = Resident::create([
@@ -40,7 +41,7 @@ class ResidentRepository
             'created_by' => auth()->user()->id,
         ]);
 
-        ResidentInformation::create([
+        $residentInformation = ResidentInformation::create([
             'resident_id' => $resident->id,
             'place_of_birth' => strtoupper($request['place_of_birth']),
             'latitude' => $request['latitude'],
@@ -69,6 +70,57 @@ class ResidentRepository
             'created_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->photo,
+                    'name' => $resident->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->signature,
+                    'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('left_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->left_thumbmark,
+                    'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('right_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->photo,
+                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Resident created successfully',
@@ -78,6 +130,12 @@ class ResidentRepository
 
     public function update($request, Resident $resident)
     {
+        //currentPaths
+        $currentPhoto = $resident->photo;
+        $currentSignature = $resident->information->signature;
+        $currentLeftThumbmark = $resident->information->left_thumbmark;
+        $currentRightThumbmark = $resident->information->right_thumbmark;
+
         $resident->update([
             'first_name' => strtoupper($request['first_name']),
             'middle_name' => strtoupper($request['middle_name']),
@@ -131,6 +189,58 @@ class ResidentRepository
             'emergency_contact' => $request['emergency_contact'] ? $request['emergency_contact'] : null,
             'updated_by' => auth()->user()->id,
         ]);
+
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->photo,
+                    'name' => $resident->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentPhoto,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->signature,
+                    'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentSignature,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('left_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->left_thumbmark,
+                    'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentLeftThumbmark,
+                    'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('right_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->photo,
+                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentRightThumbmark,
+                    'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
 
 
         return response()->json([
@@ -382,6 +492,37 @@ class ResidentRepository
                 'left' => $resident->information->left_thumbmark ? getDOAsset($resident->information->left_thumbmark) : null,
                 'right' => $resident->information->right_thumbmark ? getDOAsset($resident->information->right_thumbmark) : null,
             ]
+        ]);
+    }
+
+    public function contactInfo($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'id' => $resident->id,
+            'contact_no' => $resident->contact_no,
+        ]);
+    }
+
+    public function emergencyContact($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'emergency_contact' => $resident->information->emergency_contact,
         ]);
     }
 }
