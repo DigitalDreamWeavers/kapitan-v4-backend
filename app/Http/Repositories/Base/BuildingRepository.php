@@ -223,4 +223,19 @@ class BuildingRepository
             'owner_address' => $building->owner_address,
         ]);
     }
+
+    public function ownerContactInfo($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json(['message' => 'Building not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $building->id,
+            'owner_name' => $building->owner_name,
+            'owner_contact_no' => $building->owner_contact_no,
+        ]);
+    }
 }

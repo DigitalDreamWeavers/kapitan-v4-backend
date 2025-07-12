@@ -11,6 +11,8 @@ Route::group([
     Route::get('{id}/case-details', [BarangayVAWCController::class, 'caseDetails']);
     Route::get('{id}/logs', [BarangayVAWCController::class, 'logs']);
     Route::get('{id}/edit', [BarangayVAWCController::class, 'edit']);
+    Route::get('{id}/complainant-contact-details', [BarangayVAWCController::class, 'complainantContactDetails']);
+    Route::get('{id}/respondent-contact-details', [BarangayVAWCController::class, 'respondentContactDetails']);
 
     Route::get('/', [BarangayVAWCController::class, 'index']);
     Route::get('/{id}', [BarangayVAWCController::class, 'show']);

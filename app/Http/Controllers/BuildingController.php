@@ -174,4 +174,9 @@ class BuildingController extends Controller
 
         return response()->json($logs);
     }
+
+     public function ownerContactInfo($tenant, $id)
+    {
+        return $this->buildingRepository->ownerContactInfo($id);
+    }
 }

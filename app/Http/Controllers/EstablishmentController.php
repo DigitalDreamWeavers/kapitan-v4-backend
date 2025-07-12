@@ -171,4 +171,14 @@ class EstablishmentController extends Controller
 
         return response()->json($logs);
     }
+
+    public function establishmentContactDetails($tenant, $id)
+    {
+        return $this->establishmentRepository->establishmentContactDetails($id);
+    }
+
+    public function ownerContactInfo($tenant, $id)
+    {
+        return $this->establishmentRepository->ownerContactInfo($id);
+    }
 }

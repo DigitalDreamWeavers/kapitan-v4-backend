@@ -507,6 +507,7 @@ class ResidentRepository
 
         return response()->json([
             'id' => $resident->id,
+            'full_name' => $resident->fullName(),
             'contact_no' => $resident->contact_no,
         ]);
     }
@@ -522,6 +523,8 @@ class ResidentRepository
         }
 
         return response()->json([
+            'id' => $resident->id,
+            'full_name' => $resident->fullName(),
             'emergency_contact' => $resident->information->emergency_contact,
         ]);
     }

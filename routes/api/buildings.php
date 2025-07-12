@@ -5,6 +5,7 @@ use App\Http\Controllers\BuildingController;
 Route::group(['prefix' => 'buildings', 'middleware' => 'hasPermission:manage barangay buildings'], function () {
     Route::get('/puroks', [BuildingController::class, 'getPuroks']);
     Route::get('/streets', [BuildingController::class, 'getStreets']);
+    Route::get('/{id}/owner-contact-info', [BuildingController::class, 'ownerContactInfo']);
     Route::get('/{id}/edit', [BuildingController::class, 'edit']);
     Route::get('/{id}/basic-info', [BuildingController::class, 'basicInfo']);
     Route::get('/{id}/building-info', [BuildingController::class, 'buildingInfo']);

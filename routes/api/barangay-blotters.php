@@ -10,6 +10,8 @@ Route::group([
     Route::get('{id}/blotter-details', [BarangayBlotterController::class, 'blotterDetails']);
     Route::get('{id}/logs', [BarangayBlotterController::class, 'logs']);
     Route::get('{id}/edit', [BarangayBlotterController::class, 'edit']);
+    Route::get('{id}/complainant-contact-details', [BarangayBlotterController::class, 'complainantContactDetails']);
+    Route::get('{id}/respondent-contact-details', [BarangayBlotterController::class, 'respondentContactDetails']);
     
     Route::get('/', [BarangayBlotterController::class, 'index']);
     Route::get('/{id}', [BarangayBlotterController::class, 'show']);

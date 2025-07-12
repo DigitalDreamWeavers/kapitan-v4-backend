@@ -215,4 +215,34 @@ class EstablishmentRepository
             'owner_address' => $establishment->owner_address,
         ]);
     }
+
+    public function establishmentContactDetails($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $establishment->id,
+            'name' => $establishment->name,
+            'contact_no' => $establishment->contact_no,
+        ]);
+    }
+
+    public function ownerContactInfo($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json(['message' => 'Establishment not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $establishment->id,
+            'owner_name' => $establishment->owner_name,
+            'owner_contact_no' => $establishment->owner_contact_no,
+        ]);
+    }
 }

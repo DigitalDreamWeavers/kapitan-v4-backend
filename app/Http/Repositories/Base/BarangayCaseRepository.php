@@ -299,7 +299,9 @@ class BarangayCaseRepository
 
     public function basicInfo($id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json(['message' => 'Barangay case not found'], 404);
@@ -318,7 +320,9 @@ class BarangayCaseRepository
 
     public function caseDetails($id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json(['message' => 'Barangay case not found'], 404);
@@ -343,7 +347,9 @@ class BarangayCaseRepository
 
     public function logs($id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json(['message' => 'Barangay case not found'], 404);
@@ -357,7 +363,9 @@ class BarangayCaseRepository
 
     public function edit($id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json(['message' => 'Barangay case not found'], 404);
@@ -401,6 +409,40 @@ class BarangayCaseRepository
             'pangkat_member_position' => $case->pangkat_member_position,
             'warrant_officer_name' => $case->warrant_officer_name,
             'warrant_officer_position' => $case->warrant_officer_position,
+        ]);
+    }
+
+    public function complainantContactDetails($id)
+    {
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'name' => $case->complainant_type === 1 ? $case->complainantFullName() : $case->complainant_group_name,
+            'contact_no' => $case->complainant_mobile_no,
+        ]);
+    }
+
+    public function respondentContactDetails($id)
+    {
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'name' => $case->respondent_type ? $case->respondentFullName() : $case->respondent_group_name,
+            'contact_no' => $case->respondent_mobile_no,
         ]);
     }
 }

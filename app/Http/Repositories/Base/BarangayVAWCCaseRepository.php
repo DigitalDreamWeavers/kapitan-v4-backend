@@ -409,4 +409,34 @@ class BarangayVAWCCaseRepository
             'warrant_officer_position' => $case->warrant_officer_position,
         ]);
     }
+
+    public function complainantContactDetails($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'name' => $case->complainant_type === 1 ? $case->complainantFullName() : $case->complainant_group_name,
+            'contact_no' => $case->complainant_mobile_no,
+        ]);
+    }
+
+    public function respondentContactDetails($id)
+    {
+        $case = BarangayCase::find($id);
+
+        if (!$case) {
+            return response()->json(['message' => 'Barangay case notfound'], 404);
+        }
+
+        return response()->json([
+            'id' => $case->id,
+            'name' => $case->respondent_type ? $case->respondentFullName() : $case->respondent_group_name,
+            'contact_no' => $case->respondent_mobile_no,
+        ]);
+    }
 }
