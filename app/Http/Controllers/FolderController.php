@@ -34,9 +34,8 @@ class FolderController extends Controller
             ->where('name', 'documents')
             ->first();
 
-        $files = File::whereNull('folder_id')
-            ->whereNull('owner_id')
-            ->orWhere('owner_id', $userId)
+        $files = File::where('owner_id', $userId)
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return response()->json([

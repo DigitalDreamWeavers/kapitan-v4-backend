@@ -24,7 +24,7 @@ class FileController extends Controller
             // Validate the request
             $request->validate([
                 'file' => ['required', 'file', 'max:10240', 'mimes:jpg,jpeg,png,pdf,doc,docx,xlsx,txt,zip,rar'], // Max 10MB
-                'folder' => ['nullable', new FolderExists], // Optional folder ID
+                'parent_folder' => ['required', new FolderExists], // Optional folder ID
                 'name' => ['required', 'string', 'max:255'], // Optional file name
             ]);
 
@@ -38,7 +38,7 @@ class FileController extends Controller
             return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors()], 422);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['message' => 'An error occurred while uploading the file.'], 500);
+            return response()->json(['message' => 'An error occurred while uploading the file.' . $e->getMessage()], 500);
         }
     }
 }
