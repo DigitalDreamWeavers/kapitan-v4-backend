@@ -264,11 +264,11 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path)
     {
-        $endpoint = rtrim(config('app.do_endpoint'), '/');
-        $path = preg_replace('#/+#', '/', $path);
-        $path = ltrim($path, '/');
+        $endpoint = config('app.do_enpoint');
 
-        return $endpoint . '/' . $path;
+        $url = $endpoint . '/' . $path;
+       
+        return preg_replace('#(?<!:)//+#', '/', $url);
     }
 }
 
