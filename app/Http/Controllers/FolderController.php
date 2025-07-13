@@ -50,7 +50,7 @@ class FolderController extends Controller
                     "folder_id" => $file->folder_id,
                     "mime_type" => $file->mime_type,
                     "size" => $file->size,
-                    "path" => $file->path,
+                    "path" => getDOAsset($file->path),
                     "barangay_profile_id" => $file->barangay_profile_id,
                     "created_at" => $file->created_at->diffForHumans(),
                     "updated_at" => $file->updated_at->diffForHumans(),

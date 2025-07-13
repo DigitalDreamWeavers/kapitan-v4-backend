@@ -264,7 +264,9 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path)
     {
-        $endpoint = config('app.do_enpoint');
+        $endpoint = rtrim(config('app.do_endpoint'), '/');
+        $path = preg_replace('#/+#', '/', $path);
+        $path = ltrim($path, '/');
 
         return $endpoint . '/' . $path;
     }
