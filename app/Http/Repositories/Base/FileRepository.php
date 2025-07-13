@@ -38,7 +38,7 @@ class FileRepository
                 'path' => $this->saveFileAndPhoto(
                     'user/files',
                     $request,
-                    'path'
+                    'file'
                 ),
                 'owner_id' => auth()->id(),
                 'folder_id' => $folder->id,

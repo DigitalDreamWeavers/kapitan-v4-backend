@@ -123,4 +123,8 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    //DO asset
+
+    'do_enpoint' => env('DO_ENDPOINT')
+
 ];

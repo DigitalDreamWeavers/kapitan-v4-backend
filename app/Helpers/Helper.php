@@ -264,7 +264,7 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path)
     {
-        $endpoint = env('DO_ENDPOINT');
+        $endpoint = config('app.do_enpoint');
 
         return $endpoint . '/' . $path;
     }

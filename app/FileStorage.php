@@ -156,7 +156,7 @@ trait FileStorage
             ]);
 
             // Add extension that acceptable in here
-            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'xls', 'xlsx'];
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'xls', 'xlsx', 'pdf'];
 
             if (!in_array(strtolower($extension), $allowedExtensions)) {
                 Log::warning("Unsupported file extension: $extension");
