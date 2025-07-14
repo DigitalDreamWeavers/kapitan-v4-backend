@@ -25,7 +25,7 @@ class BarangayBusinessTypeController extends Controller
             $businessTypes->where('name', 'like', '%' . $request->input('search') . '%');
         }
 
-        return ListResource::collection($businessTypes->get());
+        return ListResource::collection($businessTypes->paginate(10));
     }
 
     public function store(Request $request)

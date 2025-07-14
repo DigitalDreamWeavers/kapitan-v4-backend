@@ -15,9 +15,9 @@ trait PrimeXDrive
         $this->folderRepository = new FolderRepository;
     }
 
-    private function createNonExistingPublicFolder($name)
+    private function createNonExistingPublicFolder($name, $mimeType)
     {
-        $photoFolder = Folder::where('name', 'photos')
+        $parentFolder = Folder::where('name', str_starts_with($mimeType, 'image/') ? 'photos' : 'documents')
             ->where('owner_id', null)
             ->where('parent_id', null)
             ->where('barangay_profile_id', tenant('id'))
@@ -26,7 +26,7 @@ trait PrimeXDrive
         $folderToCreate = Folder::where('name', $name)
             ->where('owner_id', null)
             ->where('barangay_profile_id', tenant('id'))
-            ->where('parent_id', $photoFolder->id)
+            ->where('parent_id', $parentFolder->id)
             ->where('name', $name)
             ->exists();
 
@@ -34,7 +34,7 @@ trait PrimeXDrive
             Folder::create([
                 'name' => $name,
                 'owner_id' => null,
-                'parent_id' => $photoFolder->id,
+                'parent_id' => $parentFolder->id,
                 'barangay_profile_id' => tenant('id'),
             ]);
         }
@@ -43,8 +43,8 @@ trait PrimeXDrive
 
     public function uploadPDriveFile($payLoad)
     {
-        $this->folderRepository->checkIfUserHasFolderIfNoneCreate();
-        $this->createNonExistingPublicFolder($payLoad['folder']);
+        // $this->folderRepository->checkIfUserHasFolderIfNoneCreate();
+        $this->createNonExistingPublicFolder($payLoad['folder'], $payLoad['mime_type']);
         // Get folder
         $folder = Folder::where('name', $payLoad['folder'])
             ->where('owner_id', null)
