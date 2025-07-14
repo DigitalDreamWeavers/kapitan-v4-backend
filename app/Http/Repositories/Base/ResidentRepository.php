@@ -528,5 +528,17 @@ class ResidentRepository
             'emergency_contact' => $resident->information->emergency_contact,
         ]);
     }
+
+    public function documentTemplates()
+    {
+        $templates = tenant()->templates()->where('constituent_type_id', 2)->get();
+
+        return response()->json($templates->map(function ($template) {
+            return [
+                'id' => $template->id,
+                'name' => $template->name,
+            ];
+        }));
+    }
 }
 

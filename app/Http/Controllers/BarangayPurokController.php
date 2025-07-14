@@ -22,7 +22,7 @@ class BarangayPurokController extends Controller
             function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->search . '%');
             }
-        )->get();
+        )->paginate(10);
 
         return ListResource::collection($puroks);
     }

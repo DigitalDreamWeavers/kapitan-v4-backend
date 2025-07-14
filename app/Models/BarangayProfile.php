@@ -117,6 +117,11 @@ class BarangayProfile extends Model
         return $this->hasMany(BarangayBlotter::class, 'barangay_profile_id');
     }
 
+    public function templates()
+    {
+        return $this->hasMany(BarangayTemplate::class, 'barangay_profile_id');
+    }
+
     public function caseSetting()
     {
         return $this->hasOne(BarangayCaseSetting::class, 'barangay_profile_id');

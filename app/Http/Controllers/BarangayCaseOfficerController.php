@@ -26,7 +26,7 @@ class BarangayCaseOfficerController extends Controller
             $query->where('name', 'like', '%' . $request->search . '%');
         });
 
-        return ListResource::collection($barangayCaseOfficers->get());
+        return ListResource::collection($barangayCaseOfficers->paginate(10));
     }
 
     public function show($tenant, $id)
