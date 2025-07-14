@@ -10,7 +10,4 @@ Route::group([
     Route::get('/', [BarangayCaseSettingController::class, 'index']);
     Route::post('/', [BarangayCaseSettingController::class, 'update']);
     Route::post('/update-header-border', [BarangayCaseSettingController::class, 'updateHeaderBorder']);
-    Route::get('/officials', [BarangayCaseSettingController::class, 'officials']);
-    Route::get('/case-members', [BarangayCaseSettingController::class, 'caseMembers']);
-    Route::get('/case-officers', [BarangayCaseSettingController::class, 'caseOfficers']);
 });
