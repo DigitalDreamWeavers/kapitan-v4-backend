@@ -41,7 +41,7 @@
         }
 
         .mtop {
-            margin-top: 50px;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -54,7 +54,7 @@
         </div>
 
         <p class="text">Developed and Maintained by
-            <br /> <b>PrimeX Ventures, Inc.</b>
+            <br /> <b>PrimeX Ventures Inc.</b>
         </p>
         <br />
 
