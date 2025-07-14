@@ -82,19 +82,4 @@ class BarangayDocumentTemplateController extends Controller
     {
         return $this->barangayDocumentTemplateRepository->show($id);
     }
-
-    public function docTypes()
-    {
-        return $this->barangayDocumentTemplateRepository->docTypes();
-    }
-
-    public function officials()
-    {
-        return $this->barangayDocumentTemplateRepository->officials();
-    }
-
-    public function accounts()
-    {
-        return $this->barangayDocumentTemplateRepository->accounts();
-    }
 }

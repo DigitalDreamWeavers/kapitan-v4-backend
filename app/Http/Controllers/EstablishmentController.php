@@ -120,30 +120,6 @@ class EstablishmentController extends Controller
         }
     }
 
-    public function getPuroks()
-    {
-        $puroks = BarangayPurok::all();
-
-        return response()->json($puroks->map(function ($purok) {
-            return [
-                'id' => $purok->id,
-                'name' => $purok->name,
-            ];
-        }));
-    }
-
-    public function getStreets()
-    {
-        $streets = BarangayStreet::all();
-
-        return response()->json($streets->map(function ($street) {
-            return [
-                'id' => $street->id,
-                'name' => $street->name,
-            ];
-        }));
-    }
-
     public function edit($tenant, $id)
     {
         return $this->establishmentRepository->edit($id);
