@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
+use App\Models\File;
 use App\Models\Folder;
+use App\PrimeXDrive;
+use Exception;
 use Illuminate\Http\Request;
 use App\Rules\Folder\FolderExists;
 use Illuminate\Support\Facades\DB;
@@ -10,6 +14,7 @@ use App\Http\Repositories\Base\FileRepository;
 
 class FileController extends Controller
 {
+    use FileStorage, PrimeXDrive;
     private $fileRepository;
 
     public function __construct()
@@ -36,9 +41,33 @@ class FileController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             DB::rollBack();
             return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors()], 422);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['message' => 'An error occurred while uploading the file.' . $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $file = File::find($id);
+
+            if (!$file) {
+                return response()->json(['message' => 'File not found.'], 404);
+            }
+
+            // Delete the file from storage
+            $this->deleteFileAndPhoto($file->path);
+            $this->deletePDriveFile($file->path);
+
+            DB::commit();
+
+            return response()->json(['message' => 'File deleted successfully.'], 200);
+
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'An error occurred while deleting the file.' . $e->getMessage()], 500);
         }
     }
 }
