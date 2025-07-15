@@ -540,5 +540,28 @@ class ResidentRepository
             ];
         }));
     }
+
+    public function documents($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json($resident->documents->map(function ($document) {
+            return [
+                'id' => $document->id,
+                'code' => $document->code,
+                'valid_until' => $document->content && isset($document->content['expiration_date'])
+                    ? Carbon::parse($document->content['expiration_date'])->format('F j, Y')
+                    : null,
+                'created_by' => $document->createdBy->profile->fullName(),
+                'created_at' => $document->created_at->diffForHumans(),
+            ];
+        }));
+    }
 }
 

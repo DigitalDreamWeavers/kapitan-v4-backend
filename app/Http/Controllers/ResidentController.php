@@ -252,4 +252,9 @@ class ResidentController extends Controller
     {
         return $this->residentRepository->documentTemplates();
     }
+
+    public function documents($tenant, $id)
+    {
+        return $this->residentRepository->documents($id);
+    }
 }

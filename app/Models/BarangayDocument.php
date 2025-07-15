@@ -103,7 +103,7 @@ class BarangayDocument extends Model
     public function expirationDate()
     {
         $content = $this->content
-            ? json_decode($this->content)
+            ? $this->content
             : null;
 
         return property_exists($content, 'expiration_date')
@@ -114,7 +114,7 @@ class BarangayDocument extends Model
     public function issuanceDate()
     {
         $content = $this->content
-            ? json_decode($this->content)
+            ? $this->content
             : null;
 
         return property_exists($content, 'issuance_date')

@@ -86,7 +86,7 @@ class BarangayDocumentRepository
             ]);
         }
 
-         if ($request->hasFile('right_signature')) {
+        if ($request->hasFile('right_signature')) {
             $this->uploadPDriveFile([
                 'folder' => 'documents-signatures',
                 'path' => $newDocument->right_signature,
