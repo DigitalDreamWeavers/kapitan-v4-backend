@@ -78,23 +78,30 @@ class BarangayDocumentTemplateController extends Controller
         }
     }
 
-    public function show($tenant, $id) 
+    public function show($tenant, $id)
     {
         return $this->barangayDocumentTemplateRepository->show($id);
     }
 
-    public function docTypes()
+    public function destroy($tenant, $id)
     {
-        return $this->barangayDocumentTemplateRepository->docTypes();
-    }
+        DB::beginTransaction();
+        try {
+            $template = BarangayTemplate::find($id);
 
-    public function officials()
-    {
-        return $this->barangayDocumentTemplateRepository->officials();
-    }
+            $template->delete();
+            
+            DB::commit();
 
-    public function accounts()
-    {
-        return $this->barangayDocumentTemplateRepository->accounts();
+            return response()->json([
+                'message' => 'Barangay template deleted successfully.'
+            ]);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'An error occurred while processing your request.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 }

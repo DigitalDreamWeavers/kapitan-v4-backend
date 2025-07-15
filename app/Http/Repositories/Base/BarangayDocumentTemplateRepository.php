@@ -84,65 +84,6 @@ class BarangayDocumentTemplateRepository
         return 'BRGY' . $psgcCode . '-TMP' . leadingZeros($count + 1);
     }
 
-    public function docTypes()
-    {
-        $docTypes = DocumentType::all();
-
-        return response()->json(
-            $docTypes->map(function ($docType) {
-                return [
-                    'id' => $docType->id,
-                    'code' => $docType->code,
-                    'constituent_type' => [
-                        'id' => $docType->constituent_type_id,
-                        'name' => $docType->constituentTypes[$docType->constituent_type_id]
-                    ],
-                    'name' => $docType->name,
-                    'description' => $docType->description,
-                    'created_at' => $docType->created_at->toDateTimeString(),
-                    'updated_at' => $docType->updated_at ? $docType->updated_at->toDateTimeString() : $docType->created_at->toDateTimeString(),
-                    'view' => $docType->view,
-                    'options' => $docType->options,
-                    'content' => $docType->content,
-                    'inputs' => $docType->inputs,
-                    'tables' => $docType->tables,
-                    'approvals' => $docType->approvals,
-                    'left_signature' => $docType->left_signature,
-                    'right_signature' => $docType->right_signature,
-                ];
-            })
-        );
-    }
-
-    public function officials()
-    {
-        $officials = tenant()->officials;
-
-        return response()->json(
-            $officials->map(function ($official) {
-                return [
-                    'id' => $official->id,
-                    'name' => trim(($official->prefix ?? '') . ' ' . $official->name),
-                    'position' => $official->position->name,
-                    'order_no' => $official->order_no,
-                ];
-            })
-        );
-    }
-
-    public function accounts()
-    {
-        $accounts = tenant()->profiles;
-
-        return response()->json($accounts->map(function ($account) {
-            return [
-                'id' => $account->id,
-                'name' => $account->fullName(),
-                'role' => $account->user->role->name,
-            ];
-        }));
-    }
-
     public function show($id)
     {
         $template = BarangayTemplate::find($id);

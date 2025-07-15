@@ -75,41 +75,4 @@ class BarangayCaseSettingController extends Controller
             ], 500);
         }
     }
-
-    public function officials(Request $request)
-    {
-        $officials = BarangayOfficial::all();
-
-        return response()->json($officials->map(function ($official) {
-            return [
-                'id' => $official->id,
-                'name' => $official->preffix ? $official->preffix . ' ' : '' . $official->name,
-            ];
-        }));
-    }
-
-    public function caseMembers(Request $request)
-    {
-        $caseMembers = BarangayCaseMember::all();
-
-        return response()->json($caseMembers->map(function ($member) {
-            return [
-                'id' => $member->id,
-                'name' => $member->name,
-            ];
-        }));
-    }
-
-    public function caseOfficers(Request $request)
-    {
-        $caseOfficers = BarangayCaseOfficer::all();
-
-        return response()->json($caseOfficers->map(function ($officers) {
-            return [
-                'id' => $officers->id,
-                'name' => $officers->name,
-            ];
-        }));
-    }
-
 }
