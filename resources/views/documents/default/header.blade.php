@@ -5,7 +5,7 @@
                 <td width="20%">
                     <div class="ap-header-logo">
                         @if($barangay->barangay_logo)
-                            <img src="{{ getDOAsset($barangay->barangay_logo) }} }}" height="150" width="150">
+                            <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="150" width="150">
                         @else
                             <div style="
                                                     width: 100px;

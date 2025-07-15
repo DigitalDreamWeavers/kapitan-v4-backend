@@ -86,7 +86,7 @@ class BarangayDocumentRepository
             ]);
         }
 
-         if ($request->hasFile('right_signature')) {
+        if ($request->hasFile('right_signature')) {
             $this->uploadPDriveFile([
                 'folder' => 'documents-signatures',
                 'path' => $newDocument->right_signature,
@@ -125,7 +125,7 @@ class BarangayDocumentRepository
         );
 
 
-        $url = env('APP_URL') . '/documents/' . $document->code;
+        $url = config('app.doc_verification_url') . '/document/verify/' . $document->code;
 
         $qr = new Builder(
             writer: new PngWriter(),
@@ -192,6 +192,7 @@ class BarangayDocumentRepository
         $count = BarangayDocument::where('barangay_profile_id', tenant()->id)
             ->where('template_type', get_class($template))
             ->where('template_id', $template->id)
+            ->withTrashed()
             ->count();
 
         return substr($template->name, 0, 3) . '-' . $psgcCode . '-' . leadingZeros($count + 1);

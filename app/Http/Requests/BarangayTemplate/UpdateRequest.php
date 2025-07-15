@@ -10,6 +10,18 @@ class UpdateRequest extends FormRequest
     /**
      * Determine if the user is authorized to make this request.
      */
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'approvals' => json_decode($this->input('approvals'), true),
+            'tables' => json_decode($this->input('tables'), true),
+            'options' => json_decode($this->input('options'), true),
+            'content' => json_decode($this->input('content'), true),
+            'view' => json_decode($this->input('view'), true),
+            'inputs' => json_decode($this->input('inputs'), true),
+        ]);
+    }
+    
     public function authorize(): bool
     {
         return true;
