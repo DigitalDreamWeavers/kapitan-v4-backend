@@ -18,42 +18,41 @@
                 $initials = collect(explode(' ', $officialName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
             @endphp
             @if($official->show_certificate)
-                @if($index === 0)
-                    @if($official->show_certificate_photo)
-                        <div class="ap-list-image">
-                            @if($official->photo)
-                                <img src="{{ getDOAsset($official->photo) }}" alt="">
-                            @endif
-                        </div>
-                    @endif
 
-                    <div class="ap-list-item">
-                        <p class="ap-list-item-title item-first">
-                            {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
-                        </p>
-                        @if($official->show_certificate_position)
-                            <small class="ap-list-item-subtitle">{{ $official->position->name }}</small>
-                        @endif
-                    </div>
-                @else
-                    <div class="ap-list-item">
-                        <p class="ap-list-item-title">
-                            {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
-                        </p>
-
-                        @if($official?->show_certificate_committees)
-                            @php
-                                $committees = $official->committees
-                                    ? explode('~', $official->committees)
-                                    : [];
-                            @endphp
-
-                            @foreach($committees as $committee)
-                                <div class="ap-list-item-label">{{ $committee }}</div>
-                            @endforeach
+                @if($official->show_certificate_photo)
+                    <div class="ap-list-image">
+                        @if($official->photo)
+                            <img src="{{ getDOAsset($official->photo) }}" alt="">
                         @endif
                     </div>
                 @endif
+
+                <div class="ap-list-item">
+                    <p class="ap-list-item-title item-first">
+                        {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                    </p>
+                    @if($official->show_certificate_position)
+                        <small class="ap-list-item-subtitle">{{ $official->position->name }}</small>
+                    @endif
+                </div>
+
+                <!-- <div class="ap-list-item">
+                            <p class="ap-list-item-title">
+                                {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                            </p>
+
+                            @if($official?->show_certificate_committees)
+                                @php
+                                    $committees = $official->committees
+                                        ? explode('~', $official->committees)
+                                        : [];
+                                @endphp
+
+                                @foreach($committees as $committee)
+                                    <div class="ap-list-item-label">{{ $committee }}</div>
+                                @endforeach
+                            @endif
+                        </div> -->
             @endif
         @endforeach
     </div>

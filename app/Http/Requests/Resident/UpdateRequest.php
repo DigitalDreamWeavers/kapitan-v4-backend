@@ -116,8 +116,8 @@ class UpdateRequest extends FormRequest
             'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
             'educational_attainment.*.school' => ['required_with:educational_attainment', 'string', 'max:255'],
             'educational_attainment.*.level' => ['required_with:educational_attainment', 'string', 'max:50'],
-            'educational_attainment.*.start_date' => ['required_with:educational_attainment', 'date'],
-            'educational_attainment.*.end_date' => ['nullable', 'date', 'after_or_equal:educational_attainment.*.start_date'],
+            'educational_attainment.*.start_date' => ['required_with:educational_attainment', 'digits:4'],
+            'educational_attainment.*.end_date' => ['nullable', 'digits:4', 'gte:educational_attainment.*.start_date'],
             'educational_attainment.*.currently_studying' => ['required_with:educational_attainment', 'boolean'],
             'educational_attainment.*.course' => ['nullable', 'string', 'max:255'],
 
@@ -127,9 +127,9 @@ class UpdateRequest extends FormRequest
             'work_experiences.*.position' => ['required_with:work_experiences', 'string', 'max:255'],
             'work_experiences.*.type_of_employment' => ['nullable', 'string', 'max:255'],
             'work_experiences.*.job_description' => ['nullable', 'string', 'max:255'],
-            'work_experiences.*.start_date' => ['required_with:work_experiences', 'date'],
+            'work_experiences.*.start_date' => ['required_with:work_experiences', 'digits:4'],
             'work_experiences.*.currently_working' => ['required_with:work_experiences', 'boolean'],
-            'work_experiences.*.end_date' => ['nullable', 'date', 'after_or_equal:work_experiences.*.start_date'],
+            'work_experiences.*.end_date' => ['nullable', 'digits:4', 'gte:work_experiences.*.start_date'],
 
             // emergency contact
             'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
