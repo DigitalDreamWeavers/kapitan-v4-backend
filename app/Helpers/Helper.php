@@ -267,7 +267,7 @@ if (!function_exists('getDOAsset')) {
         $endpoint = config('app.do_enpoint');
 
         $url = $endpoint . '/' . $path;
-       
+
         return preg_replace('#(?<!:)//+#', '/', $url);
     }
 }

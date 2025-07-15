@@ -8,7 +8,7 @@ use App\Observers\BuildingObserver as Observer;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class Building extends Model
 {
-    use Observer, SoftDeletes;
+    use Observer, SoftDeletes, HasTenantScope;
 
     protected $fillable = [
         'code',

@@ -1,17 +1,26 @@
 <?php
 
 namespace App\Http\Repositories\Base;
+use Carbon\Carbon;
+use App\FileStorage;
 
+use App\PrimeXDrive;
 use App\Models\Building;
 use App\Models\Resident;
 use App\Models\Establishment;
 use App\Models\BarangayDocument;
-use App\PrimeXDrive;
+use Endroid\QrCode\Builder\Builder;
+use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Support\Facades\Auth;
+use Endroid\QrCode\Encoding\Encoding;
+use Endroid\QrCode\RoundBlockSizeMode;
+use Endroid\QrCode\Label\Font\OpenSans;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Endroid\QrCode\Label\LabelAlignment;
 
 class BarangayDocumentRepository
 {
-    use PrimeXDrive;
+    use PrimeXDrive, FileStorage;
     private $pdfRepository;
 
     public function __construct()
@@ -50,13 +59,43 @@ class BarangayDocumentRepository
                 ? json_encode($request['approvals'])
                 : null,
             'left_signature' => !$request['left_signature_for_upload']
-                ? $template->left_signature
+                ? $this->saveFileAndPhoto(
+                    'document/signature/left',
+                    $request,
+                    'left_signature'
+                )
                 : null,
             'right_signature' => !$request['right_signature_for_upload']
-                ? $template->right_signature
+                ? $this->saveFileAndPhoto(
+                    'document/signature/right',
+                    $request,
+                    'right_signature'
+                )
                 : null,
             'created_by' => Auth::id()
         ]);
+
+        if ($request->hasFile('left_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $newDocument->left_signature,
+                'name' => $newDocument->code . '-left-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'left_signature'),
+                'current_path' => null,
+                'mime_type' => $request->file('left_signature')->getClientMimeType(),
+            ]);
+        }
+
+         if ($request->hasFile('right_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $newDocument->right_signature,
+                'name' => $newDocument->code . '-right-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'right_signature'),
+                'current_path' => null,
+                'mime_type' => $request->file('right_signature')->getClientMimeType(),
+            ]);
+        }
 
         return response()->json([
             'message' => 'Barangay document created successfully.',
@@ -85,10 +124,34 @@ class BarangayDocumentRepository
             '.pdf'
         );
 
+
+        $url = env('APP_URL') . '/documents/' . $document->code;
+
+        $qr = new Builder(
+            writer: new PngWriter(),
+            writerOptions: [],
+            validateResult: false,
+            data: $url,
+            encoding: new Encoding('UTF-8'),
+            errorCorrectionLevel: ErrorCorrectionLevel::High,
+            size: 300,
+            margin: 10,
+            roundBlockSizeMode: RoundBlockSizeMode::Margin,
+            logoResizeToWidth: 50,
+            logoPunchoutBackground: true,
+            labelText: 'This is the label',
+            labelFont: new OpenSans(20),
+            labelAlignment: LabelAlignment::Center,
+        );
+
+
+        $qrBase64 = base64_encode($qr->build()->getString());
+
         $pdf = \PDF::loadView(
             "documents.{$file}.index",
             [
                 'document' => $document,
+                'qrBase64' => $qrBase64
             ]
         )
             ->setOption('margin-bottom', '0mm')

@@ -7,4 +7,5 @@ Route::prefix('barangay-document-templates')->middleware('hasPermission:manage b
     Route::get('/', [BarangayDocumentTemplateController::class, 'index']);
     Route::post('/', [BarangayDocumentTemplateController::class, 'store']);
     Route::put('/{id}', [BarangayDocumentTemplateController::class, 'update']);
+    Route::delete('/{id}', [BarangayDocumentTemplateController::class, 'destroy']);
 });
