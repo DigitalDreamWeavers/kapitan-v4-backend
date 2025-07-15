@@ -79,7 +79,9 @@ class BarangayDocumentTemplateRepository
     {
         $psgcCode = tenant()->barangay->psgc_code;
 
-        $count = BarangayTemplate::where('barangay_profile_id', tenant()->id)->count();
+        $count = BarangayTemplate::where('barangay_profile_id', tenant()->id)
+            ->withTrashed()
+            ->count();
 
         return 'BRGY' . $psgcCode . '-TMP' . leadingZeros($count + 1);
     }
