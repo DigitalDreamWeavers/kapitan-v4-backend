@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 use App\Observers\EstablishmentObserver as Observer;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class Establishment extends Model
 {
-    use Observer, SoftDeletes;
+    use Observer, SoftDeletes, HasTenantScope;
 
     protected $fillable = [
         'code',

@@ -60,6 +60,11 @@ class MyBarangayController extends Controller
                     'name' => trim(($official->prefix ?? '') . ' ' . $official->name),
                     'position' => $official->position->name,
                     'order_no' => $official->order_no,
+                    'photo' => $official->photo ? getDOAsset($official->photo) : null,
+                    'show_certificate' => $official->show_certificate,
+                    'show_certificate_position' => $official->show_certificate_position,
+                    'show_certificate_photo' => $official->show_certificate_photo,
+                    'show_certificate_committees' => $official->show_certificate_committees,
                 ];
             })
         );
