@@ -12,4 +12,6 @@ Route::prefix('my-barangay')->group(function () {
     Route::get('/case-types', [MyBarangayController::class, 'getCaseTypes']);
     Route::get('/case-officers', [MyBarangayController::class, 'getCaseOfficers']);
     Route::get('/case-members', [MyBarangayController::class, 'getCaseMembers']);
+    Route::get('/', [MyBarangayController::class, 'index']);
+    Route::post('/update-profile', [MyBarangayController::class, 'updateProfile']);
 });

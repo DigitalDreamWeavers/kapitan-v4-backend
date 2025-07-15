@@ -18,15 +18,6 @@ Route::post('/reset-password/{token}', [AuthController::class, 'resetPassword'])
 Route::middleware(['auth:sanctum', 'tenant.activated'])
     ->prefix('{tenant}')
     ->group(function () {
-
-        Route::get('/', function (Request $request) {
-            return response()->json(['message' => tenant()]);
-        });
-
-        Route::get('/user', function () {
-            return response()->json(auth()->user());
-        });
-
         include base_path('routes/api/barangay-profiles.php');
         include base_path('routes/api/barangay-officials.php');
         include base_path('routes/api/residents.php');

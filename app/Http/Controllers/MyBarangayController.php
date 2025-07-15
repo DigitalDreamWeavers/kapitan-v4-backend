@@ -2,16 +2,94 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
+use Carbon\Carbon;
+use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\DocumentType;
 use Illuminate\Http\Request;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
 use App\Models\BarangayCaseMember;
+use Illuminate\Support\Facades\DB;
 use App\Models\BarangayCaseOfficer;
 use App\Models\BarangayBusinessType;
+use App\Http\Requests\MyBarangay\UpdateRequest;
 
 class MyBarangayController extends Controller
 {
+    use FileStorage, PrimeXDrive;
+    public function index()
+    {
+        return response()->json(tenant());
+    }
+
+    public function updateProfile(UpdateRequest $request)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validated();
+
+            $currentBarangayLogo = tenant()->barangay_logo;
+            $currentCityLogo = tenant()->city_logo;
+
+            tenant()->update([
+                'address' => $request->address ? $request->address : tenant()->address,
+                'contact_no' => $request->contact_no ? $request->contact_no : tenant()->contact_no,
+                'tagline' => $request->tagline ? $request->tagline : tenant()->tagline,
+                'barangay_logo' => $request->hasFile('barangay_logo') ? $this->updateFileAndPhoto(
+                    $request,
+                    tenant()->barangay_logo,
+                    'logo/barangay',
+                    'barangay_logo'
+                ) : tenant()->barangay_logo,
+                'city_logo' => $request->hasFile('city_logo') ? $this->updateFileAndPhoto(
+                    $request,
+                    tenant()->city_logo,
+                    'logo/city',
+                    'city_logo'
+                ) : tenant()->city_logo,
+            ]);
+
+            if ($request->hasFile('barangay_logo')) {
+                $this->uploadPDriveFile(
+                    [
+                        'folder' => 'logo-barangay',
+                        'path' => tenant()->barangay_logo,
+                        'name' => tenant()->barangay->name . '-barangay-logo-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                        'size' => getFileSizeInMB($request, 'barangay_logo'),
+                        'current_path' => $currentBarangayLogo,
+                        'mime_type' => $request->file('barangay_logo')->getClientMimeType(),
+                    ]
+                );
+            }
+
+            if ($request->hasFile('city_logo')) {
+                $this->uploadPDriveFile(
+                    [
+                        'folder' => 'logo-city',
+                        'path' => tenant()->city_logo,
+                        'name' => tenant()->city->name . '-city-logo-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                        'size' => getFileSizeInMB($request, 'city_logo'),
+                        'current_path' => $currentCityLogo,
+                        'mime_type' => $request->file('city_logo')->getClientMimeType(),
+                    ]
+                );
+            }
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Profile updated successfully.',
+                'data' => tenant()
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'message' => 'Failed to update profile.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
     public function getPuroks()
     {
         $puroks = BarangayPurok::all();
