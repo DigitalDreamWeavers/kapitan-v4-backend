@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories\Base;
 
+use App\Http\Resources\BarangayDocument\ListResource;
 use App\PrimeXDrive;
 use Carbon\Carbon;
 use App\FileStorage;
@@ -237,5 +238,18 @@ class BuildingRepository
             'owner_name' => $building->owner_name,
             'owner_contact_no' => $building->owner_contact_no,
         ]);
+    }
+
+    public function documents($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json([
+                'message' => 'Building not found'
+            ], 404);
+        }
+
+        return ListResource::collection($building->documents()->orderBy('created_at', 'desc')->paginate(10));
     }
 }

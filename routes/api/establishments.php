@@ -9,6 +9,7 @@ Route::group(['prefix' => 'establishments', 'middleware' => 'hasPermission:manag
     Route::get('/{id}/basic-info', [EstablishmentController::class, 'basicInfo']);
     Route::get('/{id}/business-info', [EstablishmentController::class, 'businessInfo']);
     Route::get('/{id}/logs', [EstablishmentController::class, 'logs']);
+    Route::get('/{id}/documents', [EstablishmentController::class, 'documents']);
 
     Route::get('/', [EstablishmentController::class, 'index']);
     Route::get('/{id}', [EstablishmentController::class, 'show']);

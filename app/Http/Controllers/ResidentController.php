@@ -248,11 +248,6 @@ class ResidentController extends Controller
         return $this->residentRepository->emergencyContact($id);
     }
 
-    public function documentTemplates()
-    {
-        return $this->residentRepository->documentTemplates();
-    }
-
     public function documents($tenant, $id)
     {
         return $this->residentRepository->documents($id);

@@ -2,12 +2,13 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\BarangayPurok;
 use App\Models\Establishment;
 use App\Models\BarangayStreet;
-use App\PrimeXDrive;
-use Carbon\Carbon;
+use App\Http\Resources\BarangayDocument\ListResource;
 
 class EstablishmentRepository
 {
@@ -244,5 +245,18 @@ class EstablishmentRepository
             'owner_name' => $establishment->owner_name,
             'owner_contact_no' => $establishment->owner_contact_no,
         ]);
+    }
+
+    public function documents($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json([
+                'message' => 'Establishment not found'
+            ], 404);
+        }
+
+       return ListResource::collection($establishment->documents()->orderBy('created_at', 'desc')->paginate(10));
     }
 }

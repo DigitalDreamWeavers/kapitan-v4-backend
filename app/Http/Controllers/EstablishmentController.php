@@ -157,4 +157,9 @@ class EstablishmentController extends Controller
     {
         return $this->establishmentRepository->ownerContactInfo($id);
     }
+
+    public function documents($tenant, $id)
+    {
+        return $this->establishmentRepository->documents($id);
+    }
 }

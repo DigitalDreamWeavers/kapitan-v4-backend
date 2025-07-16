@@ -29,7 +29,18 @@ class BarangayDocumentRepository
     }
     public function store($request)
     {
-        $constituent = Resident::find($request['constituent_id']);
+        if ($request['constituent_type_id'] == 1) {
+            return response()->json([
+                'message' => 'Invalid constituent type for Barangay Document.'
+            ], 400);
+        } else if ($request['constituent_type_id'] == 2) {
+            $constituent = Resident::find($request['constituent_id']);
+        } else if ($request['constituent_type_id'] == 3) {
+            $constituent = Establishment::find($request['constituent_id']);
+        } else if ($request['constituent_type_id'] == 4) {
+            $constituent = Building::find($request['constituent_id']);
+        }
+
 
         $template = tenant()->templates()->find($request['template_id']);
 

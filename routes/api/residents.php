@@ -37,7 +37,6 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::get('/{id}/edit', [ResidentController::class, 'edit']);
         Route::post('/check', [ResidentController::class, 'checkExistingResident']);
         Route::get('/activities/{id}', [ResidentController::class, 'activities']);
-        Route::get('/document-templates', [ResidentController::class, 'documentTemplates']);
         Route::post('/{id}', [ResidentController::class, 'update']);
     });
 });
