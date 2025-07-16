@@ -151,8 +151,13 @@ class BuildingController extends Controller
         return response()->json($logs);
     }
 
-     public function ownerContactInfo($tenant, $id)
+    public function ownerContactInfo($tenant, $id)
     {
         return $this->buildingRepository->ownerContactInfo($id);
+    }
+
+    public function documents($tenant, $id)
+    {
+        return $this->buildingRepository->documents($id);
     }
 }

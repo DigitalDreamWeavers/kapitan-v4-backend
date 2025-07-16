@@ -90,7 +90,7 @@ class BarangayDocumentTemplateController extends Controller
             $template = BarangayTemplate::find($id);
 
             $template->delete();
-            
+
             DB::commit();
 
             return response()->json([
@@ -103,5 +103,21 @@ class BarangayDocumentTemplateController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+
+    public function getTemplatesByConstituentType(Request $request)
+    {
+        $request->validate([
+            'constituent_type_id' => ['required', 'integer', 'in:1,2,3,4']
+        ]);
+        
+        $templates = tenant()->templates()->where('constituent_type_id', $request->constituent_type_id)->get();
+
+        return response()->json($templates->map(function ($template) {
+            return [
+                'id' => $template->id,
+                'name' => $template->name,
+            ];
+        }));
     }
 }

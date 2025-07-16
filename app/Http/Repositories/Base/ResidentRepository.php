@@ -3,6 +3,7 @@
 namespace App\Http\Repositories\Base;
 
 use App\FileStorage;
+use App\Http\Resources\BarangayDocument\ListResource;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
 use App\Models\Resident;
@@ -297,7 +298,9 @@ class ResidentRepository
             'barangay' => $resident->barangay->name,
             'city' => $resident->city->name,
             'province' => $resident->province->name,
-            'gender' => $resident->genders[$resident->gender]
+            'gender' => $resident->genders[$resident->gender],
+            'date_of_birth' => $resident->date_of_birth,
+            'place_of_birth' => $resident->information->place_of_birth,
         ]);
     }
 
@@ -529,18 +532,6 @@ class ResidentRepository
         ]);
     }
 
-    public function documentTemplates()
-    {
-        $templates = tenant()->templates()->where('constituent_type_id', 2)->get();
-
-        return response()->json($templates->map(function ($template) {
-            return [
-                'id' => $template->id,
-                'name' => $template->name,
-            ];
-        }));
-    }
-
     public function documents($id)
     {
         $resident = Resident::find($id);
@@ -551,17 +542,7 @@ class ResidentRepository
             ], 404);
         }
 
-        return response()->json($resident->documents->map(function ($document) {
-            return [
-                'id' => $document->id,
-                'code' => $document->code,
-                'valid_until' => $document->content && isset($document->content['expiration_date'])
-                    ? Carbon::parse($document->content['expiration_date'])->format('F j, Y')
-                    : null,
-                'created_by' => $document->createdBy->profile->fullName(),
-                'created_at' => $document->created_at->diffForHumans(),
-            ];
-        }));
+        return ListResource::collection($resident->documents()->orderBy('created_at', 'desc')->paginate(10));
     }
 }
 

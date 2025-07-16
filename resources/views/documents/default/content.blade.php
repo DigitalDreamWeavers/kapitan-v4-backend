@@ -176,25 +176,25 @@
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_north}}',
-                    strtoupper($constituent->north),
+                    strtoupper($constituent->landmark_north),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_south}}',
-                    strtoupper($constituent->south),
+                    strtoupper($constituent->landmark_south),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_east}}',
-                    strtoupper($constituent->east),
+                    strtoupper($constituent->landmark_east),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_west}}',
-                    strtoupper($constituent->west),
+                    strtoupper($constituent->landmark_west),
                     $modifiedContentBody
                 );
 
