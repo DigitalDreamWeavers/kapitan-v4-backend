@@ -8,6 +8,15 @@ class ResidentRelative extends Model
 {
     public $searchFields = [];
 
+    protected $fillable = [
+        'resident_id',
+        'related_resident_id',
+        'relationship',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
     public $filterFields = [
         'residentCode' => 'slug:resident_id'
     ];
@@ -115,16 +124,13 @@ class ResidentRelative extends Model
 
     public function toArray()
     {
-        $arr = [
-            'order_no' => $this->order_no,
+        return [
+            'resident' => $this->resident ? $this->resident->toArray() : null,
+            'relative' => $this->relative ? $this->relative->toArray() : null,
             'relationship' => $this->relationship,
+            'created_by' => $this->created_by,
+            'updated_by' => $this->updated_by,
+            'deleted_by' => $this->deleted_by,
         ];
-
-        if (request()->has('resident-relatives-related')):
-            $arr['id'] = $this->id;
-            $arr['relative'] = $this->relative->toArrayResidentRelativesRelated();
-        endif;
-
-        return $arr;
     }
 }

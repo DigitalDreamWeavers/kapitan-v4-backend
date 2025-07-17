@@ -2,14 +2,17 @@
 
 namespace App\Http\Repositories\Base;
 
+use App\Http\Resources\Resident\RelativeListResource;
+use App\Models\ResidentRelative;
+use Carbon\Carbon;
 use App\FileStorage;
-use App\Http\Resources\BarangayDocument\ListResource;
+use App\PrimeXDrive;
+use App\Models\Resident;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
-use App\Models\Resident;
 use App\Models\ResidentInformation;
-use App\PrimeXDrive;
-use Carbon\Carbon;
+use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class ResidentRepository
 {
@@ -543,6 +546,101 @@ class ResidentRepository
         }
 
         return ListResource::collection($resident->documents()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function attachments($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return AttachmentListResource::collection($resident->attachments()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function relatives($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return RelativeListResource::collection($resident->relatives()
+            ->orderBy('created_at', 'desc')
+            ->paginate(10));
+    }
+
+    public function storeRelatives($request, $id)
+    {
+        $residentRelativeModel = new ResidentRelative();
+
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        foreach ($request['residents'] as $relative) {
+            if ($id == $relative['id']) {
+                continue;
+            }
+
+            if (!$resident->relatives()->where('related_resident_id', $relative['id'])->exists()) {
+                $residentRelativeModel->create([
+                    'resident_id' => $id,
+                    'related_resident_id' => $relative['id'],
+                    'relationship' => $relative['relationship'],
+                    'created_by' => auth()->user()->id,
+                ]);
+            }
+
+            $newRelative = Resident::find($relative['id']);
+
+            if (!$newRelative) {
+                return response()->json([
+                    'message' => 'Relative resident not found'
+                ], 404);
+            }
+
+            if (!$newRelative->relatives()->where('related_resident_id', $id)->exists()) {
+                $residentRelativeModel->create([
+                    'resident_id' => $newRelative->id,
+                    'related_resident_id' => $id,
+                    'relationship' => $newRelative->gender == 1 ? $residentRelativeModel->relationships[$relative['relationship']][1] : $residentRelativeModel->relationships[$relative['relationship']][2],
+                    'created_by' => auth()->user()->id,
+                ]);
+            }
+        }
+
+        return response()->json([
+            'message' => 'Relatives added successfully',
+        ], 201);
+
+    }
+
+    public function removeRelative($request, $id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        $resident->relatives()->detach($request['relative_id']);
+
+        return response()->json([
+            'message' => 'Relative removed successfully'
+        ], 200);
     }
 }
 

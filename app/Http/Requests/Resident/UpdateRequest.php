@@ -39,7 +39,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'first_name' => ['required', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
-            'middle_name' => ['nullable', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
+            'middle_name' => ['nullable', 'string', 'min:2', 'regex:/^(?![A-Z]\.?$).+$/i', 'max:255', new ExistingResident($this, $this->route('id'))],
             'last_name' => ['required', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
             'suffix' => ['nullable', 'string', 'max:10'],
             'gender' => ['required', 'integer', 'in:1,2'],
