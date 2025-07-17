@@ -227,19 +227,6 @@
             if(count($inputs)):
                 foreach($inputs as $input):
 
-                function formatPlaceholder($key)
-                {
-                    // Trim whitespace just in case
-                    $key = trim($key);
-
-                    // Check if it already starts with '{{' and ends with '}}'
-                    if (!str_starts_with($key, '{{') && !str_ends_with($key, '}}')) {
-                        return '{{' . $key . '}}';
-                    }
-
-                    return $key;
-                }
-
                 $modifiedContentBody = str_replace(
                     formatPlaceholder($input->key),
                     $input->value,
