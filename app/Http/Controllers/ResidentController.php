@@ -296,8 +296,8 @@ class ResidentController extends Controller
 
     }
 
-    public function removeRelative(Request $request, $tenant, $id)
+    public function removeRelative($tenant, $id, $relativeId)
     {
-        return $this->residentRepository->removeRelative($request, $id);
+        return $this->residentRepository->removeRelative($id, $relativeId);
     }
 }

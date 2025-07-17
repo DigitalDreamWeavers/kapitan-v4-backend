@@ -626,7 +626,7 @@ class ResidentRepository
 
     }
 
-    public function removeRelative($request, $id)
+    public function removeRelative($id, $relativeId)
     {
         $resident = Resident::find($id);
 
@@ -636,7 +636,22 @@ class ResidentRepository
             ], 404);
         }
 
-        $resident->relatives()->detach($request['relative_id']);
+        $residentRelative = ResidentRelative::where('resident_id', $id)
+            ->where('related_resident_id', $relativeId)
+            ->first();
+
+        if (!$residentRelative) {
+            return response()->json([
+                'message' => 'Relative not found'
+            ], 404);
+        }
+
+        $residentRelative->delete();
+
+        // Also remove the reverse relationship if it exists
+        ResidentRelative::where('resident_id', $relativeId)
+            ->where('related_resident_id', $id)
+            ->delete();
 
         return response()->json([
             'message' => 'Relative removed successfully'
