@@ -34,7 +34,7 @@ class BarangayAttachmentController extends Controller
                 'description' => ['nullable', 'string'],
                 'file' => ['required', 'file', 'max:10240', 'mimes:jpg,jpeg,png,gif,bmp,webp,xls,xlsx,pdf'],
                 'constituent' => ['required'],
-                'constituent_type' => ['required', 'in:resident,establishment,buildings'],
+                'constituent_type' => ['required', 'in:resident,establishment,building'],
             ]);
 
             if ($request->constituent_type === 'resident') {
