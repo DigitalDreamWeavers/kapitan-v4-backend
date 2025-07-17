@@ -10,7 +10,22 @@ class BarangayIdentificationTempate extends Model
 {
     use Observer, SoftDeletes, HasTenantScope;
     public $searchFields = [];
-
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'constituent_type_id',
+        'name',
+        'description',
+        'view',
+        'options',
+        'content',
+        'approvals',
+        'left_signature',
+        'right_signature',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
     public $filterFields = [
         'brgyCode' => 'slug:barangay_profile_id',
         'registeredDomain' => ':registered_domain',
@@ -49,7 +64,7 @@ class BarangayIdentificationTempate extends Model
                 : $this->created_at->toDateTimeString()
         ];
 
-        if(request()->has('admin-id-templates-related')):
+        if (request()->has('admin-id-templates-related')):
             $arr['barangay'] = $this->profile->toArrayAdminIDTemplatesRelated();
             $arr['registered_domain'] = [
                 'id' => $this->registered_domain,
