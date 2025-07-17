@@ -24,7 +24,7 @@ class UserRepository
         $profile = Profile::create([
             'user_id' => $user->id,
             'first_name' => strtoupper($request['first_name']),
-            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
+            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : '',
             'last_name' => strtoupper($request['last_name']),
             'photo' => $this->saveFileAndPhoto('account/photo', $request),
             'barangay_profile_id' => tenant('id'),
@@ -68,7 +68,7 @@ class UserRepository
 
         $user->profile->update([
             'first_name' => strtoupper($request['first_name']),
-            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
+            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : '',
             'last_name' => strtoupper($request['last_name']),
             'photo' => $this->updateFileAndPhoto(
                 $request,
