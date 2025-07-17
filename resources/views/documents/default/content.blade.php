@@ -228,7 +228,7 @@
                 foreach($inputs as $input):
 
                 $modifiedContentBody = str_replace(
-                    formatPlaceholder($input->key),
+                    $input->key,
                     $input->value,
                     $modifiedContentBody
                 );
