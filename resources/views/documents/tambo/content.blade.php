@@ -233,11 +233,11 @@
                     $key = trim($key);
 
                     // Check if it already starts with '{{' and ends with '}}'
-                    if (str_starts_with($key, '{{') && str_ends_with($key, '}}')) {
-                        return $key;
+                    if (!str_starts_with($key, '{{') && !str_ends_with($key, '}}')) {
+                        return '{{' . $key . '}}';
                     }
 
-                    return '{{' . $key . '}}';
+                    return $key;
                 }
 
                 $modifiedContentBody = str_replace(
