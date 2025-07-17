@@ -68,7 +68,7 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_place_of_birth}}',
-                    strtoupper($constituent->place_of_birth),
+                    strtoupper($constituent->information->place_of_birth),
                     $modifiedContentBody
                 );
 
@@ -86,8 +86,8 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_civil_status}}',
-                    $constituent->civil_status
-                        ? strtoupper($constituent->civilStatuses[$constituent->civil_status])
+                    $constituent->information->civil_status
+                        ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status])
                         : '',
                     $modifiedContentBody
                 );
@@ -756,10 +756,10 @@
         
     </div>
 
-    <div class="ap-content-tagline">
+    <!-- <div class="ap-content-tagline">
         <p>
             "{{$barangay->tagline}}"
         </p>
-    </div>
+    </div> -->
 
 </div>
