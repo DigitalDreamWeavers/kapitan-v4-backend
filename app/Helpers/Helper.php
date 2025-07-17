@@ -264,11 +264,15 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path)
     {
-        $endpoint = config('app.do_enpoint');
+        if ($path) {
+            $endpoint = config('app.do_enpoint');
 
-        $url = $endpoint . '/' . $path;
+            $url = $endpoint . '/' . $path;
 
-        return preg_replace('#(?<!:)//+#', '/', $url);
+            return preg_replace('#(?<!:)//+#', '/', $url);
+        }
+
+        return asset('assets/images/default_photo.png');
     }
 }
 
