@@ -9,6 +9,7 @@ use App\Models\BarangayPurok;
 use App\Models\Establishment;
 use App\Models\BarangayStreet;
 use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class EstablishmentRepository
 {
@@ -257,6 +258,19 @@ class EstablishmentRepository
             ], 404);
         }
 
-       return ListResource::collection($establishment->documents()->orderBy('created_at', 'desc')->paginate(10));
+        return ListResource::collection($establishment->documents()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function attachments($id)
+    {
+        $establishment = Establishment::find($id);
+
+        if (!$establishment) {
+            return response()->json([
+                'message' => 'Establishment not found'
+            ], 404);
+        }
+
+        return AttachmentListResource::collection($establishment->attachments()->orderBy('created_at', 'desc')->paginate(10));
     }
 }

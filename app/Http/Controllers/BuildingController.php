@@ -160,4 +160,9 @@ class BuildingController extends Controller
     {
         return $this->buildingRepository->documents($id);
     }
+
+    public function attachments($tenant, $id)
+    {
+        return $this->buildingRepository->attachments($id);
+    }
 }

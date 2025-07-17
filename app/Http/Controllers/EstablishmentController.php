@@ -162,4 +162,9 @@ class EstablishmentController extends Controller
     {
         return $this->establishmentRepository->documents($id);
     }
+
+    public function attachments($tenant, $id)
+    {
+        return $this->establishmentRepository->attachments($id);
+    }
 }

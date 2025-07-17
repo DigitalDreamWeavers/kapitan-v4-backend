@@ -2,13 +2,14 @@
 
 namespace App\Http\Repositories\Base;
 
-use App\Http\Resources\BarangayDocument\ListResource;
-use App\PrimeXDrive;
 use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\Building;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class BuildingRepository
 {
@@ -251,5 +252,18 @@ class BuildingRepository
         }
 
         return ListResource::collection($building->documents()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function attachments($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json([
+                'message' => 'Building not found'
+            ], 404);
+        }
+
+        return AttachmentListResource::collection($building->attachments()->orderBy('created_at', 'desc')->paginate(10));
     }
 }

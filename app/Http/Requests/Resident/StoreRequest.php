@@ -39,7 +39,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'first_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
-            'middle_name' => ['nullable', 'string', 'max:255', new ExistingResident($this)],
+            'middle_name' => ['nullable', 'string', 'min:2', 'regex:/^(?![A-Z]\.?$).+$/i', 'max:255', new ExistingResident($this)],
             'last_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
             'suffix' => ['nullable', 'string', 'max:10'],
             'gender' => ['required', 'integer', 'in:1,2'],

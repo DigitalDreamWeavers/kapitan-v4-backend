@@ -9,6 +9,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayAttachment extends Model
 {
     use Observer, HasTenantScope, SoftDeletes;
+
+    protected $fillable = [
+        'barangay_profile_id',
+        'module_type',
+        'module_id',
+        'name',
+        'description',
+        'path',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+    
     public $searchFields = [
         'name' => ':name',
         'description' => ':description'
@@ -39,6 +52,11 @@ class BarangayAttachment extends Model
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+    
+    public function fileDetails()
+    {
+        return $this->hasOne(File::class, 'path');
     }
 
     public function toArray()
