@@ -122,6 +122,16 @@ class BarangayProfile extends Model
         return $this->hasMany(BarangayTemplate::class, 'barangay_profile_id');
     }
 
+    public function identificationTemplates()
+    {
+        return $this->hasMany(BarangayIdentificationTemplate::class, 'barangay_profile_id');
+    }
+
+    public function identifications()
+    {
+        return $this->hasMany(BarangayIdentification::class, 'barangay_profile_id');
+    }
+    
     public function caseSetting()
     {
         return $this->hasOne(BarangayCaseSetting::class, 'barangay_profile_id');

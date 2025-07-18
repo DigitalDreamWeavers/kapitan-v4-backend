@@ -10,8 +10,8 @@
                 </td>
                 <td class="ap-header-table-text" width="60%">
                     <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                    <p class="ap-header-city">{{strtoupper($profile->city_name)}}</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay_name)}}</p>
+                    <p class="ap-header-city">{{strtoupper($profile->city->name)}}</p>
+                    <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay->name)}}</p>
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">
@@ -23,9 +23,9 @@
     </table>
 
     <div class="ap-header-title"
-        style="background: <?php echo property_exists($view, 'title_background_color') ? $view->title_background_color : ''?>">
+        style="background: <?php $view['title_background_color'] ? $view['title_background_color'] : ''?>">
         <p>
-            {{$content->title}}
+            {{$content['title']}}
         </p>
     </div>
 </div>

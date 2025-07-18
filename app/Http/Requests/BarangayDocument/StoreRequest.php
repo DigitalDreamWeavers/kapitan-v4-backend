@@ -34,7 +34,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'constituent_id' => 'required_unless:constituent_type_id,1|nullable|exists:residents,id',
+            'constituent_id' => 'required_unless:constituent_type_id,1|nullable',
             'template_id' => 'required|exists:barangay_templates,id',
             'constituent_type_id' => 'required|in:1,2,3,4',
 

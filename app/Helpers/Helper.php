@@ -265,11 +265,11 @@ if (!function_exists('getDOAsset')) {
     function getDOAsset($path)
     {
         if ($path) {
-            $endpoint = config('app.do_enpoint');
+            $disk = Storage::disk('spaces'); // assumes 's3' is configured for DO Spaces
 
-            $url = $endpoint . '/' . $path;
-
-            return preg_replace('#(?<!:)//+#', '/', $url);
+            if ($disk->exists($path)) {
+                return $disk->url($path); // generates full URL to object
+            }
         }
 
         return asset('assets/images/default_photo.png');

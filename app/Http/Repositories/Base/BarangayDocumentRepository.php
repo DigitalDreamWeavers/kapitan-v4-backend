@@ -191,7 +191,7 @@ class BarangayDocumentRepository
         ]);
 
         return response([
-            'path' => $savedPath,
+            'path' => getDOAsset($savedPath),
         ], 200);
     }
 
