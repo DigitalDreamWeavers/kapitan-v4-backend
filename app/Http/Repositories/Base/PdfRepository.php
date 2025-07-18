@@ -15,7 +15,7 @@ class PdfRepository
 
         $fullPath = $this->saveFile(tenant()->barangay->id, $path, $file, true);
 
-        return getDOAsset($fullPath);
+        return $fullPath;
     }
 
     public function fileName($from, $to, $name, $format = '.pdf')
