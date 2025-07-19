@@ -305,7 +305,8 @@ class ResidentRepository
             'date_of_birth' => $resident->date_of_birth,
             'place_of_birth' => $resident->information->place_of_birth,
             'latest_transaction' => $resident->latestTransaction() ? $resident->latestTransaction()->created_at->diffForHumans() : 'N/A',
-
+            'lupon_cases' => $resident->luponCases()->count(),
+            'outside_records' => $resident->outsideRecords()->count(),
         ]);
     }
 

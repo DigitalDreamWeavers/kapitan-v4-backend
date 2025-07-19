@@ -7,6 +7,7 @@ use App\HasTenantScope;
 use App\Models\Barangay;
 use App\Models\Province;
 use Illuminate\Support\Carbon;
+use App\Models\Scopes\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Observers\ResidentObserver as Observer;
@@ -264,6 +265,44 @@ class Resident extends Model
     public function pets()
     {
         return $this->hasMany(Pet::class);
+    }
+
+    public function luponCases()
+    {
+        return BarangayCase::withoutGlobalScope(TenantScope::class)
+            ->where(function ($query) {
+                $query->where('complainant_first_name', $this->first_name)
+                    ->where('complainant_last_name', $this->last_name);
+
+                // Optional middle name match
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('complainant_middle_name')
+                            ->orWhere('complainant_middle_name', $this->middle_name);
+                    });
+                }
+            })
+            ->orWhere(function ($query) {
+                $query->where('respondent_first_name', $this->first_name)
+                    ->where('respondent_last_name', $this->last_name);
+
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('respondent_middle_name')
+                            ->orWhere('respondent_middle_name', $this->middle_name);
+                    });
+                }
+            });
+    }
+
+    public function outsideRecords()
+    {
+        return Resident::withoutGlobalScope(TenantScope::class)
+            ->where('first_name', $this->first_name)
+            ->where('last_name', $this->last_name)
+            ->whereDate('date_of_birth', $this->date_of_birth)
+            ->where('barangay_id', '!=', $this->barangay_id)
+            ->get();
     }
 
 
