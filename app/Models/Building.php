@@ -69,6 +69,17 @@ class Building extends Model
         2 => 'KABATAAN.PH'
     ];
 
+    public function latestTransaction()
+    {
+        $latestDocument = $this->documents()->latest()->first();
+        $latestID = $this->attachments()->latest()->first();
+
+        return collect([$latestDocument, $latestID])
+            ->filter() // remove nulls
+            ->sortByDesc(fn($item) => $item->created_at)
+            ->first();
+    }
+
     public function barangayProfile()
     {
         return $this->belongsTo(BarangayProfile::class, 'barangay_id', 'barangay_id');

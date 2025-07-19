@@ -170,9 +170,10 @@ class Resident extends Model
         // Fetch latest from both relationships
         $latestDocument = $this->documents()->latest()->first();
         $latestID = $this->identifications()->latest()->first();
+        $latestAttachment = $this->attachments()->latest()->first();
 
         // Combine both, sort, and return the latest
-        $all = collect([$latestDocument, $latestID])->filter();
+        $all = collect([$latestDocument, $latestID, $latestAttachment])->filter();
 
         return $all->sortByDesc(fn($item) => $item->created_at)->first();
     }

@@ -195,6 +195,7 @@ class EstablishmentRepository
             'latitude' => $establishment->latitude,
             'longitude' => $establishment->longitude,
             'photo' => $establishment->owner_photo ? getDOAsset($establishment->owner_photo) : null,
+            'lates_transaction' => $establishment->latestTransaction() ? $establishment->latestTransaction()->created_at->diffForHumans() : 'N/A',
             'created_at' => $establishment->created_at
                 ? Carbon::parse($establishment->created_at)->format('F, d Y')
                 : null,

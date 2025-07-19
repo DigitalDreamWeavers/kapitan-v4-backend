@@ -201,6 +201,7 @@ class BuildingRepository
             'address' => $building->address,
             'latitude' => $building->latitude,
             'longitude' => $building->longitude,
+            'lates_transaction' => $building->latestTransaction() ? $building->latestTransaction()->created_at->diffForHumans() : 'N/A',
             'created_at' => $building->created_at
                 ? Carbon::parse($building->created_at)->format('F, d Y')
                 : null,

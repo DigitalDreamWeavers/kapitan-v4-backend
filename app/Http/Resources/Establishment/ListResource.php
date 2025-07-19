@@ -22,6 +22,7 @@ class ListResource extends JsonResource
             'type' => $this->type,
             'created_at' => $this->created_at,
             'address' => $this->address,
+            'latest_transaction' => $this->latestTransaction() ? $this->latestTransaction()->created_at->diffForHumans() : 'N/A',
         ];
     }
 }
