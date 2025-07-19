@@ -116,8 +116,11 @@
                     </div>
 
                     <div class="ap-content-signature">
+                         @if($options['with_applicant_signature'])
+                            <img src="{{ getDOAsset($constituent->information->signature, "blank") }}"
+                                style="width: 80px; height: 5px; object-fit: contain; display: block;">
+                        @endif
                         <div class="ap-line"></div>
-
                         <small>
                             {{ $constituent->code }}
                         </small>

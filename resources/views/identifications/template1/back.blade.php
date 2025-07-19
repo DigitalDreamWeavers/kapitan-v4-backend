@@ -113,7 +113,7 @@
                     @if($options['with_approval'])
                         <div class="ap-approval" style="margin-top: 20px; text-align: right; padding-right: 2rem;">
                             @if(!empty($approvals['signature']))
-                                <img src="{{ getDOAsset($approvals['signature']) }}" alt="Signature"
+                                <img src="{{ getDOAsset($approvals['signature'], 'blank') }}" alt="Signature"
                                     style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
                             @endif
 

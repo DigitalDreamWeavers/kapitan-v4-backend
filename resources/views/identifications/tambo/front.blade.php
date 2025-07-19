@@ -11,7 +11,7 @@
 
                     <div class="ap-content-signature" style="text-align: center;">
                         @if($options['with_applicant_signature'])
-                            <img src="{{ getDOAsset($constituent->information->signature) }}"
+                            <img src="{{ getDOAsset($constituent->information->signature, "blank") }}"
                                 style="width: 80px; height: 30px; object-fit: contain; display: block; margin: 0 auto 0.2rem;">
                         @endif
 

@@ -22,7 +22,7 @@
     @if($options['with_approval'])
         <div class="ap-approval" style="margin-top: 20px; text-align: right; padding-right: 2rem;">
             @if(!empty($approvals['signature']))
-                <img src="{{ getDOAsset($approvals['signature']) }}" alt="Signature"
+                <img src="{{ getDOAsset($approvals['signature'], 'blank') }}" alt="Signature"
                     style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
             @endif
 
@@ -47,7 +47,7 @@
             }
         @endphp
 
-        <div style="position: absolute; bottom: 40px; right: 1rem; text-align: right; font-size: 10px;">
+        <div style="position: absolute; bottom: 0px; right: 1rem; text-align: right; font-size: 10px;">
             <p style="margin: 0;">
                 <strong>Date Issued:</strong> {{ now()->format('F d, Y') }} —
                 <strong>Valid Until:</strong> {{ $expirationDate }}

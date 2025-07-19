@@ -415,7 +415,7 @@
                         <div class="ap-content-approval-with-signature">
                          
                                 @if($document->left_signature)
-                                    <img src="{{ getDOAsset($document->left_signature)}}">
+                                    <img src="{{ getDOAsset($document->left_signature, "blank")}}">
                                 @else 
                                     <div 
                                     style="
@@ -466,7 +466,7 @@
                         @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
                         <div class="ap-content-approval-with-signature">
                         @if($document->left_signature_substitute)
-                        <img src="{{ getDOAsset($document->left_signature_substitute) }}">
+                        <img src="{{ getDOAsset($document->left_signature_substitute, "blank") }}">
                          @else 
                          <div 
                                     style="
@@ -516,7 +516,7 @@
     
                         @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ getDOAsset($document->right_signature)  }}">
+                            <img src="{{ getDOAsset($document->right_signature, "blank")  }}">
                             <p>
                                 {{$approvals->right_approval->name}}
                             </p>
@@ -547,7 +547,7 @@
                         @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
                             @if($document->right_signature_substitute)
-                            <img src="{{ getDOAsset($document->right_signature_substitute)  }}">
+                            <img src="{{ getDOAsset($document->right_signature_substitute, "blank")  }}">
                             @else
                             <div 
                                     style="

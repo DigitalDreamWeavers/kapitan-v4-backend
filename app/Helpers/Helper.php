@@ -262,7 +262,7 @@ if (!function_exists('diafaanMobileNumber')) {
 }
 
 if (!function_exists('getDOAsset')) {
-    function getDOAsset($path)
+    function getDOAsset($path, $fallBack = 'image')
     {
         if ($path) {
             $disk = Storage::disk('spaces'); // assumes 's3' is configured for DO Spaces
@@ -272,7 +272,11 @@ if (!function_exists('getDOAsset')) {
             }
         }
 
-        return asset('assets/default_photo.png');
+        if($fallBack == 'image') {
+            return asset('assets/default_photo.png');
+        } else {
+            return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        }
     }
 }
 
