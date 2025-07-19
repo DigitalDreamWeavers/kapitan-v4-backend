@@ -19,7 +19,7 @@ class TxtBoxSmsService
             throw new \Exception("SMS config for sender '{$sender}' not found.");
         }
 
-        $barangay = BarangayProfile::select('sms_credit')->where('barangay_id', $barangayId)->first();
+        $barangay = BarangayProfile::select('sms_credits')->where('barangay_id', $barangayId)->first();
 
         if (!$barangay) {
             throw new \Exception("Barangay profile not found.");
@@ -27,12 +27,12 @@ class TxtBoxSmsService
 
         $credits = round((mb_strlen($message) / 150) * 0.40, 2);
 
-        if ($credits > $barangay->sms_credit) {
+        if ($credits > $barangay->sms_credits) {
             return response()->json([
                 'message' => 'Insufficient SMS credits. Please add more credits.'
             ], 422);
         }
-        $total = $barangay->sms_credit - $credits;
+        $total = $barangay->sms_credits - $credits;
         $payload = [
             'message' => $message,
             'number' => $recipient,
@@ -54,7 +54,7 @@ class TxtBoxSmsService
         $status = $response->successful() ? 'Approved' : 'Failed';
 
         DB::transaction(function () use ($barangay, $barangayId, $total, $credits, $transactionName, $status, $message, $to, $recipient) {
-            $barangay->update(['sms_credit' => $total]);
+            $barangay->update(['sms_credits' => $total]);
 
             SmsTransactionHistory::create([
                 'name' => $transactionName,
@@ -90,7 +90,7 @@ class TxtBoxSmsService
             throw new \Exception("SMS config for sender '{$sender}' not found.");
         }
 
-        $barangay = BarangayProfile::select('sms_credit')->where('barangay_id', $barangayId)->first();
+        $barangay = BarangayProfile::select('sms_credits')->where('barangay_id', $barangayId)->first();
         if (!$barangay) {
             throw new \Exception("Barangay profile not found.");
         }
@@ -107,12 +107,12 @@ class TxtBoxSmsService
 
 
 
-            if ($costPerRecipient > $barangay->sms_credit) {
+            if ($costPerRecipient > $barangay->sms_credits) {
                 return response()->json([
                     'message' => 'Insufficient SMS credits. Please add more credits.'
                 ], 422);
             }
-            $total = $barangay->sms_credit - $costPerRecipient;
+            $total = $barangay->sms_credits - $costPerRecipient;
             $payload = [
                 'message' => $message,
                 'number' => $recipient,
@@ -146,7 +146,7 @@ class TxtBoxSmsService
         }
 
         DB::transaction(function () use ($barangay, $histories, $total) {
-            $barangay->update(['sms_credit' => $total]);
+            $barangay->update(['sms_credits' => $total]);
             SmsTransactionHistory::insert($histories);
         });
 

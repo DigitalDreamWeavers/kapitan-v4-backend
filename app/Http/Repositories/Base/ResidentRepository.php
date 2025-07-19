@@ -298,10 +298,14 @@ class ResidentRepository
             'photo' => $resident->photo ? getDOAsset($resident->photo) : null,
             'barangay' => $resident->barangay->name,
             'city' => $resident->city->name,
+            'latitude' => $resident->information->latitude,
+            'longitude' => $resident->information->longitude,
             'province' => $resident->province->name,
             'gender' => $resident->genders[$resident->gender],
             'date_of_birth' => $resident->date_of_birth,
             'place_of_birth' => $resident->information->place_of_birth,
+            'latest_transaction' => $resident->latestTransaction() ? $resident->latestTransaction()->created_at->diffForHumans() : 'N/A',
+
         ]);
     }
 
@@ -315,6 +319,8 @@ class ResidentRepository
             'barangay_position' => $resident->information->barangay_position ? $resident->information->barangay_position['position'] : null,
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'contact_no' => $resident->contact_no,
+            'latitude' => $resident->information->latitude,
+            'longitude' => $resident->information->longitude,
             'current_address' => [
                 'barangay' => $resident->barangay->name,
                 'city' => $resident->city->name,

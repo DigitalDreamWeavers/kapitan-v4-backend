@@ -164,6 +164,18 @@ class Resident extends Model
         ],
     ];
 
+    public function latestTransaction()
+    {
+        // Fetch latest from both relationships
+        $latestDocument = $this->documents()->latest()->first();
+        $latestID = $this->identifications()->latest()->first();
+
+        // Combine both, sort, and return the latest
+        $all = collect([$latestDocument, $latestID])->filter();
+
+        return $all->sortByDesc(fn($item) => $item->created_at)->first();
+    }
+
     public function barangayProfile()
     {
         return $this->belongsTo(BarangayProfile::class, 'barangay_id', 'barangay_id');
