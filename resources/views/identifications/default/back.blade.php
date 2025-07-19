@@ -18,21 +18,53 @@
                     <tr>
                         <td width="70%">
                             <div class="ap-details">
+                                @php
+                                    $name = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['name'])) {
+                                            $name = $contact['name'];
+                                        } elseif (is_object($contact) && !empty($contact->name)) {
+                                            $name = $contact->name;
+                                        }
+                                    }
+
+                                    return $name;
+
+                                @endphp
                                 <small>
                                     FULL NAME
                                 </small>
                                 <p>
-                                    {{ $constituent->emergency_contact_name ?: 'N/A' }}
+                                    {{ $name }}
                                 </p>
                             </div>
                         </td>
                         <td width="30%">
                             <div class="ap-details">
+                                @php
+                                    $contact_no = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['contact_no'])) {
+                                            $contact_no = $contact['contact_no'];
+                                        } elseif (is_object($contact) && !empty($contact->contact_no)) {
+                                            $contact_no = $contact->contact_no;
+                                        }
+                                    }
+
+                                    return $contact_no;
+
+                                @endphp
                                 <small>
                                     CONTACT NO
                                 </small>
                                 <p>
-                                    {{ $constituent->emergency_contact_no ?: 'N/A' }}
+                                    {{ $contact_no }}
                                 </p>
                             </div>
                         </td>
@@ -41,11 +73,27 @@
                     <tr>
                         <td colspan="2" width="100%">
                             <div class="ap-details">
+                                @php
+                                    $address = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['address'])) {
+                                            $address = $contact['address'];
+                                        } elseif (is_object($contact) && !empty($contact->address)) {
+                                            $address = $contact->address;
+                                        }
+                                    }
+
+                                    return $address;
+
+                                @endphp
                                 <small>
                                     ADDRESS
                                 </small>
                                 <p>
-                                    {{ $constituent->emergency_contact_address ?: 'N/A' }}
+                                    {{ $address }}
                                 </p>
                             </div>
                         </td>
@@ -61,57 +109,16 @@
 
         <table width="100%">
             <tr>
-                <td width="50%">
-                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
-                        <div>
-                            @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $identification->left_signature)
-                                <div class="ap-approval-with-signature">
-                                    <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->left_signature }}">
-                                    <p>
-                                        {{$approvals->left_approval->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->left_approval->position}}
-                                    </small>
-                                </div>
-                            @else
-                                <div class="ap-approval-without-signature">
-                                    <p>
-                                        {{$approvals->left_approval->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->left_approval->position}}
-                                    </small>
-                                </div>
+                <td>
+                    @if($options['with_approval'])
+                        <div class="ap-approval" style="margin-top: 20px; text-align: right; padding-right: 2rem;">
+                            @if(!empty($approvals['signature']))
+                                <img src="{{ getDOAsset($approvals['signature']) }}" alt="Signature"
+                                    style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
                             @endif
 
-                        </div>
-                    @endif
-                </td>
-                <td width="50%">
-                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
-                        <div>
-                            @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $identification->right_signature)
-                                <div class="ap-approval-with-signature">
-                                    <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->right_signature }}">
-                                    <p>
-                                        {{$approvals->right_approval->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->right_approval->position}}
-                                    </small>
-                                </div>
-                            @else
-                                <div class="ap-approval-without-signature">
-                                    <p>
-                                        {{$approvals->right_approval->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->right_approval->position}}
-                                    </small>
-                                </div>
-                            @endif
-
+                            <p style="font-weight: bold; margin: 0;">{{ $approvals['name'] }}</p>
+                            <small>{{ $approvals['position'] }}</small>
                         </div>
                     @endif
                 </td>
@@ -124,7 +131,7 @@
         <table width="100%">
             <td width="30%">
                 <div>
-                    <img src="data:image/png;base64, {!! $base64encode !!} " width="70" height="70"
+                    <img src="data:image/png;base64, {!! $qrBase64   !!} " width="70" height="70"
                         style="display: block; margin-left: auto; margin-right: auto;">
                 </div>
             </td>

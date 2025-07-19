@@ -18,18 +18,10 @@
         @php
             $constituent = $identification->constituent;
             $profile = $identification->profile;
-            $view = $identification->view
-                ? $identification->view
-                : null;
-            $options = $identification->options
-                ? $identification->options
-                : null;
-            $content = $identification->content
-                ? $identification->content
-                : null;
-            $approvals = $identification->approvals
-                ? $identification->approvals
-                : null;
+            $view = is_string($identification->view) ? json_decode($identification->view, true) : $identification->view;
+            $options = is_string($identification->options) ? json_decode($identification->options, true) : $identification->options;
+            $content = is_string($identification->content) ? json_decode($identification->content, true) : $identification->content;
+            $approvals = is_string($identification->approvals) ? json_decode($identification->approvals, true) : $identification->approvals;
         @endphp
 
         <table>
@@ -46,26 +38,29 @@
                                 'view' => $view,
                                 'content' => $content,
                             ])
-                           @else
-                        @include('identifications.default.header', [
-                            'province' => $profile->province,
-                            'city' => $profile->city,
-                            'barangay' => $profile->barangay,
-                            'profile' => $profile,
-                            'view' => $view,
-                            'content' => $content,
-                        ])
-                    @endif
-           
-                        @if($view['front'])
-                            @include("identifications.{$view['front']}", [
-                                'constituent' => $constituent,
-                                'identification' => $identification,
+                          @else
+                              @include('identifications.default.header', [
+                                'province' => $profile->province,
+                                'city' => $profile->city,
+                                'barangay' => $profile->barangay,
+                                'profile' => $profile,
+                                'view' => $view,
                                 'content' => $content,
-                                'options' => $options,
                             ])
+                        @endif
+          
+                  @if($view['front'])
+                       @include("identifications.{$view['front']}", [
+                        'constituent' => $constituent,
+                        'identification' => $identification,
+                        'content' => $content,
+                        'options' => $options,
+                    ])
 
-                         @else
+
+
+
+                @else
                     @include('identifications.default.front', [
                         'constituent' => $constituent,
                         'identification' => $identification,

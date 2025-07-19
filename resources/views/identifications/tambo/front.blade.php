@@ -6,8 +6,7 @@
             <tr>
                 <td width="30%">
                     <div class="ap-content-photo" style="text-align: center;">
-                        <img src="{{ getDOAsset($constituent->photo) }}"
-                            style="width: 100px; height: auto; object-fit: cover;">
+                        <img src="{{ getDOAsset($constituent->photo)}}">
                     </div>
 
                     <div class="ap-content-signature" style="text-align: center;">

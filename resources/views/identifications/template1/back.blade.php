@@ -17,20 +17,23 @@
                 <table width="100%">
                     <tr>
                         <td width="70%">
-                            @php
-                                $name = 'N/A';
-
-                                if (!empty($constituent->information->emergency_contact)) {
-                                    $contact = $constituent->information->emergency_contact;
-
-                                    if (is_array($contact) && !empty($contact['name'])) {
-                                        $name = $contact['name'];
-                                    } elseif (is_object($contact) && !empty($contact->name)) {
-                                        $name = $contact->name;
-                                    }
-                                }
-                            @endphp
                             <div class="ap-details">
+                                @php
+                                    $name = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['name'])) {
+                                            $name = $contact['name'];
+                                        } elseif (is_object($contact) && !empty($contact->name)) {
+                                            $name = $contact->name;
+                                        }
+                                    }
+
+                                    return $name;
+
+                                @endphp
                                 <small>
                                     FULL NAME
                                 </small>
@@ -40,20 +43,23 @@
                             </div>
                         </td>
                         <td width="30%">
-                            @php
-                                $contact_no = 'N/A';
-
-                                if (!empty($constituent->information->emergency_contact)) {
-                                    $contact = $constituent->information->emergency_contact;
-
-                                    if (is_array($contact) && !empty($contact['contact_no'])) {
-                                        $contact_no = $contact['contact_no'];
-                                    } elseif (is_object($contact) && !empty($contact->contact_no)) {
-                                        $contact_no = $contact->contact_no;
-                                    }
-                                }
-                            @endphp
                             <div class="ap-details">
+                                @php
+                                    $contact_no = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['contact_no'])) {
+                                            $contact_no = $contact['contact_no'];
+                                        } elseif (is_object($contact) && !empty($contact->contact_no)) {
+                                            $contact_no = $contact->contact_no;
+                                        }
+                                    }
+
+                                    return $contact_no;
+
+                                @endphp
                                 <small>
                                     CONTACT NO
                                 </small>
@@ -66,20 +72,23 @@
 
                     <tr>
                         <td colspan="2" width="100%">
-                            @php
-                                $address = 'N/A';
-
-                                if (!empty($constituent->information->emergency_contact)) {
-                                    $contact = $constituent->information->emergency_contact;
-
-                                    if (is_array($contact) && !empty($contact['address'])) {
-                                        $address = $contact['address'];
-                                    } elseif (is_object($contact) && !empty($contact->address)) {
-                                        $address = $contact->address;
-                                    }
-                                }
-                            @endphp
                             <div class="ap-details">
+                                @php
+                                    $address = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['address'])) {
+                                            $address = $contact['address'];
+                                        } elseif (is_object($contact) && !empty($contact->address)) {
+                                            $address = $contact->address;
+                                        }
+                                    }
+
+                                    return $address;
+
+                                @endphp
                                 <small>
                                     ADDRESS
                                 </small>
@@ -122,7 +131,7 @@
         <table width="100%">
             <td width="30%">
                 <div>
-                    <img src="data:image/png;base64, {!! $base64encode !!} " width="70" height="70"
+                    <img src="data:image/png;base64, {!! $qrBase64   !!} " width="70" height="70"
                         style="display: block; margin-left: auto; margin-right: auto;">
                 </div>
             </td>
@@ -133,12 +142,12 @@
 
                 <div class="ap-details-first">
                     <small style="font-family: ArialItalic">
-                        {{$profile->address}}
+                        {{tenant()->address}}
                     </small>
                 </div>
                 <div class="ap-details">
                     <small style="font-family: ArialItalic">
-                        Contact Info: {{$profile->contact_no}}
+                        Contact Info: {{tenant()->contact_no}}
                     </small>
                 </div>
                 <div class="ap-details-last">

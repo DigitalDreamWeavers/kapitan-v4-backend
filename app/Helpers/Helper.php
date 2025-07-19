@@ -272,7 +272,7 @@ if (!function_exists('getDOAsset')) {
             }
         }
 
-        return asset('assets/images/default_photo.png');
+        return asset('assets/default_photo.png');
     }
 }
 
