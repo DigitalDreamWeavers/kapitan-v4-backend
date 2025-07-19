@@ -29,6 +29,8 @@ class EstablishmentRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'name' => strtoupper($request['name']),
             'type' => $request['type'],
             'contact_no' => $request['contact_no'],
@@ -80,6 +82,8 @@ class EstablishmentRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'name' => strtoupper($request['name']),
             'type' => $request['type'],
             'contact_no' => $request['contact_no'],
@@ -159,6 +163,8 @@ class EstablishmentRepository
         return response()->json([
             'id' => $establishment->id,
             'name' => $establishment->name,
+            'latitude' => $establishment->latitude,
+            'longitude' => $establishment->longitude,
             'purok' => $establishment->barangay_purok_id,
             'street' => $establishment->barangay_street_id,
             'type' => $establishment->type,
@@ -186,6 +192,8 @@ class EstablishmentRepository
             'name' => $establishment->name,
             'owner_name' => $establishment->owner_name,
             'address' => $establishment->address,
+            'latitude' => $establishment->latitude,
+            'longitude' => $establishment->longitude,
             'photo' => $establishment->owner_photo ? getDOAsset($establishment->owner_photo) : null,
             'created_at' => $establishment->created_at
                 ? Carbon::parse($establishment->created_at)->format('F, d Y')
@@ -210,6 +218,8 @@ class EstablishmentRepository
             'purok' => $establishment->purok ? $establishment->purok->name : null,
             'street' => $establishment->street ? $establishment->street->name : null,
             'address' => $establishment->address,
+            'latitude' => $establishment->latitude,
+            'longitude' => $establishment->longitude,
 
             'owner_name' => $establishment->owner_name,
             'owner_contact_no' => $establishment->owner_contact_no,

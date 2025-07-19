@@ -30,6 +30,8 @@ class BuildingRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'landmark_north' => strtoupper($request['landmark_north']),
             'landmark_south' => strtoupper($request['landmark_south']),
             'landmark_east' => strtoupper($request['landmark_east']),
@@ -84,6 +86,8 @@ class BuildingRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'landmark_north' => strtoupper($request['landmark_north']),
             'landmark_south' => strtoupper($request['landmark_south']),
             'landmark_east' => strtoupper($request['landmark_east']),
@@ -167,6 +171,8 @@ class BuildingRepository
             'street' => $building->barangay_street_id,
             'house_number' => $building->house_number,
             'classification' => $building->classification,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
             'landmark_north' => $building->landmark_north,
             'landmark_south' => $building->landmark_south,
             'landmark_east' => $building->landmark_east,
@@ -193,6 +199,8 @@ class BuildingRepository
             'photo' => $building->owner_photo ? getDOAsset($building->owner_photo) : null,
             'name' => $building->owner_name,
             'address' => $building->address,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
             'created_at' => $building->created_at
                 ? Carbon::parse($building->created_at)->format('F, d Y')
                 : null,
@@ -214,6 +222,8 @@ class BuildingRepository
             'purok' => $building->barangay_purok_id ? $building->purok->name : null,
             'street' => $building->barangay_street_id ? $building->street->name : null,
             'address' => $building->address,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
             'landmark_north' => $building->landmark_north,
             'landmark_south' => $building->landmark_south,
             'landmark_east' => $building->landmark_east,

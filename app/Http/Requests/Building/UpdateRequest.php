@@ -39,6 +39,8 @@ class UpdateRequest extends FormRequest
                 'max:50',
                 'regex:/^\d+(\.\d+)?\s?(sqm|SQM|Sqm)$/'
             ],
+            'latitude' => ['nullable'],
+            'longitude' => ['nullable'],
             'owner_name' => ['required', 'string', 'max:255'],
             'owner_contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'owner_email' => ['nullable', 'string', 'email', 'max:255'],

@@ -31,6 +31,8 @@ class UpdateRequest extends FormRequest
             'street' => ['nullable', 'integer', new StreetExists],
             'type' => ['required', 'string'],
             'contact_no' => ['required', 'string', 'max:15', new ValidPhoneNumber],
+            'latitude' => ['nullable'],
+            'longitude' => ['nullable'],
             'house_number' => ['nullable', 'string', 'max:50'],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'owner_name' => ['required', 'string', 'max:255'],

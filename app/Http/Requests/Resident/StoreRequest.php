@@ -67,7 +67,6 @@ class StoreRequest extends FormRequest
             'blood_type' => ['nullable', 'string', 'max:10'],
             'pending' => ['nullable', 'string', 'max:50'],
             'organ_donor' => ['nullable', 'in:YES,NO'],
-            'skills' => ['nullable', 'string'],
             'health_history' => ['nullable', 'string'],
             'other_remarks' => ['nullable', 'string'],
 
