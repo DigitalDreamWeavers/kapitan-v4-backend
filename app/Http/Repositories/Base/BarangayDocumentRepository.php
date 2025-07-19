@@ -150,7 +150,6 @@ class BarangayDocumentRepository
             roundBlockSizeMode: RoundBlockSizeMode::Margin,
             logoResizeToWidth: 50,
             logoPunchoutBackground: true,
-            labelText: 'This is the label',
             labelFont: new OpenSans(20),
             labelAlignment: LabelAlignment::Center,
         );
