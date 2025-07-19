@@ -45,7 +45,7 @@ class BarangayAttachmentController extends Controller
                 $constituent = Establishment::findOrFail($request->constituent);
                 $folder = 'attachments/establishments';
                 $driveFolder = 'attachments-establishments';
-            } elseif ($request->constituent_type === 'buildings') {
+            } elseif ($request->constituent_type === 'building') {
                 $constituent = Building::findOrFail($request->constituent);
                 $folder = 'attachments/buildings';
                 $driveFolder = 'attachments-buildings';
