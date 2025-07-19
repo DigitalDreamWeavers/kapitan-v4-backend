@@ -45,7 +45,7 @@ class UpdateRequest extends FormRequest
             'gender' => ['required', 'integer', 'in:1,2'],
             'date_of_birth' => ['required', 'date', 'before:today', new ExistingResident($this, $this->route('id'))],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
-            'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
+            'contact_no' => ['required', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'is_voter' => ['nullable', 'boolean'],
             'house_number' => ['nullable', 'string', 'max:50'],
@@ -53,10 +53,10 @@ class UpdateRequest extends FormRequest
             'street' => ['nullable', 'integer', new StreetExists],
 
             // information
-            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'place_of_birth' => ['required', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
-            'civil_status' => ['nullable', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
+            'civil_status' => ['required', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
             'left_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'right_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'signature' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
@@ -132,8 +132,8 @@ class UpdateRequest extends FormRequest
             'work_experiences.*.end_date' => ['nullable', 'digits:4', 'gte:work_experiences.*.start_date'],
 
             // emergency contact
-            'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
-            'emergency_contact.name' => ['nullable', 'string', 'max:255'],
+            'emergency_contact' => ['required', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
+            'emergency_contact.name' => ['required', 'string', 'max:255'],
             'emergency_contact.address' => ['required_with:emergency_contact.name', 'string', 'max:255'],
             'emergency_contact.relationship' => ['required_with:emergency_contact.name', 'string', 'max:255'],
             'emergency_contact.contact_no' => ['required_with:emergency_contact.name', 'string', 'max:15', new ValidPhoneNumber],
