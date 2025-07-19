@@ -2,13 +2,17 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
+use App\FileStorage;
+use App\PrimeXDrive;
+use App\Models\DocumentType;
 use App\Models\BarangayDocument;
 use App\Models\BarangayTemplate;
-use App\Models\DocumentType;
 use Illuminate\Support\Facades\Auth;
 
 class BarangayDocumentTemplateRepository
 {
+    use PrimeXDrive, FileStorage;
     public function store($request)
     {
         $newTemplate = tenant()->templates()->create([
@@ -34,8 +38,40 @@ class BarangayDocumentTemplateRepository
             'approvals' => $request['approvals']
                 ? json_encode($request['approvals'])
                 : null,
+            'left_signature' => $this->saveFileAndPhoto(
+                'document/signature/left',
+                $request,
+                'left_signature'
+            ),
+            'right_signature' => $this->saveFileAndPhoto(
+                'document/signature/right',
+                $request,
+                'right_signature'
+            ),
             'created_by' => Auth::id()
         ]);
+
+        if ($request->hasFile('left_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $newTemplate->left_signature,
+                'name' => $newTemplate->code . '-left-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'left_signature'),
+                'current_path' => null,
+                'mime_type' => $request->file('left_signature')->getClientMimeType(),
+            ]);
+        }
+
+        if ($request->hasFile('right_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $newTemplate->right_signature,
+                'name' => $newTemplate->code . '-right-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'right_signature'),
+                'current_path' => null,
+                'mime_type' => $request->file('right_signature')->getClientMimeType(),
+            ]);
+        }
         return response()->json([
             'message' => 'Barangay document template created successfully.',
             'template' => $newTemplate
@@ -110,8 +146,8 @@ class BarangayDocumentTemplateRepository
             'inputs' => $template->inputs ? json_decode($template->inputs, true) : null,
             'tables' => $template->tables ? json_decode($template->tables, true) : null,
             'approvals' => $template->approvals ? json_decode($template->approvals, true) : null,
-            'left_signature' => $template->left_signature,
-            'right_signature' => $template->right_signature,
+            'left_signature' => $template->left_signature ? getDOAsset($template->left_signature) : null,
+            'right_signature' => $template->right_signature ? getDOAsset($template->right_signature) : null,
         ]);
     }
 }

@@ -12,7 +12,7 @@
 </head>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
-    <div class="ap-paper">
+    <div class="ap-paper" style="font-family: Arial, sans-serif;">
 
         @php
             $barangay = $document->profile;

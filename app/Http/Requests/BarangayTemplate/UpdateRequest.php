@@ -21,7 +21,7 @@ class UpdateRequest extends FormRequest
             'inputs' => json_decode($this->input('inputs'), true),
         ]);
     }
-    
+
     public function authorize(): bool
     {
         return true;
@@ -83,12 +83,14 @@ class UpdateRequest extends FormRequest
             'options.with_right_approval' => 'required|in:0,1',
             'inputs' => 'nullable|array',
             'tables' => 'nullable|array',
-            'approvals.left_approval.label' => 'nullable',
-            'approvals.left_approval.name' => 'nullable',
-            'approvals.left_approval.position' => 'nullable',
-            'approvals.right_approval.label' => 'nullable',
-            'approvals.right_approval.name' => 'nullable',
-            'approvals.right_approval.position' => 'nullable',
+            'approvals.left_approval.label' => 'required_if:options.with_left_approval,1',
+            'approvals.left_approval.name' => 'required_if:options.with_left_approval,1',
+            'approvals.left_approval.position' => 'required_if:options.with_left_approval,1',
+            'approvals.right_approval.label' => 'required_if:options.with_right_approval,1',
+            'approvals.right_approval.name' => 'required_if:options.with_right_approval,1',
+            'approvals.right_approval.position' => 'required_if:options.with_right_approval,1',
+            'left_signature' => 'required_if:options.with_left_approval_signature,1',
+            'right_signature' => 'required_if:options.with_right_approval_signature,1',
         ];
     }
 

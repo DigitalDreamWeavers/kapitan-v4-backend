@@ -317,12 +317,15 @@ class ResidentRepository
 
         return response()->json([
             'id' => $resident->id,
+            'code' => $resident->code,
+            'full_name' => $resident->fullName(),
             'barangay_position' => $resident->information->barangay_position ? $resident->information->barangay_position['position'] : null,
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'contact_no' => $resident->contact_no,
             'latitude' => $resident->information->latitude,
             'longitude' => $resident->information->longitude,
             'current_address' => [
+                'address' => $resident->address,
                 'barangay' => $resident->barangay->name,
                 'city' => $resident->city->name,
                 'province' => $resident->province->name,

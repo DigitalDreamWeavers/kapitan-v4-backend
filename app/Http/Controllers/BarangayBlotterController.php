@@ -25,7 +25,7 @@ class BarangayBlotterController extends Controller
             $search = '%' . $request->search . '%';
 
             $query->where(function ($q) use ($search) {
-                $q->where('case_no', 'like', $search)
+                $q->where('blotter_no', 'like', $search)
                     ->orWhere('complainant_first_name', 'like', $search)
                     ->orWhere('complainant_middle_name', 'like', $search)
                     ->orWhere('complainant_last_name', 'like', $search)
