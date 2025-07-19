@@ -159,8 +159,8 @@ class BarangayIdentificationRepository
         );
 
         $this->uploadPDriveFile([
-            'folder' => 'templates-approvals-signatures',
-            'path' => 'pdf-documents',
+            'folder' => 'pdf-identifications',
+            'path' => $savedPath,
             'name' => $filename,
             'size' => $sizeInMB,
             'current_path' => null,
