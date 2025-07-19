@@ -31,6 +31,7 @@ class ListResource extends JsonResource
             'outside_records' => $this->outsideRecords()->count(),
             'created_at' => $this->created_at->format('Y-m-d H:i:s'),
             'is_voter' => $this->is_voter,
+            'latest_transaction' => $this->latestTransaction() ? $this->latestTransaction()->created_at->diffForHumans() : 'N/A',
         ];
     }
 }
