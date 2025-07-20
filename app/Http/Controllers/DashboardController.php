@@ -93,9 +93,18 @@ class DashboardController extends Controller
     {
         return [
             'server_capacity' => tenant()->server_capacity,
-            'documents' => round(tenant()->publicDocuments()->sum('size'), 2),
-            'photos' => round(tenant()->publicPhotos()->sum('size'), 2),
-            'external' => round(tenant()->externalFiles()->sum('size'), 2),
+            'documents' => [
+                'files' => tenant()->publicDocuments()->count(),
+                'size' => round(tenant()->publicDocuments()->sum('size'), 2)
+            ],
+            'photos' => [
+                'files' => tenant()->publicPhotos()->count(),
+                'size' => round(tenant()->publicPhotos()->sum('size'), 2)
+            ],
+            'external' => [
+                'files' => tenant()->externalFiles()->count(),
+                'size' => round(tenant()->externalFiles()->sum('size'), 2)
+            ],
             'database_usage' => $this->databaseUsage(),
         ];
     }

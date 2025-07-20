@@ -36,13 +36,13 @@
 
             $modifiedContentBody = str_replace(
                 '{{box_checked}}',
-                '<span class="bx bx-checkbox-checked" style="font-size: 60px; line-height: 38px; vertical-align: middle;"></span>',
+                '<span class="bx bx-checkbox-checked" style="font-size: 20px; line-height: 8px; vertical-align: middle;"></span>',
                 $modifiedContentBody
             );
 
             $modifiedContentBody = str_replace(
                 '{{box_unchecked}}',
-                '<span class="bx bx-checkbox" style="font-size: 60px; line-height: 38px; vertical-align: middle;"></span>',
+                '<span class="bx bx-checkbox" style="font-size: 20x; line-height: 8px; vertical-align: middle;"></span>',
                 $modifiedContentBody
             );
 
@@ -56,10 +56,9 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_age}}',
-                    (new \Carbon\Carbon($constituent->date_of_birth))->age,
+                    $constituent->age(),
                     $modifiedContentBody
                 );
-
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
                     strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),

@@ -34,13 +34,14 @@ class BarangayOfficialController extends Controller
         $officials = $barangayProfile->officials()
             ->when($request->has('search'), function ($query) use ($request) {
                 $query->where('name', 'like', '%' . $request->search . '%');
-            })->where(
-                'start_term',
-                '>=',
-                $startDate
-            )->when($endDate, function ($query) use ($endDate) {
-                $query->where('end_term', '<=', $endDate);
             })
+            // ->where(
+            //     'start_term',
+            //     '>=',
+            //     $startDate
+            // )->when($endDate, function ($query) use ($endDate) {
+            //     $query->where('end_term', '<=', $endDate);
+            // })
             ->with(['position'])
             ->orderBy('start_term', 'desc')
             ->orderBy('order_no')

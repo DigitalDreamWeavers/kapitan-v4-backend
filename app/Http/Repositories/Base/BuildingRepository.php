@@ -218,6 +218,7 @@ class BuildingRepository
 
         return response()->json([
             'id' => $building->id,
+            'code' => $building->code,
             'classification' => $building->classification ? $building->classifications[$building->classification] : 'N/A',
             'size' => $building->size,
             'purok' => $building->barangay_purok_id ? $building->purok->name : null,

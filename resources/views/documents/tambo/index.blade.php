@@ -6,10 +6,27 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>DOCUMENT FOR {{strtoupper($document->template->name)}} | KAPITAN PH</title>
 
-	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/app.css') }}">
+	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
-
 </head>
+<style>
+  .ap-content-body {
+    text-align: justify;
+    font-family: Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .ap-content-body p {
+    margin-bottom: 10px;
+  }
+
+  .ap-content-body strong {
+    font-weight: bold;
+  }
+</style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
     <div class="ap-paper" style="font-family: Arial, sans-serif;">

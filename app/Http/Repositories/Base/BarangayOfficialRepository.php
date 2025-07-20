@@ -3,6 +3,7 @@
 namespace App\Http\Repositories\Base;
 
 use App\FileStorage;
+use App\Models\BarangayCaseSetting;
 use App\Models\BarangayProfile;
 use App\Models\BarangayOfficial;
 use App\PrimeXDrive;
@@ -47,6 +48,20 @@ class BarangayOfficialRepository
             ),
             'created_by' => Auth::user()->id
         ]);
+
+        if ($request['position'] === 1 || $request['position'] === '1') {
+            BarangayCaseSetting::first()->update([
+                'punong_barangay_name' => strtoupper($newBarangayOfficial->name),
+                'punong_barangay_position' => strtoupper($newBarangayOfficial->position->name),
+            ]);
+        }
+
+        if ($request['position'] === 3 || $request['position'] === '3') {
+            BarangayCaseSetting::first()->update([
+                'barangay_secretary_name' => strtoupper($newBarangayOfficial->name),
+                'barangay_secretary_position' => strtoupper($newBarangayOfficial->position->name),
+            ]);
+        }
 
         if ($request->hasFile('photo')) {
             $this->uploadPDriveFile(

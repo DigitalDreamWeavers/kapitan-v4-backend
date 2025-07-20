@@ -319,6 +319,7 @@ class ResidentRepository
             'id' => $resident->id,
             'code' => $resident->code,
             'full_name' => $resident->fullName(),
+            'age' => $resident->age(),
             'barangay_position' => $resident->information->barangay_position ? $resident->information->barangay_position['position'] : null,
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'contact_no' => $resident->contact_no,

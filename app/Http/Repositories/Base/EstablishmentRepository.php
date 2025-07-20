@@ -213,6 +213,7 @@ class EstablishmentRepository
         return response()->json([
             'id' => $establishment->id,
             'name' => $establishment->name,
+            'code' => $establishment->code,
             'type' => $establishment->type,
             'contact_no' => $establishment->contact_no,
             'email' => $establishment->email,
