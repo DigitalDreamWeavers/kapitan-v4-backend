@@ -28,7 +28,21 @@ class BarangayCaseTemplateRepository
 
     public function update(BarangayCaseTemplate $template, $request)
     {
-        return $request;
+        $template->update([
+            'case_level' => $request['case_level'],
+            'name' => strtoupper($request['name']),
+            'description' => $request['description'],
+            'view' => $request['view'],
+            'options' => $request['options'],
+            'content' => $request['content'],
+            'inputs' => $request['inputs'],
+            'created_by' => auth()->id(),
+        ]);
+
+        return response()->json([
+            'message' => 'Barangay case template updated successfully.',
+            'template' => $template
+        ]);
     }
 
     private function generateCode()

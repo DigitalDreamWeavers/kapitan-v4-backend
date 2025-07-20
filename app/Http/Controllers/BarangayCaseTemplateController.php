@@ -48,4 +48,49 @@ class BarangayCaseTemplateController extends Controller
             return response()->json(['message' => 'An error occurred while creating the template.'], 500);
         }
     }
+
+    public function update(StoreRequest $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $template = BarangayCaseTemplate::find($id);
+
+            if (!$template) {
+                return response()->json(['message' => 'Template not found'], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayCaseTemplateRepository->update($template, $request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'An error occurred while updating the template.' . $e->getMessage()], 500);
+        }
+    }
+
+    public function destroy($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $template = BarangayCaseTemplate::find($id);
+
+            if (!$template) {
+                return response()->json(['message' => 'Template not found'], 404);
+            }
+
+            $template->delete();
+
+            DB::commit();
+
+            return response()->json(['message' => 'Template deleted successfully'], 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'An error occurred while deleting the template.'], 500);
+        }
+
+    }
 }
