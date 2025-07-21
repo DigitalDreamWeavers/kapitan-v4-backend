@@ -16,7 +16,7 @@ class BarangayCaseRepository
             'case_no' => self::generateCaseNo($request['case_filed_date']),
             'case_filed_date' => $request['case_filed_date'],
             'case_type' => strtoupper($request['case_type']),
-            'case_level' => strtoupper($request['case_level']),
+            'case_level' => strtoupper('MEDIATION'),
             'nature_of_case' => strtoupper($request['nature_of_case']),
             'case_status' => 1,
             'complainant_type' => $request['complainant_type'],
@@ -57,66 +57,16 @@ class BarangayCaseRepository
             'respondent_mobile_no' => $request['respondent_mobile_no']
                 ? $request['respondent_mobile_no']
                 : null,
+            'narrative_of_case' => $request['narrative_of_case']
+                ? $request['narrative_of_case']
+                : null,
+            'punong_barangay_name' => tenant()->caseSetting->punong_barangay_name
+                ? tenant()->caseSetting->punong_barangay_name
+                : null,
+            'barangay_secretary_name' => tenant()->caseSetting->barangay_secretary_name
+                ? tenant()->caseSetting->barangay_secretary_name
+                : null,
 
-            'punong_barangay_name' => $request['punong_barangay_name']
-                ? $request['punong_barangay_name']
-                : 'HON.',
-            'punong_barangay_position' => $request['punong_barangay_position']
-                ? $request['punong_barangay_position']
-                : 'PUNONG BARANGAY',
-            'barangay_secretary_name' => $request['barangay_secretary_name']
-                ? $request['barangay_secretary_name']
-                : 'MR./MS.',
-            'barangay_secretary_position' => $request['barangay_secretary_position']
-                ? $request['barangay_secretary_position']
-                : 'BARANGAY SECRETARY',
-            'lupon_chairman_name' => $request['lupon_chairman_name']
-                ? $request['lupon_chairman_name']
-                : 'HON.',
-            'lupon_chairman_position' => $request['lupon_chairman_position']
-                ? $request['lupon_chairman_position']
-                : 'LUPON CHAIRMAN',
-            'lupon_secretary_name' => $request['lupon_secretary_name']
-                ? $request['lupon_secretary_name']
-                : 'MR./MS.',
-            'lupon_secretary_position' => $request['lupon_secretary_position']
-                ? $request['lupon_secretary_position']
-                : 'LUPON SECRETARY',
-            'pangkat_chairman_name' => $request['pangkat_chairman_name']
-                ? $request['pangkat_chairman_name']
-                : 'MR./MS.',
-            'pangkat_chairman_position' => $request['pangkat_chairman_position']
-                ? $request['pangkat_chairman_position']
-                : 'PANGKAT CHAIRMAN',
-            'pangkat_secretary_name' => $request['pangkat_secretary_name']
-                ? $request['pangkat_secretary_name']
-                : 'MR./MS.',
-            'pangkat_secretary_position' => $request['pangkat_secretary_position']
-                ? $request['pangkat_secretary_position']
-                : 'PANGKAT SECRETARY',
-            'pangkat_member_name' => $request['pangkat_member_name']
-                ? $request['pangkat_member_name']
-                : 'MR./MS.',
-            'pangkat_member_position' => $request['pangkat_member_position']
-                ? $request['pangkat_member_position']
-                : 'PANGKAT MEMBER',
-            'warrant_officer_name' => $request['warrant_officer_name']
-                ? $request['warrant_officer_name']
-                : 'MR./MS.',
-            'warrant_officer_position' => $request['warrant_officer_position']
-                ? $request['warrant_officer_position']
-                : 'WARRANT OFFICER',
-
-            'action_taken' => null,
-            'status_of_compliance' => null,
-            'remarks' => null,
-            'initial_confrontation_date' => null,
-            'settlement_or_award_date' => null,
-            'execution_of_settlement_or_award_date' => null,
-            // 'nature_of_case' => null,
-            'main_point_of_agreement' => null,
-            'summary_of_proceedings' => null,
-            'amicable_settlement' => null,
             'created_by' => Auth::id() ?: 1
         ]);
 
@@ -135,7 +85,6 @@ class BarangayCaseRepository
             'case_no' => $isDateChanged ? self::generateCaseNo($request['case_filed_date']) : $case->case_no,
             'case_filed_date' => $request['case_filed_date'],
             'case_type' => strtoupper($request['case_type']),
-            'case_level' => strtoupper($request['case_level']),
             'nature_of_case' => strtoupper($request['nature_of_case']),
             'case_status' => 1,
             'complainant_type' => $request['complainant_type'],
@@ -176,71 +125,33 @@ class BarangayCaseRepository
             'respondent_mobile_no' => $request['respondent_mobile_no']
                 ? $request['respondent_mobile_no']
                 : null,
-
-            'punong_barangay_name' => $request['punong_barangay_name']
-                ? $request['punong_barangay_name']
-                : 'HON.',
-            'punong_barangay_position' => $request['punong_barangay_position']
-                ? $request['punong_barangay_position']
-                : 'PUNONG BARANGAY',
-            'barangay_secretary_name' => $request['barangay_secretary_name']
-                ? $request['barangay_secretary_name']
-                : 'MR./MS.',
-            'barangay_secretary_position' => $request['barangay_secretary_position']
-                ? $request['barangay_secretary_position']
-                : 'BARANGAY SECRETARY',
-            'lupon_chairman_name' => $request['lupon_chairman_name']
-                ? $request['lupon_chairman_name']
-                : 'HON.',
-            'lupon_chairman_position' => $request['lupon_chairman_position']
-                ? $request['lupon_chairman_position']
-                : 'LUPON CHAIRMAN',
-            'lupon_secretary_name' => $request['lupon_secretary_name']
-                ? $request['lupon_secretary_name']
-                : 'MR./MS.',
-            'lupon_secretary_position' => $request['lupon_secretary_position']
-                ? $request['lupon_secretary_position']
-                : 'LUPON SECRETARY',
-            'pangkat_chairman_name' => $request['pangkat_chairman_name']
-                ? $request['pangkat_chairman_name']
-                : 'MR./MS.',
-            'pangkat_chairman_position' => $request['pangkat_chairman_position']
-                ? $request['pangkat_chairman_position']
-                : 'PANGKAT CHAIRMAN',
-            'pangkat_secretary_name' => $request['pangkat_secretary_name']
-                ? $request['pangkat_secretary_name']
-                : 'MR./MS.',
-            'pangkat_secretary_position' => $request['pangkat_secretary_position']
-                ? $request['pangkat_secretary_position']
-                : 'PANGKAT SECRETARY',
-            'pangkat_member_name' => $request['pangkat_member_name']
-                ? $request['pangkat_member_name']
-                : 'MR./MS.',
-            'pangkat_member_position' => $request['pangkat_member_position']
-                ? $request['pangkat_member_position']
-                : 'PANGKAT MEMBER',
-            'warrant_officer_name' => $request['warrant_officer_name']
-                ? $request['warrant_officer_name']
-                : 'MR./MS.',
-            'warrant_officer_position' => $request['warrant_officer_position']
-                ? $request['warrant_officer_position']
-                : 'WARRANT OFFICER',
-
-            'action_taken' => null,
-            'status_of_compliance' => null,
-            'remarks' => null,
-            'initial_confrontation_date' => null,
-            'settlement_or_award_date' => null,
-            'execution_of_settlement_or_award_date' => null,
-            // 'nature_of_case' => null,
-            'main_point_of_agreement' => null,
-            'summary_of_proceedings' => null,
-            'amicable_settlement' => null,
-            'updated_by' => Auth::id() ?: 1
+            'narrative_of_case' => $request['narrative_of_case']
+                ? $request['narrative_of_case']
+                : null,
+            'updated_by' => Auth::id() ?: 1,
         ]);
 
         return response()->json([
             'message' => 'Barangay case update successfully.',
+            'case' => $case
+        ], 201);
+    }
+
+    public function updateOfficers(BarangayCase $case, $request)
+    {
+        $case->update([
+            'punong_barangay_name' => strtoupper($request['punong_barangay_name']),
+            'barangay_secretary_name' => strtoupper($request['barangay_secretary_name']),
+            'lupon_chairman_name' => strtoupper($request['lupon_chairman_name']),
+            'lupon_secretary_name' => strtoupper($request['lupon_secretary_name']),
+            'pangkat_member_name' => strtoupper($request['pangkat_member_name']),
+            'warrant_officer_name' => strtoupper($request['warrant_officer_name']),
+
+            'updated_by' => Auth::id() ?: 1
+        ]);
+
+        return response()->json([
+            'message' => 'Barangay case officers updated successfully.',
             'case' => $case
         ], 201);
     }
@@ -334,8 +245,13 @@ class BarangayCaseRepository
             'case_type' => $case->case_type,
             'nature_of_case' => $case->nature_of_case,
             'case_level' => $case->case_level,
-            'complainant' => $case->complainantFullName(),
-            'respondent' => $case->respondentFullName(),
+            'complainant' => $case->complainant_type == 1
+                ? $case->complainantFullName()
+                : $case->complainant_group_name,
+            'respondent' => $case->respondent_type == 1
+                ? $case->respondentFullName()
+                : $case->respondent_group_name,
+            'narrative_of_case' => $case->narrative_of_case,
             'action_taken' => $case->action_taken,
             'status_of_compliance' => $case->status_of_compliance,
             'remarks' => $case->remarks,
@@ -375,6 +291,7 @@ class BarangayCaseRepository
             'case_filed_date' => $case->case_filed_date,
             'case_level' => $case->case_level,
             'nature_of_case' => $case->nature_of_case,
+            'narrative_of_case' => $case->narrative_of_case,
             'case_type' => $case->case_type,
 
             'complainant_type' => $case->complainant_type,

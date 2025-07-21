@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Repositories\Base\BarangayCaseRepository;
 use App\Http\Requests\BarangayCase\StoreRequest;
+use App\Http\Requests\BarangayCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayCase\UpdateRequest;
 use App\Http\Resources\BarangayCase\ListResource;
 use App\Models\BarangayCase;
@@ -82,6 +83,34 @@ class BarangayCaseController extends Controller
             DB::rollBack();
             return response()->json([
                 'message' => 'Failed to update barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function updateOfficers(UpdatePresidingOfficer $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::find($id);
+
+            if (!$case) {
+                return response()->json([
+                    'message' => 'Barangay case not found'
+                ], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayCaseRepository->updateOfficers($case, $request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update barangay case officers',
                 'error' => $e->getMessage()
             ], 500);
         }

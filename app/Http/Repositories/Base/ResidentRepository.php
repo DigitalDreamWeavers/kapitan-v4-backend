@@ -2,16 +2,17 @@
 
 namespace App\Http\Repositories\Base;
 
-use App\Http\Resources\Resident\RelativeListResource;
-use App\Models\ResidentRelative;
 use Carbon\Carbon;
 use App\FileStorage;
 use App\PrimeXDrive;
 use App\Models\Resident;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Models\ResidentRelative;
 use App\Models\ResidentInformation;
+use Illuminate\Pagination\LengthAwarePaginator;
 use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\Resident\RelativeListResource;
 use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class ResidentRepository
@@ -663,6 +664,32 @@ class ResidentRepository
         return response()->json([
             'message' => 'Relative removed successfully'
         ], 200);
+    }
+
+    public function cases($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        // Merge and sort
+        $merged = $resident->cases();
+
+        // Paginate manually
+        $perPage = 10;
+        $currentPage = request('page', 1);
+        $paged = new LengthAwarePaginator(
+            $merged->forPage($currentPage, $perPage),
+            $merged->count(),
+            $perPage,
+            $currentPage
+        );
+
+        return response()->json($paged);
     }
 }
 

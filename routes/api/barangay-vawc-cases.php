@@ -13,6 +13,7 @@ Route::group([
     Route::get('{id}/edit', [BarangayVAWCController::class, 'edit']);
     Route::get('{id}/complainant-contact-details', [BarangayVAWCController::class, 'complainantContactDetails']);
     Route::get('{id}/respondent-contact-details', [BarangayVAWCController::class, 'respondentContactDetails']);
+    Route::post('/{id}/update-officers', [BarangayVAWCController::class, 'updateOfficers']);
 
     Route::get('/', [BarangayVAWCController::class, 'index']);
     Route::get('/{id}', [BarangayVAWCController::class, 'show']);
