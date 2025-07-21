@@ -50,16 +50,22 @@ class BarangayOfficialRepository
         ]);
 
         if ($request['position'] === 1 || $request['position'] === '1') {
+            $fullName = strtoupper(
+                ($newBarangayOfficial->prefix ? $newBarangayOfficial->prefix . ' ' : '') . $newBarangayOfficial->name
+            );
+
             BarangayCaseSetting::first()->update([
-                'punong_barangay_name' => strtoupper($newBarangayOfficial->name),
-                'punong_barangay_position' => strtoupper($newBarangayOfficial->position->name),
+                'punong_barangay_name' => $fullName,
             ]);
         }
 
         if ($request['position'] === 3 || $request['position'] === '3') {
+            $fullName = strtoupper(
+                ($newBarangayOfficial->prefix ? $newBarangayOfficial->prefix . ' ' : '') . $newBarangayOfficial->name
+            );
+
             BarangayCaseSetting::first()->update([
-                'barangay_secretary_name' => strtoupper($newBarangayOfficial->name),
-                'barangay_secretary_position' => strtoupper($newBarangayOfficial->position->name),
+                'barangay_secretary_name' => $fullName,
             ]);
         }
 
@@ -154,6 +160,26 @@ class BarangayOfficialRepository
                     'mime_type' => $request->file('signature')->getClientMimeType(),
                 ]
             );
+        }
+
+        if ($request['position'] === 1 || $request['position'] === '1') {
+            $fullName = strtoupper(
+                ($barangayOfficial->prefix ? $barangayOfficial->prefix . ' ' : '') . $barangayOfficial->name
+            );
+
+            BarangayCaseSetting::first()->update([
+                'punong_barangay_name' => $fullName,
+            ]);
+        }
+
+        if ($request['position'] === 3 || $request['position'] === '3') {
+            $fullName = strtoupper(
+                ($barangayOfficial->prefix ? $barangayOfficial->prefix . ' ' : '') . $barangayOfficial->name
+            );
+
+            BarangayCaseSetting::first()->update([
+                'barangay_secretary_name' => $fullName,
+            ]);
         }
 
         return response()->json([

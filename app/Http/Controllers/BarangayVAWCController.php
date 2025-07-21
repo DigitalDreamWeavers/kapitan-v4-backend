@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\BarangayVAWCCase\StoreRequest;
+use App\Http\Requests\BarangayVAWCCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayVAWCCase\UpdateRequest;
 use App\Models\BarangayCase;
 use Illuminate\Http\Request;
@@ -131,6 +132,34 @@ class BarangayVAWCController extends Controller
             DB::rollBack();
             return response()->json([
                 'message' => 'Failed to delete barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+     public function updateOfficers(UpdatePresidingOfficer $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::find($id);
+
+            if (!$case) {
+                return response()->json([
+                    'message' => 'Barangay case not found'
+                ], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayVAWCCaseRepository->updateOfficers($case, $request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update barangay case officers',
                 'error' => $e->getMessage()
             ], 500);
         }

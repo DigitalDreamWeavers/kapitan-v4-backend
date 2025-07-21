@@ -43,7 +43,7 @@ trait PrimeXDrive
 
     public function uploadPDriveFile($payLoad)
     {
-        // $this->folderRepository->checkIfUserHasFolderIfNoneCreate();
+        $this->folderRepository->checkIfUserHasFolderIfNoneCreate();
         $this->createNonExistingPublicFolder($payLoad['folder'], $payLoad['mime_type']);
         // Get folder
         $folder = Folder::where('name', $payLoad['folder'])

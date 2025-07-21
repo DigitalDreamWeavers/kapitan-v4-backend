@@ -216,6 +216,11 @@ class ResidentController extends Controller
         );
     }
 
+    public function cases($tenant, $id)
+    {
+        return $this->residentRepository->cases($id);
+    }
+
     public function basicInfo($tenant, $id)
     {
         return $this->residentRepository->basicInfo($id);
