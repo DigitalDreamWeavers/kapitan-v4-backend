@@ -27,7 +27,10 @@ class BarangayProfile extends Model
         'document_consumption',
         'external_document_consumption',
         'last_consumption_updated_at',
-        'sms_credit',
+        'sms_credits',
+        'ai_credits',
+        'map_credits',
+        'call_credits',
         'status',
         'kabataan_sms_credit',
         'kabataan_logo',
@@ -45,6 +48,11 @@ class BarangayProfile extends Model
     public function province()
     {
         return $this->belongsTo(Province::class, 'province_id', 'prov_code');
+    }
+
+    public function smsTransactionHistories()
+    {
+        return $this->hasMany(SmsTransactionHistory::class, 'barangay_id', 'barangay_id');
     }
 
     public function city()
@@ -112,6 +120,21 @@ class BarangayProfile extends Model
         return $this->hasMany(BarangayBlotter::class, 'barangay_profile_id');
     }
 
+    public function templates()
+    {
+        return $this->hasMany(BarangayTemplate::class, 'barangay_profile_id');
+    }
+
+    public function identificationTemplates()
+    {
+        return $this->hasMany(BarangayIdentificationTemplate::class, 'barangay_profile_id');
+    }
+
+    public function identifications()
+    {
+        return $this->hasMany(BarangayIdentification::class, 'barangay_profile_id');
+    }
+    
     public function caseSetting()
     {
         return $this->hasOne(BarangayCaseSetting::class, 'barangay_profile_id');
@@ -173,15 +196,18 @@ class BarangayProfile extends Model
             'address' => $this->address,
             'contact_no' => $this->contact_no,
             'tagline' => $this->tagline,
-            'barangay_logo' => $this->barangay_logo,
-            'city_logo' => $this->city_logo,
+            'barangay_logo' => getDOAsset($this->barangay_logo),
+            'city_logo' => getDOAsset($this->city_logo),
             'server_capacity' => $this->server_capacity,
             'photo_consumption' => $this->photo_consumption,
             'record_consumption' => $this->record_consumption,
             'document_consumption' => $this->document_consumption,
             'external_document_consumption' => $this->external_document_consumption,
             'last_consumption_updated_at' => $this->last_consumption_updated_at,
-            'sms_credit' => $this->sms_credit,
+            'sms_credits' => $this->sms_credits,
+            'ai_credits' => $this->ai_credits ?? 0.00,
+            'map_credits' => $this->map_credits ?? 0.00,
+            'call_credits' => $this->call_credits ?? 0.00,
             'status' => $this->status,
             'kabataan_sms_credit' => $this->kabataan_sms_credit ?? 0.00,
             'kabataan_logo' => $this->kabataan_logo ?? null,

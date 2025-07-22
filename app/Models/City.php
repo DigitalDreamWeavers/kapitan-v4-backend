@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class City extends Model
 {
-    protected $connection = 'pulitikadb';
+
+    // protected $connection = 'pulitikadb';
+    protected $connection = 'pulitikaph';
 
     protected $fillable = [
         'psgc_code',

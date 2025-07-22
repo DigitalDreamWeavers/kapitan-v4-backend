@@ -20,11 +20,12 @@ class ListResource extends JsonResource
             'id' => $this->id,
             'code' => $this->code,
             'owner_name' => $this->owner_name,
-            'photo' => $this->owner_photo ? asset('/storage/' . $this->owner_photo) : null,
+            'photo' => $this->owner_photo ? getDOAsset($this->owner_photo) : null,
             'classification' => $buildingModel->classifications[$this->classification] ?? 'N/A',
             'address' => $this->address,
             'date_registered' => $this->created_at ? $this->created_at->format('F, d Y') : null,
             'barangay' => $this->barangay ? $this->barangay->name : null,
+            'lates_transaction' => $this->latestTransaction() ? $this->latestTransaction()->created_at->diffForHumans() : 'N/A',
         ];
     }
 }

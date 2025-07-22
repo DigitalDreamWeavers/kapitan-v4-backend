@@ -8,7 +8,7 @@ use App\Observers\BuildingObserver as Observer;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class Building extends Model
 {
-    use Observer, SoftDeletes;
+    use Observer, SoftDeletes, HasTenantScope;
 
     protected $fillable = [
         'code',
@@ -20,6 +20,8 @@ class Building extends Model
         'classification',
         'house_number',
         'address',
+        'latitude',
+        'longitude',
         'landmark_north',
         'landmark_south',
         'landmark_east',
@@ -66,6 +68,17 @@ class Building extends Model
         1 => 'KAPITAN.PH',
         2 => 'KABATAAN.PH'
     ];
+
+    public function latestTransaction()
+    {
+        $latestDocument = $this->documents()->latest()->first();
+        $latestID = $this->attachments()->latest()->first();
+
+        return collect([$latestDocument, $latestID])
+            ->filter() // remove nulls
+            ->sortByDesc(fn($item) => $item->created_at)
+            ->first();
+    }
 
     public function barangayProfile()
     {
@@ -120,6 +133,8 @@ class Building extends Model
             'classification' => $this->classification,
             'house_number' => $this->house_number,
             'address' => $this->address,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'landmark_north' => $this->landmark_north,
             'landmark_south' => $this->landmark_south,
             'landmark_east' => $this->landmark_east,

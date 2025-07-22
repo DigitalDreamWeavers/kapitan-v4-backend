@@ -1,59 +1,107 @@
 <div class="ap-content">
 
     <div class="ap-content-watermark">
-        @if ($profile->barangay_logo)
-            <img src="{{ env('CDN_URL', '') . '/storage/' . $profile->barangay_logo }}">
+        @if (tenant()->barangay_logo)
+            <img src="{{ getDOAsset(tenant()->barangay_logo) }}">
         @endif
     </div>
 
     <h3>
         IN CASE OF EMERGENCY
     </h3>
-    
+
     @if($identification->constituent_type_id == 1)
 
-    <div class="ap-content-details">
-        <div class="ap-other">
-            <table width="100%">
-                <tr>
-                    <td width="70%">
-                        <div class="ap-details">
-                            <small>
-                                FULL NAME
-                            </small>
-                            <p>
-                                {{ $constituent->emergency_contact_name ?: 'N/A' }}
-                            </p>
-                        </div>
-                    </td>
-                    <td width="30%">
-                        <div class="ap-details">
-                            <small>
-                                CONTACT NO
-                            </small>
-                            <p>
-                                {{ $constituent->emergency_contact_no ?: 'N/A' }}
-                            </p>
-                        </div>
-                    </td>
-                </tr>
-        
-                <tr>
-                    <td colspan="2" width="100%">
-                        <div class="ap-details">
-                            <small>
-                                ADDRESS
-                            </small>
-                            <p>
-                                {{ $constituent->emergency_contact_address ?: 'N/A' }}
-                            </p>
-                        </div>
-                    </td>
-                </tr>
-            </table>
+        <div class="ap-content-details">
+            <div class="ap-other">
+                <table width="100%">
+                    <tr>
+                        <td width="70%">
+                            <div class="ap-details">
+                                @php
+                                    $name = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['name'])) {
+                                            $name = $contact['name'];
+                                        } elseif (is_object($contact) && !empty($contact->name)) {
+                                            $name = $contact->name;
+                                        }
+                                    }
+
+                                    return $name;
+
+                                @endphp
+                                <small>
+                                    FULL NAME
+                                </small>
+                                <p>
+                                    {{ $name }}
+                                </p>
+                            </div>
+                        </td>
+                        <td width="30%">
+                            <div class="ap-details">
+                                @php
+                                    $contact_no = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['contact_no'])) {
+                                            $contact_no = $contact['contact_no'];
+                                        } elseif (is_object($contact) && !empty($contact->contact_no)) {
+                                            $contact_no = $contact->contact_no;
+                                        }
+                                    }
+
+                                    return $contact_no;
+
+                                @endphp
+                                <small>
+                                    CONTACT NO
+                                </small>
+                                <p>
+                                    {{ $contact_no }}
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" width="100%">
+                            <div class="ap-details">
+                                @php
+                                    $address = 'N/A';
+
+                                    if (!empty($constituent->information->emergency_contact)) {
+                                        $contact = $constituent->information->emergency_contact;
+
+                                        if (is_array($contact) && !empty($contact['address'])) {
+                                            $address = $contact['address'];
+                                        } elseif (is_object($contact) && !empty($contact->address)) {
+                                            $address = $contact->address;
+                                        }
+                                    }
+
+                                    return $address;
+
+                                @endphp
+                                <small>
+                                    ADDRESS
+                                </small>
+                                <p>
+                                    {{ $address }}
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
         </div>
-        
-    </div>
 
     @endif
 
@@ -61,58 +109,17 @@
 
         <table width="100%">
             <tr>
-                <td width="50%">
-                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
-                    <div>
-                        @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $identification->left_signature)
-                        <div class="ap-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->left_signature }}">
-                            <p>
-                                {{$approvals->left_approval->name}}
-                            </p>
-                            <small>
-                                {{$approvals->left_approval->position}}
-                            </small>
-                        </div>
-                        @else
-                        <div class="ap-approval-without-signature">
-                            <p>
-                                {{$approvals->left_approval->name}}
-                            </p>
-                            <small>
-                                {{$approvals->left_approval->position}}
-                            </small>
-                        </div>
-                        @endif
+                <td>
+                    @if($options['with_approval'])
+                        <div class="ap-approval" style="margin-top: 20px; text-align: right; padding-right: 2rem;">
+                            @if(!empty($approvals['signature']))
+                                <img src="{{ getDOAsset($approvals['signature'], 'blank') }}" alt="Signature"
+                                    style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
+                            @endif
 
-                    </div>
-                    @endif
-                </td>
-                <td width="50%">
-                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
-                    <div>
-                        @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $identification->right_signature)
-                        <div class="ap-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->right_signature }}">
-                            <p>
-                                {{$approvals->right_approval->name}}
-                            </p>
-                            <small>
-                                {{$approvals->right_approval->position}}
-                            </small>
+                            <p style="font-weight: bold; margin: 0;">{{ $approvals['name'] }}</p>
+                            <small>{{ $approvals['position'] }}</small>
                         </div>
-                        @else
-                        <div class="ap-approval-without-signature">
-                            <p>
-                                {{$approvals->right_approval->name}}
-                            </p>
-                            <small>
-                                {{$approvals->right_approval->position}}
-                            </small>
-                        </div>
-                        @endif
-
-                    </div>
                     @endif
                 </td>
             </tr>
@@ -124,30 +131,23 @@
         <table width="100%">
             <td width="30%">
                 <div>
-                    @php
-                        $url = env('BARANGAY_ONLINE_URL') . '/identifications/' . $identification->slug->code;
-                        $base64encode = base64_encode(\QrCode::format('png')
-                                                        // ->merge(asset('image/logo/vh-favicon.jpg'), 0.2, true)
-                                                        ->size(70)
-                                                        ->errorCorrection('H')
-                                                        ->generate($url));
-                    @endphp
-                    <img src="data:image/png;base64, {!! $base64encode !!} " width="70" height="70" style="display: block; margin-left: auto; margin-right: auto;">
+                    <img src="data:image/png;base64, {!! $qrBase64   !!} " width="70" height="70"
+                        style="display: block; margin-left: auto; margin-right: auto;">
                 </div>
             </td>
             <td width="70%" style="margin-left: 10px;">
                 <small>
                     IN CASE OF LOSS, RETURN TO:
                 </small>
-        
+
                 <div class="ap-details-first">
                     <small style="font-family: ArialItalic">
-                        {{$profile->address}}
+                        {{tenant()->address}}
                     </small>
                 </div>
                 <div class="ap-details">
                     <small style="font-family: ArialItalic">
-                        Contact Info: {{$profile->contact_no}}
+                        Contact Info: {{tenant()->contact_no}}
                     </small>
                 </div>
                 <div class="ap-details-last">
@@ -158,6 +158,6 @@
             </td>
         </table>
 
-        
+
     </div>
 </div>

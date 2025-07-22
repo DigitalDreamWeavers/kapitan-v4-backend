@@ -7,6 +7,7 @@ use App\HasTenantScope;
 use App\Models\Barangay;
 use App\Models\Province;
 use Illuminate\Support\Carbon;
+use App\Models\Scopes\TenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Observers\ResidentObserver as Observer;
@@ -33,11 +34,15 @@ class Resident extends Model
         'email',
         'house_number',
         'address',
+        'is_voter',
         'created_by',
         'updated_by',
         'deleted_by',
     ];
 
+    protected $casts = [
+        'is_voter' => 'boolean',
+    ];
 
     public $searchFields = [
         'firstName' => ':first_name',
@@ -160,6 +165,19 @@ class Resident extends Model
         ],
     ];
 
+    public function latestTransaction()
+    {
+        // Fetch latest from both relationships
+        $latestDocument = $this->documents()->latest()->first();
+        $latestID = $this->identifications()->latest()->first();
+        $latestAttachment = $this->attachments()->latest()->first();
+
+        // Combine both, sort, and return the latest
+        $all = collect([$latestDocument, $latestID, $latestAttachment])->filter();
+
+        return $all->sortByDesc(fn($item) => $item->created_at)->first();
+    }
+
     public function barangayProfile()
     {
         return $this->belongsTo(BarangayProfile::class, 'barangay_id', 'barangay_id');
@@ -210,11 +228,6 @@ class Resident extends Model
         return $this->hasMany(ResidentRelative::class, 'related_resident_id');
     }
 
-    public function cases()
-    {
-        return $this->hasMany(ResidentCase::class);
-    }
-
     public function smsCredits()
     {
         return $this->hasMany(SmsCredit::class);
@@ -244,6 +257,91 @@ class Resident extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
+
+    public function pets()
+    {
+        return $this->hasMany(Pet::class);
+    }
+
+    public function cases()
+    {
+        // Apply orderBy on the queries before fetching
+        $luponCases = $this->luponCases()->orderBy('created_at', 'desc')->get();
+        $blotterCases = $this->blotterCases()->orderBy('created_at', 'desc')->get();
+
+        // Merge and re-sort, since orderBy only applies within each group
+        return $luponCases
+            ->merge($blotterCases)
+            ->sortByDesc('created_at')
+            ->values(); // optional: re-indexes the collection
+    }
+
+    public function luponCases()
+    {
+        return BarangayCase::withoutGlobalScope(TenantScope::class)
+            ->where(function ($query) {
+                $query->where('complainant_first_name', $this->first_name)
+                    ->where('complainant_last_name', $this->last_name);
+
+                // Optional middle name match
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('complainant_middle_name')
+                            ->orWhere('complainant_middle_name', $this->middle_name);
+                    });
+                }
+            })
+            ->orWhere(function ($query) {
+                $query->where('respondent_first_name', $this->first_name)
+                    ->where('respondent_last_name', $this->last_name);
+
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('respondent_middle_name')
+                            ->orWhere('respondent_middle_name', $this->middle_name);
+                    });
+                }
+            });
+    }
+
+    public function blotterCases()
+    {
+        return BarangayBlotter::withoutGlobalScope(TenantScope::class)
+            ->where(function ($query) {
+                $query->where('complainant_first_name', $this->first_name)
+                    ->where('complainant_last_name', $this->last_name);
+
+                // Optional middle name match
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('complainant_middle_name')
+                            ->orWhere('complainant_middle_name', $this->middle_name);
+                    });
+                }
+            })
+            ->orWhere(function ($query) {
+                $query->where('respondent_first_name', $this->first_name)
+                    ->where('respondent_last_name', $this->last_name);
+
+                if ($this->middle_name) {
+                    $query->where(function ($subquery) {
+                        $subquery->whereNull('respondent_middle_name')
+                            ->orWhere('respondent_middle_name', $this->middle_name);
+                    });
+                }
+            });
+    }
+
+    public function outsideRecords()
+    {
+        return Resident::withoutGlobalScope(TenantScope::class)
+            ->where('first_name', $this->first_name)
+            ->where('last_name', $this->last_name)
+            ->whereDate('date_of_birth', $this->date_of_birth)
+            ->where('barangay_id', '!=', $this->barangay_id)
+            ->get();
+    }
+
 
     public function fullName($format = 'L, F S M')
     {
@@ -293,6 +391,7 @@ class Resident extends Model
 
         return $count;
     }
+
 
     public function toArray()
     {

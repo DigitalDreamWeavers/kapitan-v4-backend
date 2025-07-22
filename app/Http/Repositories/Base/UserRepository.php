@@ -2,15 +2,17 @@
 
 namespace App\Http\Repositories\Base;
 
-use App\FileStorage;
-use App\Models\BarangayAccount;
-use App\Models\Profile;
-use App\Models\User;
 use Hash;
+use Carbon\Carbon;
+use App\FileStorage;
+use App\Models\User;
+use App\PrimeXDrive;
+use App\Models\Profile;
+use App\Models\BarangayAccount;
 
 class UserRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $user = User::create([
@@ -19,17 +21,27 @@ class UserRepository
             'password' => Hash::make($request['password']),
         ])->assignRole($request['role']);
 
-        Profile::create([
+        $profile = Profile::create([
             'user_id' => $user->id,
             'first_name' => strtoupper($request['first_name']),
-            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
+            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : '',
             'last_name' => strtoupper($request['last_name']),
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'account/photo'
-            ),
+            'photo' => $this->saveFileAndPhoto('account/photo', $request),
             'barangay_profile_id' => tenant('id'),
         ]);
+
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'account-photos',
+                    'path' => $profile->photo,
+                    'name' => $profile->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'photo'),
+                    'current_path' => $profile,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
 
 
         return response()->json([
@@ -43,6 +55,8 @@ class UserRepository
     {
         $user = User::findOrFail($id);
 
+        $currentPhoto = $user->profile->photo;
+
         $user->update([
             'username' => $request['username'],
             'email' => $request['email'],
@@ -54,15 +68,28 @@ class UserRepository
 
         $user->profile->update([
             'first_name' => strtoupper($request['first_name']),
-            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : null,
+            'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : '',
             'last_name' => strtoupper($request['last_name']),
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'account/photo',
-                $user->profile->photo
+            'photo' => $this->updateFileAndPhoto(
+                $request,
+                $user->profile->photo,
+                'account/photo'
             ),
             'updated_by' => auth()->user()->id,
         ]);
+
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'account-photos',
+                    'path' => $user->profile->photo,
+                    'name' => $user->profile->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'photo'),
+                    'current_path' => $currentPhoto,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'User updated successfully',
@@ -70,36 +97,14 @@ class UserRepository
         ]);
     }
 
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function delete(User $user)
     {
 
         // $user->profile->barangayAccount()->delete();
 
+        $this->deleteFileAndPhoto($user->profile->photo);
+        $this->deletePDriveFile($user->profile->photo);
+        
         $user->profile->delete();
 
         $user->delete();

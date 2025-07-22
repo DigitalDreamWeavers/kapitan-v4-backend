@@ -2,12 +2,14 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\BarangayCaseSetting;
 
 class BarangayCaseSettingRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function update($request)
     {
         $setting = BarangayCaseSetting::first();
@@ -46,43 +48,31 @@ class BarangayCaseSettingRepository
     public function updateHeaderBorder($request)
     {
         $setting = BarangayCaseSetting::first();
+        $currentPhoto = $setting->header_border;
 
         $setting->update([
-            'header_border' => $this->storeAndGetImgUrl(
-                $request['header_border'],
+            'header_border' => $this->updateFileAndPhoto(
+                $request,
+                $setting->header_border,
                 'case/border',
-                $setting->header_border
+                'header_border'
             ),
         ]);
+
+        if ($request->hasFile('header_border')) {
+            $this->uploadPDriveFile([
+                'folder' => 'case-borders',
+                'path' => $setting->header_border,
+                'name' => $setting->case_prefix . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request),
+                'current_path' => $currentPhoto,
+                'mime_type' => $request->file('header_border')->getClientMimeType(),
+            ]);
+        }
 
         return response()->json([
             'message' => 'Barangay case header border updated successfully',
             'setting' => $setting
         ]);
-    }
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
     }
 }

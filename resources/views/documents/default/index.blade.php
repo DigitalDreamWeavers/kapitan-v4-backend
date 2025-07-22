@@ -19,6 +19,8 @@
             $constituent = $document->constituent;
             $template = $document->template;
 
+            $barangayName = $barangay->barangay->name ?? '';
+            $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
             $view = $document->view
                 ? json_decode($document->view)
                 : null;
@@ -43,11 +45,13 @@
             @include("documents.{$view->header}", [
                 'barangay' => $barangay,
                 'template' => $template,
+                'initials' => $initials,
             ])
         @else
             @include('documents.default.header', [
                 'barangay' => $barangay,
                 'template' => $template,
+                'initials' => $initials,
             ])
         @endif
 
@@ -66,6 +70,8 @@
                                 'content' => $content,
                                 'options' => $options,
                                 'inputs' => $inputs,
+                                'qrCodeBase64' => $qrBase64,
+                                'initials' => $initials,
                             ])
                         @else
                             @include('documents.default.sidebar', [
@@ -77,6 +83,8 @@
                                 'content' => $content,
                                 'options' => $options,
                                 'inputs' => $inputs,
+                                'qrCodeBase64' => $qrBase64,
+                                'initials' => $initials,
                             ])
                         @endif
                         
@@ -90,11 +98,11 @@
                                 'constituent' => $constituent,
                                 'document' => $document,
                                 'template' => $template,
-                                'document' => $document,
                                 'content' => $content,
                                 'options' => $options,
                                 'inputs' => $inputs,
                                 'approvals' => $approvals,
+                                'initials' => $initials,
                             ])
                         @else
                             @include("documents.default.content", [
@@ -102,11 +110,11 @@
                                 'constituent' => $constituent,
                                 'document' => $document,
                                 'template' => $template,
-                                'document' => $document,
                                 'content' => $content,
                                 'options' => $options,
                                 'inputs' => $inputs,
                                 'approvals' => $approvals,
+                                'initials' => $initials,
                             ])
                         @endif
                     </td>
@@ -127,3 +135,4 @@
     </div>
 </body>
 </html>
+

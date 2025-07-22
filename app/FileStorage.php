@@ -2,12 +2,15 @@
 
 namespace App;
 
+use Illuminate\Support\Facades\Log;
 use Nette\Utils\Image;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 
 trait FileStorage
 {
+
+
     public function manageAttachment($file, $folder)
     {
         $fileName = Str::random(16) . time() . '.' . $file->getClientOriginalExtension();
@@ -64,19 +67,22 @@ trait FileStorage
         ];
     }
 
-    public function saveFile($path, $file, $isBase64 = false)
+    public function saveFile($barangay, $path, $file, $isBase64 = false)
     {
-        if (env('APP_ENV') == 'production'):
-            return Storage::disk('s3')->put(
-                'storage/' . $path,
-                (!$isBase64 ? file_get_contents($file) : $file)
-            );
-        else:
-            return Storage::disk('public')->put(
-                $path,
-                (!$isBase64 ? file_get_contents($file) : $file)
-            );
-        endif;
+        $diskPath = config('filesystems.disks.spaces.directory_env');
+        $disk = 'spaces';
+
+        $fullPath = "{$diskPath}/{$barangay}/{$path}";
+        $contents = !$isBase64 ? fopen($file, 'r') : $file;
+
+        $success = Storage::disk($disk)->put($fullPath, $contents, 'public');
+
+        Log::info("Saving file to Spaces", [
+            'path' => $fullPath,
+            'success' => $success,
+        ]);
+
+        return $success ? $fullPath : null;
     }
 
     public function savePDF($path, $file)
@@ -133,5 +139,77 @@ trait FileStorage
         list($type, $file) = explode(';', $base64File);
         list(, $file) = explode(',', $file);
         return base64_decode($file);
+    }
+
+    public function saveFileAndPhoto($folderName, $request, $fieldName = 'photo')
+    {
+        if ($request->hasFile($fieldName)) {
+            $file = $request->file($fieldName);
+            $extension = $file->getClientOriginalExtension();
+
+            Log::info("File info", [
+                'original_name' => $file->getClientOriginalName(),
+                'path' => $file->getPathname(),
+                'is_valid' => $file->isValid(),
+                'mime_type' => $file->getMimeType(),
+                'size_kb' => $file->getSize() / 1024,
+            ]);
+
+            // Add extension that acceptable in here
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'xls', 'xlsx', 'pdf'];
+
+            if (!in_array(strtolower($extension), $allowedExtensions)) {
+                Log::warning("Unsupported file extension: $extension");
+                return '';
+            }
+
+            $fileName = Str::random(16) . time() . '.' . $extension;
+            $filePath = $folderName . now()->format('Y/m/d') . '/' . $fileName;
+
+            return $this->saveFile(tenant('barangay_id'), $filePath, $file->getPathname(), false);
+        }
+        Log::info($request);
+        return '';
+    }
+
+    public function updateFileAndPhoto($request, $existingPhotoPath = null, $folderName, $fieldName = 'photo')
+    {
+        if ($request->hasFile($fieldName)) {
+
+            if ($existingPhotoPath) {
+                Log::info("Deleting path {$existingPhotoPath}");
+                Storage::disk('spaces')->delete($existingPhotoPath);
+            }
+
+            $file = $request->file($fieldName);
+            $file = $request->file($fieldName);
+            $fileName = Str::random(16) . time() . '.' . $file->getClientOriginalExtension();
+            $filePath = $folderName . now()->format('Y/m/d') . '/' . $fileName;
+
+
+            return $this->saveFile(tenant('barangay_id'), $filePath, $file->getPathname(), false);
+        }
+
+        return $existingPhotoPath;
+    }
+
+    public function deleteFileAndPhoto($path)
+    {
+
+        $disk = 'spaces';
+        if ($path == null || $path == '')
+            return false;
+        if (!Storage::disk($disk)->exists($path))
+            return false;
+
+        if (!$path) {
+            Log::warning('deleteFileAndPhoto called with null path');
+            return false;
+        }
+        if (Storage::disk($disk)->exists($path))
+            return Storage::disk($disk)->delete(
+                $path
+            );
+        return false;
     }
 }

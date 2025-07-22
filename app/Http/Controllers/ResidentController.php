@@ -2,19 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Resident\UpdateRequest;
 use Exception;
+use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\Resident;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use App\Models\ResidentRelative;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Resident\StoreRequest;
+use App\Http\Requests\Resident\UpdateRequest;
 use App\Http\Resources\Resident\ListResource;
+use Illuminate\Validation\ValidationException;
 use App\Http\Repositories\Base\ResidentRepository;
+
 
 class ResidentController extends Controller
 {
     private $residentRepository;
+    use FileStorage, PrimeXDrive;
 
     public function __construct()
     {
@@ -90,7 +97,6 @@ class ResidentController extends Controller
             DB::commit();
 
             return $response;
-
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -137,7 +143,6 @@ class ResidentController extends Controller
             return response()->json([
                 'message' => 'Resident not found',
             ], 404);
-
         }
 
         return response()->json($resident);
@@ -153,6 +158,26 @@ class ResidentController extends Controller
                 return response()->json([
                     'message' => 'Resident not found',
                 ], 404);
+            }
+            $this->deleteFileAndPhoto($resident->photo);
+            $this->deleteFileAndPhoto($resident->information->left_thumbmark);
+            $this->deleteFileAndPhoto($resident->information->right_thumbmark);
+            $this->deleteFileAndPhoto($resident->information->signature);
+
+            if ($resident->information->left_thumbmark) {
+                $this->deletePDriveFile($resident->information->left_thumbmark);
+            }
+
+            if ($resident->information->right_thumbmark) {
+                $this->deletePDriveFile($resident->information->right_thumbmark);
+            }
+
+            if ($resident->information->signature) {
+                $this->deletePDriveFile($resident->information->signature);
+            }
+
+            if ($resident->photo) {
+                $this->deletePDriveFile($resident->photo);
             }
 
             $resident->information->delete();
@@ -191,6 +216,11 @@ class ResidentController extends Controller
         );
     }
 
+    public function cases($tenant, $id)
+    {
+        return $this->residentRepository->cases($id);
+    }
+
     public function basicInfo($tenant, $id)
     {
         return $this->residentRepository->basicInfo($id);
@@ -214,5 +244,65 @@ class ResidentController extends Controller
     public function edit($tenant, $id)
     {
         return $this->residentRepository->edit($id);
+    }
+
+    public function contactInfo($tenant, $id)
+    {
+        return $this->residentRepository->contactInfo($id);
+    }
+
+    public function emergencyContact($tenant, $id)
+    {
+        return $this->residentRepository->emergencyContact($id);
+    }
+
+    public function documents($tenant, $id)
+    {
+        return $this->residentRepository->documents($id);
+    }
+
+    public function attachments($tenant, $id)
+    {
+        return $this->residentRepository->attachments($id);
+    }
+
+    public function relatives(Request $request, $tenant, $id)
+    {
+        return $this->residentRepository->relatives($id);
+    }
+
+    public function storeRelatives(Request $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validate([
+                'residents' => ['required', 'array'],
+                'residents.*.id' => ['required', 'exists:residents,id'],
+                'residents.*.relationship' => ['required', 'string', 'max:255', Rule::in(array_keys((new ResidentRelative())->relationships))],
+            ]);
+
+            $response = $this->residentRepository->storeRelatives($request, $id);
+
+            DB::commit();
+
+            return $response;
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Validation error: ' . $e->getMessage(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Error occurred while creating relatives: ' . $e->getMessage(),
+            ], 500);
+        }
+
+    }
+
+    public function removeRelative($tenant, $id, $relativeId)
+    {
+        return $this->residentRepository->removeRelative($id, $relativeId);
     }
 }

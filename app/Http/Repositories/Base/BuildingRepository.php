@@ -4,13 +4,16 @@ namespace App\Http\Repositories\Base;
 
 use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
 use App\Models\Building;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class BuildingRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $newBuilding = Building::create([
@@ -27,6 +30,8 @@ class BuildingRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'landmark_north' => strtoupper($request['landmark_north']),
             'landmark_south' => strtoupper($request['landmark_south']),
             'landmark_east' => strtoupper($request['landmark_east']),
@@ -36,12 +41,26 @@ class BuildingRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request['owner_photo'],
-                'building/owner'
+            'owner_photo' => $this->saveFileAndPhoto(
+                'building/owner',
+                $request,
+                'owner_photo'
             ),
             'created_by' => auth()->user()->id,
         ]);
+
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'building-owners',
+                    'path' => $newBuilding->owner_photo,
+                    'name' => $newBuilding->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => null,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
 
 
         return response()->json([
@@ -52,6 +71,8 @@ class BuildingRepository
 
     public function update($request, Building $building)
     {
+        $currentOwnerPhoto = $building->owner_photo;
+
         $building->update([
             'province_id' => tenant('province_id'),
             'city_id' => tenant('city_id'),
@@ -65,6 +86,8 @@ class BuildingRepository
                 $request['street'],
                 $request['house_number']
             ),
+            'latitude' => $request['latitude'] ?? null,
+            'longitude' => $request['longitude'] ?? null,
             'landmark_north' => strtoupper($request['landmark_north']),
             'landmark_south' => strtoupper($request['landmark_south']),
             'landmark_east' => strtoupper($request['landmark_east']),
@@ -74,14 +97,27 @@ class BuildingRepository
             'owner_contact_no' => $request['owner_contact_no'],
             'owner_email' => strtolower($request['owner_email']),
             'owner_address' => strtoupper($request['owner_address']),
-            'owner_photo' => $this->storeAndGetImgUrl(
-                $request['owner_photo'],
+            'owner_photo' => $this->updateFileAndPhoto(
+                $request,
+                $building->owner_photo,
                 'building/owner',
-                $building->owner_photo
+                'owner_photo'
             ),
             'updated_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('owner_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'building-owners',
+                    'path' => $building->owner_photo,
+                    'name' => $building->owner_name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'owner_photo'),
+                    'current_path' => $currentOwnerPhoto,
+                    'mime_type' => $request->file('owner_photo')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Building updated successfully',
@@ -121,32 +157,6 @@ class BuildingRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function edit($id)
     {
         $building = Building::find($id);
@@ -161,6 +171,8 @@ class BuildingRepository
             'street' => $building->barangay_street_id,
             'house_number' => $building->house_number,
             'classification' => $building->classification,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
             'landmark_north' => $building->landmark_north,
             'landmark_south' => $building->landmark_south,
             'landmark_east' => $building->landmark_east,
@@ -170,7 +182,7 @@ class BuildingRepository
             'owner_contact_no' => $building->owner_contact_no,
             'owner_email' => $building->owner_email,
             'owner_address' => $building->owner_address,
-            'owner_photo' => $building->owner_photo ? asset('/storage/' . $building->owner_photo) : null,
+            'owner_photo' => $building->owner_photo ? getDOAsset($building->owner_photo) : null,
         ]);
     }
 
@@ -184,9 +196,12 @@ class BuildingRepository
 
         return response()->json([
             'id' => $building->id,
-            'photo' => $building->owner_photo ? asset($building->owner_photo) : null,
+            'photo' => $building->owner_photo ? getDOAsset($building->owner_photo) : null,
             'name' => $building->owner_name,
             'address' => $building->address,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
+            'lates_transaction' => $building->latestTransaction() ? $building->latestTransaction()->created_at->diffForHumans() : 'N/A',
             'created_at' => $building->created_at
                 ? Carbon::parse($building->created_at)->format('F, d Y')
                 : null,
@@ -203,11 +218,14 @@ class BuildingRepository
 
         return response()->json([
             'id' => $building->id,
+            'code' => $building->code,
             'classification' => $building->classification ? $building->classifications[$building->classification] : 'N/A',
             'size' => $building->size,
             'purok' => $building->barangay_purok_id ? $building->purok->name : null,
             'street' => $building->barangay_street_id ? $building->street->name : null,
             'address' => $building->address,
+            'latitude' => $building->latitude,
+            'longitude' => $building->longitude,
             'landmark_north' => $building->landmark_north,
             'landmark_south' => $building->landmark_south,
             'landmark_east' => $building->landmark_east,
@@ -218,5 +236,46 @@ class BuildingRepository
             'owner_email' => $building->owner_email,
             'owner_address' => $building->owner_address,
         ]);
+    }
+
+    public function ownerContactInfo($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json(['message' => 'Building not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $building->id,
+            'owner_name' => $building->owner_name,
+            'owner_contact_no' => $building->owner_contact_no,
+        ]);
+    }
+
+    public function documents($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json([
+                'message' => 'Building not found'
+            ], 404);
+        }
+
+        return ListResource::collection($building->documents()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function attachments($id)
+    {
+        $building = Building::find($id);
+
+        if (!$building) {
+            return response()->json([
+                'message' => 'Building not found'
+            ], 404);
+        }
+
+        return AttachmentListResource::collection($building->attachments()->orderBy('created_at', 'desc')->paginate(10));
     }
 }

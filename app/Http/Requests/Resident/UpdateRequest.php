@@ -26,6 +26,7 @@ class UpdateRequest extends FormRequest
             'government_ids' => json_decode($this->input('government_ids'), true),
             'work_experiences' => json_decode($this->input('work_experiences'), true),
             'educational_attainment' => json_decode($this->input('educational_attainment'), true),
+            'organizations' => json_decode($this->input('organizations'), true),
         ]);
     }
 
@@ -38,23 +39,24 @@ class UpdateRequest extends FormRequest
     {
         return [
             'first_name' => ['required', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
-            'middle_name' => ['nullable', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
+            'middle_name' => ['nullable', 'string', 'min:2', 'regex:/^(?![A-Z]\.?$).+$/i', 'max:255', new ExistingResident($this, $this->route('id'))],
             'last_name' => ['required', 'string', 'max:255', new ExistingResident($this, $this->route('id'))],
             'suffix' => ['nullable', 'string', 'max:10'],
             'gender' => ['required', 'integer', 'in:1,2'],
             'date_of_birth' => ['required', 'date', 'before:today', new ExistingResident($this, $this->route('id'))],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
-            'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
+            'contact_no' => ['required', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
+            'is_voter' => ['nullable', 'boolean'],
             'house_number' => ['nullable', 'string', 'max:50'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
 
             // information
-            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'place_of_birth' => ['required', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
-            'civil_status' => ['nullable', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
+            'civil_status' => ['required', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
             'left_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'right_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'signature' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
@@ -65,8 +67,13 @@ class UpdateRequest extends FormRequest
             'blood_type' => ['nullable', 'string', 'max:10'],
             'pending' => ['nullable', 'string', 'max:50'],
             'organ_donor' => ['nullable', 'in:YES,NO'],
-            'skills' => ['nullable', 'string'],
             'health_history' => ['nullable', 'string'],
+            'other_remarks' => ['nullable', 'string'],
+
+            // organizations
+            'organizations' => ['nullable', 'array'], // { 'name', 'selected' }
+            'organizations.*.name' => ['required_with:organizations', 'string', 'max:255'],
+            'organizations.*.selected' => ['required_with:organizations', 'boolean'],
 
             // Eligibility
             'eligibilities' => ['nullable', 'array'], // { 'name', 'date_taken' }
@@ -94,22 +101,22 @@ class UpdateRequest extends FormRequest
             'government_ids.pwd_id.no' => ['nullable', 'string', 'max:50'],
             'government_ids.pwd_id.expiry_date' => ['nullable', 'string', 'max:50'],
 
-            'government_ids.senior_citizen_id.no' => ['nullable', 'string', 'max:50'],
+            'government_ids.senior_citizen_id' => ['nullable', 'string', 'max:50'],
 
             'government_ids.precinct_no' => ['nullable', 'string', 'max:50'],
 
             // barangay positions
             'barangay_position' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
-            'barangay_position.position' => ['required_with:barangay_position', 'string', 'max:255'],
-            'barangay_position.start_date' => ['required_with:barangay_position', 'date'],
-            'barangay_position.end_date' => ['required_with:barangay_position', 'date', 'after_or_equal:barangay_positions.start_date'],
+            'barangay_position.position' => ['nullable', 'string', 'max:255'],
+            'barangay_position.start_date' => ['required_with:barangay_position.position', 'date'],
+            'barangay_position.end_date' => ['required_with:barangay_position.position', 'date', 'after_or_equal:barangay_positions.start_date'],
 
             // educational attainment
             'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
             'educational_attainment.*.school' => ['required_with:educational_attainment', 'string', 'max:255'],
             'educational_attainment.*.level' => ['required_with:educational_attainment', 'string', 'max:50'],
-            'educational_attainment.*.start_date' => ['required_with:educational_attainment', 'date'],
-            'educational_attainment.*.end_date' => ['nullable', 'date', 'after_or_equal:educational_attainment.*.start_date'],
+            'educational_attainment.*.start_date' => ['required_with:educational_attainment', 'digits:4'],
+            'educational_attainment.*.end_date' => ['nullable', 'digits:4', 'gte:educational_attainment.*.start_date'],
             'educational_attainment.*.currently_studying' => ['required_with:educational_attainment', 'boolean'],
             'educational_attainment.*.course' => ['nullable', 'string', 'max:255'],
 
@@ -119,15 +126,14 @@ class UpdateRequest extends FormRequest
             'work_experiences.*.position' => ['required_with:work_experiences', 'string', 'max:255'],
             'work_experiences.*.type_of_employment' => ['nullable', 'string', 'max:255'],
             'work_experiences.*.job_description' => ['nullable', 'string', 'max:255'],
-            'work_experiences.*.start_date' => ['required_with:work_experiences', 'date'],
+            'work_experiences.*.start_date' => ['required_with:work_experiences', 'digits:4'],
             'work_experiences.*.currently_working' => ['required_with:work_experiences', 'boolean'],
-            'work_experiences.*.end_date' => ['nullable', 'date', 'after_or_equal:work_experiences.*.start_date'],
+            'work_experiences.*.end_date' => ['nullable', 'digits:4', 'gte:work_experiences.*.start_date'],
 
             // emergency contact
-            'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
-            'emergency_contact.name' => ['nullable', 'string', 'max:255'],
+            'emergency_contact' => ['required', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
+            'emergency_contact.name' => ['required', 'string', 'max:255'],
             'emergency_contact.address' => ['required_with:emergency_contact.name', 'string', 'max:255'],
-            'emergency_contact.relationship' => ['required_with:emergency_contact.name', 'string', 'max:255'],
             'emergency_contact.contact_no' => ['required_with:emergency_contact.name', 'string', 'max:15', new ValidPhoneNumber],
         ];
     }

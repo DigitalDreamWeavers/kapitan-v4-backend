@@ -18,11 +18,6 @@ Route::post('/reset-password/{token}', [AuthController::class, 'resetPassword'])
 Route::middleware(['auth:sanctum', 'tenant.activated'])
     ->prefix('{tenant}')
     ->group(function () {
-
-        Route::get('/', function (Request $request) {
-            return response()->json(['message' => tenant()]);
-        });
-
         include base_path('routes/api/barangay-profiles.php');
         include base_path('routes/api/barangay-officials.php');
         include base_path('routes/api/residents.php');
@@ -41,7 +36,18 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
         include base_path('routes/api/business-types.php');
         include base_path('routes/api/dashboard.php');
         include base_path('routes/api/barangay-cases.php');
+        include base_path('routes/api/barangay-vawc-cases.php');
+        include base_path('routes/api/barangay-blotters.php');
         include base_path('routes/api/barangay-case-settings.php');
         include base_path('routes/api/barangay-case-members.php');
         include base_path('routes/api/barangay-case-officers.php');
+        include base_path('routes/api/documents.php');
+        include base_path('routes/api/sms.php');
+        include base_path('routes/api/barangay-templates.php');
+        include base_path('routes/api/barangay-documents.php');
+        include base_path('routes/api/my-barangay.php');
+        include base_path('routes/api/my-account.php');
+        include base_path('routes/api/barangay-attachments.php');
+        include base_path('routes/api/barangay-identification-templates.php');
+        include base_path('routes/api/barangay-identifications.php');
     });

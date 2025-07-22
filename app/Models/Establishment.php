@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 use App\Observers\EstablishmentObserver as Observer;
 use Illuminate\Database\Eloquent\SoftDeletes;
 class Establishment extends Model
 {
-    use Observer, SoftDeletes;
+    use Observer, SoftDeletes, HasTenantScope;
 
     protected $fillable = [
         'code',
@@ -22,6 +23,8 @@ class Establishment extends Model
         'email',
         'house_number',
         'address',
+        'latitude',
+        'longitude',
         'owner_name',
         'owner_contact_no',
         'owner_email',
@@ -60,6 +63,18 @@ class Establishment extends Model
         1 => 'KAPITAN.PH',
         2 => 'KABATAAN.PH'
     ];
+
+    public function latestTransaction()
+    {
+        $latestDocument = $this->documents()->latest()->first();
+        $latestID = $this->attachments()->latest()->first();
+
+        return collect([$latestDocument, $latestID])
+            ->filter() // remove nulls
+            ->sortByDesc(fn($item) => $item->created_at)
+            ->first();
+    }
+
 
     public function barangayProfile()
     {
@@ -120,6 +135,8 @@ class Establishment extends Model
             'type' => $this->type,
             'contact_no' => $this->contact_no,
             'email' => $this->email,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'house_number' => $this->house_number,
             'address' => $this->address,
             'owner_name' => $this->owner_name,

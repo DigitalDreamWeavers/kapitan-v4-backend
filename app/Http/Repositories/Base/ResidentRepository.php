@@ -2,16 +2,22 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
+use App\PrimeXDrive;
+use App\Models\Resident;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
-use App\Models\Resident;
+use App\Models\ResidentRelative;
 use App\Models\ResidentInformation;
-use Carbon\Carbon;
+use Illuminate\Pagination\LengthAwarePaginator;
+use App\Http\Resources\BarangayDocument\ListResource;
+use App\Http\Resources\Resident\RelativeListResource;
+use App\Http\Resources\BarangayAttachment\ListResource as AttachmentListResource;
 
 class ResidentRepository
 {
-    use FileStorage;
+    use FileStorage, PrimeXDrive;
     public function store($request)
     {
         $resident = Resident::create([
@@ -22,10 +28,8 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'resident/photo'
-            ),
+            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
+            'photo' => $this->saveFileAndPhoto("resident/photo/", $request),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -42,24 +46,15 @@ class ResidentRepository
             'created_by' => auth()->user()->id,
         ]);
 
-        ResidentInformation::create([
+        $residentInformation = ResidentInformation::create([
             'resident_id' => $resident->id,
             'place_of_birth' => strtoupper($request['place_of_birth']),
             'latitude' => $request['latitude'],
             'longitude' => $request['longitude'],
             'civil_status' => $request['civil_status'],
-            'left_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('left_thumbmark'),
-                'resident/thumbmark/left'
-            ),
-            'right_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('right_thumbmark'),
-                'resident/thumbmark/right'
-            ),
-            'signature' => $this->storeAndGetImgUrl(
-                $request->file('signature'),
-                'resident/signature'
-            ),
+            'left_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/left/", $request, 'left_thumbmark'),
+            'right_thumbmark' => $this->saveFileAndPhoto("resident/thumbmark/right/", $request, 'right_thumbmark'),
+            'signature' => $this->saveFileAndPhoto("resident/signature/", $request, 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -67,8 +62,9 @@ class ResidentRepository
             'blood_type' => strtoupper($request['blood_type']),
             'pending' => strtoupper($request['pending']),
             'organ_donor' => strtoupper($request['organ_donor']),
+            'other_remarks' => $request['other_remarks'],
+            'organizations' => $request['organizations'] ? $request['organizations'] : null,
             'eligibilities' => $request['eligibilities'] ? $request['eligibilities'] : null,
-            'skills' => $request['skills'] ? $request['skills'] : null,
             'health_history' => $request['health_history'] ? $request['health_history'] : null,
             'government_ids' => $request['government_ids'] ? $request['government_ids'] : null,
             'barangay_position' => $request['barangay_position'] ? $request['barangay_position'] : null,
@@ -78,6 +74,57 @@ class ResidentRepository
             'created_by' => auth()->user()->id,
         ]);
 
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->photo,
+                    'name' => $resident->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->signature,
+                    'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('left_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->left_thumbmark,
+                    'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('right_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $residentInformation->photo,
+                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => null,
+                    'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
 
         return response()->json([
             'message' => 'Resident created successfully',
@@ -87,6 +134,12 @@ class ResidentRepository
 
     public function update($request, Resident $resident)
     {
+        //currentPaths
+        $currentPhoto = $resident->photo;
+        $currentSignature = $resident->information->signature;
+        $currentLeftThumbmark = $resident->information->left_thumbmark;
+        $currentRightThumbmark = $resident->information->right_thumbmark;
+
         $resident->update([
             'first_name' => strtoupper($request['first_name']),
             'middle_name' => strtoupper($request['middle_name']),
@@ -94,11 +147,7 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'photo' => $this->storeAndGetImgUrl(
-                $request->file('photo'),
-                'resident/photo',
-                $resident->photo
-            ),
+            'photo' => $this->updateFileAndPhoto($request, $resident->photo, "resident/photo/"),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
             'house_number' => $request['house_number'],
@@ -112,6 +161,7 @@ class ResidentRepository
             'barangay_id' => tenant('barangay_id'),
             'city_id' => tenant('city_id'),
             'province_id' => tenant('province_id'),
+            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
             'updated_by' => auth()->user()->id,
         ]);
 
@@ -121,21 +171,9 @@ class ResidentRepository
             'latitude' => $request['latitude'],
             'longitude' => $request['longitude'],
             'civil_status' => $request['civil_status'],
-            'left_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('left_thumbmark'),
-                'resident/thumbmark/left',
-                $resident->information->left_thumbmark
-            ),
-            'right_thumbmark' => $this->storeAndGetImgUrl(
-                $request->file('right_thumbmark'),
-                'resident/thumbmark/right',
-                $resident->information->right_thumbmark
-            ),
-            'signature' => $this->storeAndGetImgUrl(
-                $request->file('signature'),
-                'resident/signature',
-                $resident->information->signature
-            ),
+            'left_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->left_thumbmark, 'resident/thumbmark/left/', 'left_thumbmark'),
+            'right_thumbmark' => $this->updateFileAndPhoto($request, $resident->information->right_thumbmark, 'resident/thumbmark/right/', 'right_thumbmark'),
+            'signature' => $this->updateFileAndPhoto($request, $resident->information->signature, 'resident/signature/', 'signature'),
             'is_household' => $request['is_household'],
             'resident_type' => strtoupper($request['resident_type']),
             'citizenship' => strtoupper($request['citizenship']),
@@ -143,8 +181,9 @@ class ResidentRepository
             'blood_type' => strtoupper($request['blood_type']),
             'pending' => strtoupper($request['pending']),
             'organ_donor' => strtoupper($request['organ_donor']),
+            'other_remarks' => $request['other_remarks'],
+            'organizations' => $request['organizations'] ? $request['organizations'] : null,
             'eligibilities' => $request['eligibilities'] ? $request['eligibilities'] : null,
-            'skills' => $request['skills'] ? $request['skills'] : null,
             'health_history' => $request['health_history'] ? $request['health_history'] : null,
             'government_ids' => $request['government_ids'] ? $request['government_ids'] : null,
             'barangay_position' => $request['barangay_position'] ? $request['barangay_position'] : null,
@@ -153,6 +192,58 @@ class ResidentRepository
             'emergency_contact' => $request['emergency_contact'] ? $request['emergency_contact'] : null,
             'updated_by' => auth()->user()->id,
         ]);
+
+        if ($request->hasFile('photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->photo,
+                    'name' => $resident->fullName() . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentPhoto,
+                    'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('signature')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->signature,
+                    'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentSignature,
+                    'mime_type' => $request->file('signature')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('left_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->left_thumbmark,
+                    'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentLeftThumbmark,
+                    'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
+
+        if ($request->hasFile('right_thumbmark')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'resident-photos',
+                    'path' => $resident->information->photo,
+                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request),
+                    'current_path' => $currentRightThumbmark,
+                    'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
+                ]
+            );
+        }
 
 
         return response()->json([
@@ -186,31 +277,6 @@ class ResidentRepository
         return rtrim(strtoupper($address), ', ');
     }
 
-    private function storeAndGetImgUrl($uploadedFile, $path, $existingPhotoPath = null)
-    {
-        $photoPath = $existingPhotoPath;
-
-        if ($uploadedFile) {
-
-            if ($existingPhotoPath) {
-                // Delete old photo if exists
-                $this->deleteFile($existingPhotoPath);
-            }
-
-            $photo = $uploadedFile;
-            $fileName = randomFileName();
-            $filePath = randomFilePath($path, $fileName);
-
-            $photoPath = $this->saveFile(
-                $filePath,
-                $photo,
-                true
-            );
-        }
-
-        return $photoPath;
-    }
-
     public function generateCode()
     {
         $count = Resident::where('barangay_id', tenant()->barangay_id)->withTrashed()->count();
@@ -230,11 +296,18 @@ class ResidentRepository
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'age' => $resident->age(),
             'full_name' => $resident->fullName(),
-            'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
+            'photo' => $resident->photo ? getDOAsset($resident->photo) : null,
             'barangay' => $resident->barangay->name,
             'city' => $resident->city->name,
+            'latitude' => $resident->information->latitude,
+            'longitude' => $resident->information->longitude,
             'province' => $resident->province->name,
-            'gender' => $resident->genders[$resident->gender]
+            'gender' => $resident->genders[$resident->gender],
+            'date_of_birth' => $resident->date_of_birth,
+            'place_of_birth' => $resident->information->place_of_birth,
+            'latest_transaction' => $resident->latestTransaction() ? $resident->latestTransaction()->created_at->diffForHumans() : 'N/A',
+            'lupon_cases' => $resident->luponCases()->count(),
+            'outside_records' => $resident->outsideRecords()->count(),
         ]);
     }
 
@@ -245,10 +318,16 @@ class ResidentRepository
 
         return response()->json([
             'id' => $resident->id,
+            'code' => $resident->code,
+            'full_name' => $resident->fullName(),
+            'age' => $resident->age(),
             'barangay_position' => $resident->information->barangay_position ? $resident->information->barangay_position['position'] : null,
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'contact_no' => $resident->contact_no,
+            'latitude' => $resident->information->latitude,
+            'longitude' => $resident->information->longitude,
             'current_address' => [
+                'address' => $resident->address,
                 'barangay' => $resident->barangay->name,
                 'city' => $resident->city->name,
                 'province' => $resident->province->name,
@@ -257,8 +336,8 @@ class ResidentRepository
                     'latitude' => $resident->information->latitude,
                     'longitude' => $resident->information->longitude
                 ],
-                'purok' => $resident->barangayPurok ? $resident->barangayPurok->name : null,
-                'street' => $resident->barangayStreet ? $resident->barangayStreet->name : null,
+                'purok' => $resident->barangay_purok_id ? $resident->purok->name : null,
+                'street' => $resident->barangay_street_id ? $resident->street->name : null,
                 'resident_type' => $resident->information->resident_type
             ],
             'date_of_birth' => $resident->date_of_birth ? Carbon::parse($resident->date_of_birth)->format('Y-m-d') : null,
@@ -280,7 +359,6 @@ class ResidentRepository
                 'place_of_birth' => $resident->information->place_of_birth,
                 'precinct_no' => $resident->information->government_ids['precinct_no'] ?? null,
                 'religion' => $resident->information->religion,
-                'skills' => $resident->information->skills,
             ],
             'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
             'resident_type' => $resident->information->resident_type,
@@ -344,11 +422,11 @@ class ResidentRepository
                 'last_name' => $resident->last_name,
                 'suffix' => $resident->suffix,
                 'contact_no' => $resident->contact_no,
-                'photo' => $resident->photo ? asset('storage/' . $resident->photo) : null,
+                'photo' => $resident->photo ? getDOAsset($resident->photo) : null,
                 'date_of_birth' => $resident->date_of_birth ? Carbon::parse($resident->date_of_birth)->format('Y-m-d') : null,
                 'place_of_birth' => $resident->information->place_of_birth,
                 'is_house_hold' => $resident->information->is_household ? 1 : 0,
-                'civilStatus' => $resident->information->civil_status,
+                'civil_status' => $resident->information->civil_status,
             ],
             "other_information" => [
                 'current_employment_status' => null,
@@ -359,15 +437,15 @@ class ResidentRepository
                 'blood_type' => $resident->information->blood_type,
                 'is_organ_donor' => $resident->information->organ_donor,
                 'health_history' => $resident->information->health_history,
-                'skills' => $resident->information->skills,
-                'other_remarks' => null,
+                'other_remarks' => $resident->information->other_remarks,
+                'sector_orgs' => $resident->information->organizations ? $resident->information->organizations : null,
             ],
             "current_address" => [
                 'province' => $resident->province->name,
                 'city' => $resident->city->name,
                 'barangay' => $resident->barangay->name,
-                'purok_sitio' => $resident->barangay_purok_id ? $resident->purok->name : null,
-                'street' => $resident->barangay_street_id ? $resident->street->name : null,
+                'purok_sitio' => $resident->barangay_purok_id,
+                'street' => $resident->barangay_street_id,
                 'house_no' => $resident->house_number,
                 'resident_type' => $resident->information->resident_type,
                 'map' => [
@@ -410,7 +488,7 @@ class ResidentRepository
                     'voter_no_expiration' => $resident->information->government_ids['voters_no']['expiry_date'] ?? null,
                     'pwd_id' => $resident->information->government_ids['pwd_id']['no'] ?? null,
                     'pwd_id_expiration' => $resident->information->government_ids['pwd_id']['expiry_date'] ?? null,
-                    'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id']['no'] ?? null,
+                    'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id'] ?? null,
                 ],
                 'barangay' => [
                     'position' => $resident->information->barangay_position['position'] ?? null,
@@ -425,10 +503,193 @@ class ResidentRepository
                 'relationship' => $resident->information->emergency_contact['relationship'] ?? null,
             ],
             "thumbmark" => [
-                'left' => $resident->information->left_thumbmark ? asset('storage/' . $resident->information->left_thumbmark) : null,
-                'right' => $resident->information->right_thumbmark ? asset('storage/' . $resident->information->right_thumbmark) : null,
+                'left' => $resident->information->left_thumbmark ? getDOAsset($resident->information->left_thumbmark) : null,
+                'right' => $resident->information->right_thumbmark ? getDOAsset($resident->information->right_thumbmark) : null,
             ]
         ]);
+    }
+
+    public function contactInfo($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'id' => $resident->id,
+            'full_name' => $resident->fullName(),
+            'contact_no' => $resident->contact_no,
+        ]);
+    }
+
+    public function emergencyContact($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'id' => $resident->id,
+            'full_name' => $resident->fullName(),
+            'emergency_contact' => $resident->information->emergency_contact,
+        ]);
+    }
+
+    public function documents($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return ListResource::collection($resident->documents()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function attachments($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return AttachmentListResource::collection($resident->attachments()->orderBy('created_at', 'desc')->paginate(10));
+    }
+
+    public function relatives($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        return RelativeListResource::collection($resident->relatives()
+            ->orderBy('created_at', 'desc')
+            ->paginate(10));
+    }
+
+    public function storeRelatives($request, $id)
+    {
+        $residentRelativeModel = new ResidentRelative();
+
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        foreach ($request['residents'] as $relative) {
+            if ($id == $relative['id']) {
+                continue;
+            }
+
+            if (!$resident->relatives()->where('related_resident_id', $relative['id'])->exists()) {
+                $residentRelativeModel->create([
+                    'resident_id' => $id,
+                    'related_resident_id' => $relative['id'],
+                    'relationship' => $relative['relationship'],
+                    'created_by' => auth()->user()->id,
+                ]);
+            }
+
+            $newRelative = Resident::find($relative['id']);
+
+            if (!$newRelative) {
+                return response()->json([
+                    'message' => 'Relative resident not found'
+                ], 404);
+            }
+
+            if (!$newRelative->relatives()->where('related_resident_id', $id)->exists()) {
+                $residentRelativeModel->create([
+                    'resident_id' => $newRelative->id,
+                    'related_resident_id' => $id,
+                    'relationship' => $newRelative->gender == 1 ? $residentRelativeModel->relationships[$relative['relationship']][1] : $residentRelativeModel->relationships[$relative['relationship']][2],
+                    'created_by' => auth()->user()->id,
+                ]);
+            }
+        }
+
+        return response()->json([
+            'message' => 'Relatives added successfully',
+        ], 201);
+
+    }
+
+    public function removeRelative($id, $relativeId)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        $residentRelative = ResidentRelative::where('resident_id', $id)
+            ->where('related_resident_id', $relativeId)
+            ->first();
+
+        if (!$residentRelative) {
+            return response()->json([
+                'message' => 'Relative not found'
+            ], 404);
+        }
+
+        $residentRelative->delete();
+
+        // Also remove the reverse relationship if it exists
+        ResidentRelative::where('resident_id', $relativeId)
+            ->where('related_resident_id', $id)
+            ->delete();
+
+        return response()->json([
+            'message' => 'Relative removed successfully'
+        ], 200);
+    }
+
+    public function cases($id)
+    {
+        $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
+        // Merge and sort
+        $merged = $resident->cases();
+
+        // Paginate manually
+        $perPage = 10;
+        $currentPage = request('page', 1);
+        $paged = new LengthAwarePaginator(
+            $merged->forPage($currentPage, $perPage),
+            $merged->count(),
+            $perPage,
+            $currentPage
+        );
+
+        return response()->json($paged);
     }
 }
 

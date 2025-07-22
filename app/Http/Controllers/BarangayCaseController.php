@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Repositories\Base\BarangayCaseRepository;
 use App\Http\Requests\BarangayCase\StoreRequest;
+use App\Http\Requests\BarangayCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayCase\UpdateRequest;
 use App\Http\Resources\BarangayCase\ListResource;
 use App\Models\BarangayCase;
@@ -33,7 +34,7 @@ class BarangayCaseController extends Controller
                     ->orWhere('respondent_middle_name', 'like', $search)
                     ->orWhere('respondent_last_name', 'like', $search);
             });
-        })
+        })->where('nature_of_case', '!=', 'VAWC')
             ->latest();
 
         return ListResource::collection($cases->paginate(10));
@@ -87,9 +88,39 @@ class BarangayCaseController extends Controller
         }
     }
 
+    public function updateOfficers(UpdatePresidingOfficer $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::find($id);
+
+            if (!$case) {
+                return response()->json([
+                    'message' => 'Barangay case not found'
+                ], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayCaseRepository->updateOfficers($case, $request);
+
+            DB::commit();
+
+            return $response;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to update barangay case officers',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function show($tenant, $id)
     {
-        $case = BarangayCase::find($id);
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
 
         if (!$case) {
             return response()->json([
@@ -107,7 +138,9 @@ class BarangayCaseController extends Controller
     {
         DB::beginTransaction();
         try {
-            $case = BarangayCase::find($id);
+            $case = BarangayCase::where('id', $id)
+                ->where('nature_of_case', '!=', 'VAWC')
+                ->first();
 
             if (!$case) {
                 return response()->json([
@@ -128,5 +161,35 @@ class BarangayCaseController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+
+    public function basicInfo($tenant, $id)
+    {
+        return $this->barangayCaseRepository->basicInfo($id);
+    }
+
+    public function caseDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->caseDetails($id);
+    }
+
+    public function logs($tenant, $id)
+    {
+        return $this->barangayCaseRepository->logs($id);
+    }
+
+    public function edit($tenant, $id)
+    {
+        return $this->barangayCaseRepository->edit($id);
+    }
+
+    public function complainantContactDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->complainantContactDetails($id);
+    }
+
+    public function respondentContactDetails($tenant, $id)
+    {
+        return $this->barangayCaseRepository->respondentContactDetails($id);
     }
 }

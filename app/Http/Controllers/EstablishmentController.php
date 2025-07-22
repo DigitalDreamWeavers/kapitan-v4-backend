@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
 use App\Http\Resources\Establishment\ListResource;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\PrimeXDrive;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +16,7 @@ use App\Http\Repositories\Base\EstablishmentRepository;
 
 class EstablishmentController extends Controller
 {
+    use PrimeXDrive, FileStorage;
     private $establishmentRepository;
 
     public function __construct()
@@ -104,6 +107,9 @@ class EstablishmentController extends Controller
                 return response()->json(['message' => 'Establishment not found'], 404);
             }
 
+            $this->deleteFileAndPhoto($establishment->owner_photo);
+            $this->deletePDriveFile($establishment->owner_photo);
+
             $establishment->delete();
 
             DB::commit();
@@ -112,30 +118,6 @@ class EstablishmentController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'Error deleting establishment: ' . $e->getMessage()], 500);
         }
-    }
-
-    public function getPuroks()
-    {
-        $puroks = BarangayPurok::all();
-
-        return response()->json($puroks->map(function ($purok) {
-            return [
-                'id' => $purok->id,
-                'name' => $purok->name,
-            ];
-        }));
-    }
-
-    public function getStreets()
-    {
-        $streets = BarangayStreet::all();
-
-        return response()->json($streets->map(function ($street) {
-            return [
-                'id' => $street->id,
-                'name' => $street->name,
-            ];
-        }));
     }
 
     public function edit($tenant, $id)
@@ -164,5 +146,25 @@ class EstablishmentController extends Controller
         $logs = $establishment->activities()->orderBy('created_at', 'desc')->get();
 
         return response()->json($logs);
+    }
+
+    public function establishmentContactDetails($tenant, $id)
+    {
+        return $this->establishmentRepository->establishmentContactDetails($id);
+    }
+
+    public function ownerContactInfo($tenant, $id)
+    {
+        return $this->establishmentRepository->ownerContactInfo($id);
+    }
+
+    public function documents($tenant, $id)
+    {
+        return $this->establishmentRepository->documents($id);
+    }
+
+    public function attachments($tenant, $id)
+    {
+        return $this->establishmentRepository->attachments($id);
     }
 }

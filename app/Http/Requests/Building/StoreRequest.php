@@ -25,8 +25,8 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'purok' => ['required', 'integer', new PurokExists],
-            'street' => ['required', 'integer', new StreetExists],
+            'purok' => ['nullable', 'integer', new PurokExists],
+            'street' => ['nullable', 'integer', new StreetExists],
             'house_number' => ['nullable', 'string', 'max:50'],
             'classification' => ['required', 'integer', 'in:1,2,3,4'], // 1: Lot Only, 2: Building Only, 3: Lot And Building, 4: Other,
             'landmark_north' => ['nullable', 'string', 'max:255'],
@@ -39,6 +39,8 @@ class StoreRequest extends FormRequest
                 'max:50',
                 'regex:/^\d+(\.\d+)?\s?(sqm|SQM|Sqm)$/'
             ],
+            'latitude' => ['nullable'],
+            'longitude' => ['nullable'],
             'owner_name' => ['required', 'string', 'max:255'],
             'owner_contact_no' => ['required', 'string', 'max:15', new ValidPhoneNumber],
             'owner_email' => ['nullable', 'string', 'email', 'max:255'],

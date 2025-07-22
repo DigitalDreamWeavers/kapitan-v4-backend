@@ -21,6 +21,7 @@ class ExistingResident implements ValidationRule
             ->where('middle_name', $this->request->middle_name)
             ->where('last_name', $this->request->last_name)
             ->whereDate('date_of_birth', $this->request->date_of_birth)
+            ->where('barangay_id', tenant('barangay_id'))
             ->when($this->exceptId, function ($query) {
                 $query->where('id', '!=', $this->exceptId);
             })

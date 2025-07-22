@@ -41,7 +41,7 @@
         }
 
         .mtop {
-            margin-top: 50px;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -53,13 +53,16 @@
                 alt="KAPITAN PH Logo">
         </div>
 
-        <p class="text">DEVELOPED AND MAINTAINED BY <span class="bold">Primex Enterprise PHILIPPINES, INC.</span>
+        <p class="text">Developed and Maintained by
+            <br /> <b>PrimeX Ventures Inc.</b>
         </p>
+        <br />
+
         <p class="text">© 2015 - {{ now()->format('Y') }} ALL RIGHTS RESERVED</p>
 
         <div class="mtop">
             <p class="text">
-                <a href="mailto:admin@primex.ventures">admin@primex.ph</a>
+                <a href="mailto:admin@primex.ventures">admin@primex.ventures</a>
             </p>
         </div>
     </div>

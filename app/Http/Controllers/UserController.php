@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\FileStorage;
 use App\Models\Role;
 use App\Models\User;
+use App\PrimeXDrive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\User\StoreRequest;
@@ -111,7 +113,7 @@ class UserController extends Controller
         return response()->json([
             'username' => $user->username,
             'role' => $user->role ? $user->role->name : null,
-            'photo' => $user->profile->photo ? asset('storage/' . $user->profile->photo) : null,
+            'photo' => $user->profile->photo ? getDOAsset($user->profile->photo) : null,
             'created_at' => $user->created_at,
             'updated_at' => $user->updated_at,
         ]);

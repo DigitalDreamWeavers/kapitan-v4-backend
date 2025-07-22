@@ -9,6 +9,37 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayDocument extends Model
 {
     use Observer, SoftDeletes, HasTenantScope;
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'constituent_type_id',
+        'constituent_id',
+        'constituent_type',
+        'template_id',
+        'template_type',
+        'view',
+        'options',
+        'content',
+        'inputs',
+        'tables',
+        'approvals',
+        'left_signature',
+        'right_signature',
+        'left_signature_substitute',
+        'right_signature_substitute',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
+    protected $casts = [
+        'view' => 'json',
+        'options' => 'json',
+        'content' => 'json',
+        'inputs' => 'json',
+        'tables' => 'json',
+        'approvals' => 'json',
+    ];
     public $searchFields = [
         'documentCode' => ':code'
     ];
@@ -72,7 +103,7 @@ class BarangayDocument extends Model
     public function expirationDate()
     {
         $content = $this->content
-            ? json_decode($this->content)
+            ? $this->content
             : null;
 
         return property_exists($content, 'expiration_date')
@@ -83,191 +114,11 @@ class BarangayDocument extends Model
     public function issuanceDate()
     {
         $content = $this->content
-            ? json_decode($this->content)
+            ? $this->content
             : null;
 
         return property_exists($content, 'issuance_date')
             ? $content->issuance_date
             : null;
-    }
-
-    public function toArray()
-    {
-        $arr = [
-            'code' => $this->code,
-            'constituent_type' => [
-                'id' => $this->constituent_type_id,
-                'name' => $this->constituentTypes[$this->constituent_type_id]
-            ],
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString()
-        ];
-
-        if (request()->has('residents-related')):
-            $arr['template'] = $this->template->toArrayResidentDocumentsRelated();
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        if (request()->has('documents-related')):
-            $arr['barangay'] = $this->profile->toArrayDocumentsRelated();
-            $arr['template'] = $this->template->toArrayDocumentsRelated();
-            $arr['constituent'] = $this->constituent_type_id != 1
-                ? $this->constituent->toArrayDocumentsRelated()
-                : null;
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-            $arr['registered_domain'] = [
-                'id' => $this->registered_domain,
-                'name' => $this->registeredDomainOptions[$this->registered_domain],
-            ];
-        endif;
-
-        if (request()->has('resident-documents-related')):
-            $arr['template'] = $this->template->toArrayResidentDocumentsRelated();
-            $arr['created_by'] = $this->createdBy->account;
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        if (request()->has('establishment-documents-related')):
-            $arr['template'] = $this->template->toArrayResidentDocumentsRelated();
-            $arr['created_by'] = $this->createdBy->account;
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        if (request()->has('building-documents-related')):
-            $arr['template'] = $this->template->toArrayResidentDocumentsRelated();
-            $arr['created_by'] = $this->createdBy->account;
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        if (request()->has('residents-profile-related')):
-            $arr['template'] = $this->template->toArrayResidentDocumentsRelated();
-            $arr['created_by'] = $this->createdBy->account;
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        return $arr;
-    }
-
-    public function toArrayEdit()
-    {
-        return [
-            'code' => $this->code,
-            'constituent_type_id' => $this->constituent_type_id,
-            'view' => $this->view
-                ? json_decode($this->view)
-                : null,
-            'options' => $this->options
-                ? json_decode($this->options)
-                : null,
-            'content' => $this->content
-                ? json_decode($this->content)
-                : null,
-            'inputs' => $this->inputs
-                ? json_decode($this->inputs)
-                : [],
-            'tables' => $this->tables
-                ? json_decode($this->tables)
-                : [],
-            'approvals' => $this->approvals
-                ? json_decode($this->approvals)
-                : null,
-
-            'barangay' => $this->profile->toArrayDocumentViewRelated(),
-            'template' => $this->template->toArrayDocumentViewRelated(),
-            'constituent' => $this->constituent_type_id != 1
-                ? $this->constituent->toArrayDocumentViewRelated()
-                : null,
-            'left_signature' => $this->left_signature
-                ? env('CDN_URL', '') . '/storage/' . $this->left_signature
-                : '',
-            'right_signature' => $this->right_signature
-                ? env('CDN_URL', '') . '/storage/' . $this->right_signature
-                : '',
-            'left_signature_substitute' => $this->left_signature_substitute
-                ? env('CDN_URL', '') . '/storage/' . $this->left_signature_substitute
-                : '',
-            'right_signature_substitute' => $this->right_signature_substitute
-                ? env('CDN_URL', '') . '/storage/' . $this->right_signature_substitute
-                : '',
-        ];
-    }
-
-    public function toArrayDocumentViewRelated()
-    {
-        return [
-            'code' => $this->code,
-            'constituent_type' => [
-                'id' => $this->constituent_type_id,
-                'name' => $this->constituentTypes[$this->constituent_type_id]
-            ],
-            'view' => $this->view
-                ? json_decode($this->view)
-                : null,
-            'options' => $this->options
-                ? json_decode($this->options)
-                : null,
-            'content' => $this->content
-                ? json_decode($this->content)
-                : null,
-            'inputs' => $this->inputs
-                ? json_decode($this->inputs)
-                : [],
-            'tables' => $this->tables
-                ? json_decode($this->tables)
-                : [],
-            'approvals' => $this->approvals
-                ? json_decode($this->approvals)
-                : null,
-            'left_signature' => $this->left_signature
-                ? env('CDN_URL', '') . '/storage/' . $this->left_signature
-                : '',
-            'right_signature' => $this->right_signature
-                ? env('CDN_URL', '') . '/storage/' . $this->right_signature
-                : '',
-            'left_signature_substitute' => $this->left_signature_substitute
-                ? env('CDN_URL', '') . '/storage/' . $this->left_signature_substitute
-                : '',
-            'right_signature_substitute' => $this->right_signature_substitute
-                ? env('CDN_URL', '') . '/storage/' . $this->right_signature_substitute
-                : '',
-            'barangay' => $this->profile->toArrayDocumentViewRelated(),
-            'template' => $this->template->toArrayDocumentViewRelated(),
-            'constituent' => $this->constituent_type_id != 1
-                ? $this->constituent->toArrayDocumentViewRelated()
-                : null,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString(),
-            'registered_domain' => [
-                'id' => $this->registered_domain,
-                'name' => $this->registeredDomainOptions[$this->registered_domain]
-            ],
-        ];
-    }
-
-    public function toArrayPublicDocumentRelated()
-    {
-        return [
-            'code' => $this->code,
-            'constituent_type' => [
-                'id' => $this->constituent_type_id,
-                'name' => $this->constituentTypes[$this->constituent_type_id]
-            ],
-            'barangay' => $this->profile->toArrayPublicDocumentRelated(),
-            'constituent' => $this->constituent_type_id != 1
-                ? $this->constituent->toArrayPublicDocumentRelated()
-                : null,
-            'issuance_date' => $this->issuanceDate(),
-            'expiration_date' => $this->expirationDate(),
-        ];
     }
 }

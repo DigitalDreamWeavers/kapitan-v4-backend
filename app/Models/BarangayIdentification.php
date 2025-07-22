@@ -9,6 +9,33 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayIdentification extends Model
 {
     use SoftDeletes, HasTenantScope;
+
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'constituent_type_id',
+        'constituent_type',
+        'constituent_id',
+        'template_type',
+        'template_id',
+        'view',
+        'options',
+        'content',
+        'approvals',
+        'left_signature',
+        'right_signature',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
+    protected $casts = [
+        'view' => 'json',
+        'options' => 'json',
+        'content' => 'json',
+        'approvals' => 'json',
+    ];
+
     public $searchFields = [
         'documentCode' => ':code',
         'templateName' => 'template:name'
@@ -68,7 +95,7 @@ class BarangayIdentification extends Model
         $expirationDate = now();
 
         $options = $this->options
-            ? json_decode($this->options)
+            ? $this->options
             : null;
 
         if ($options):
@@ -87,7 +114,7 @@ class BarangayIdentification extends Model
     public function issuanceDate()
     {
         $content = $this->content
-            ? json_decode($this->content)
+            ? $this->content
             : null;
 
         return property_exists($content, 'issuance_date')
@@ -97,38 +124,24 @@ class BarangayIdentification extends Model
 
     public function toArray()
     {
-        $arr = [
-            'slug' => $this->slug,
-            'code' => $this->code,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString()
-        ];
-
-        if (request()->has('identifications-related')):
-            $arr['barangay'] = $this->profile->toArrayDocumentsRelated();
-            $arr['template'] = $this->template->toArrayDocumentsRelated();
-            $arr['constituent'] = $this->constituent->toArrayDocumentsRelated();
-            $arr['expiration_date'] = $this->expirationDate();
-            $arr['issuance_date'] = $this->issuanceDate();
-        endif;
-
-        return $arr;
-    }
-
-    public function toArrayPublicDocumentRelated()
-    {
         return [
+            'id' => $this->id,
             'code' => $this->code,
-            'constituent_type' => [
-                'id' => $this->constituent_type_id,
-                'name' => $this->constituentTypes[$this->constituent_type_id]
-            ],
-            'barangay' => $this->profile->toArrayPublicDocumentRelated(),
-            'constituent' => $this->constituent->toArrayPublicDocumentRelated(),
-            // 'issuance_date' => $this->issuanceDate(),
-            'expiration_date' => $this->expirationDate(),
+            'barangay_profile_id' => $this->barangay_profile_id,
+            'constituent_type_id' => $this->constituent_type_id,
+            'constituent_type' => $this->constituent_type,
+            'constituent_id' => $this->constituent_id,
+            'template_type' => $this->template_type,
+            'template_id' => $this->template_id,
+            'view' => $this->view,
+            'options' => $this->options,
+            'content' => $this->content,
+            'approvals' => $this->approvals,
+            'left_signature' => $this->left_signature,
+            'right_signature' => $this->right_signature,
+            'created_by' => $this->created_by,
+            'updated_by' => $this->updated_by,
+            'deleted_by' => $this->deleted_by,
         ];
     }
 }
