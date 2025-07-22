@@ -8,13 +8,6 @@ use App\Http\Repositories\Base\FolderRepository;
 
 trait PrimeXDrive
 {
-    private $folderRepository;
-
-    public function __construct()
-    {
-        $this->folderRepository = new FolderRepository;
-    }
-
     private function createNonExistingPublicFolder($name, $mimeType)
     {
         $parentFolder = Folder::where('name', str_starts_with($mimeType, 'image/') ? 'photos' : 'documents')
@@ -43,6 +36,7 @@ trait PrimeXDrive
 
     public function uploadPDriveFile($payLoad)
     {
+        $this->folderRepository ??= new FolderRepository;
         $this->folderRepository->checkIfUserHasFolderIfNoneCreate();
         $this->createNonExistingPublicFolder($payLoad['folder'], $payLoad['mime_type']);
         // Get folder
