@@ -13,30 +13,26 @@ class BarangayDocumentRequests extends Model
 
     protected $fillable = [
         'barangay_profile_id',
-        'barangay_purok_id',
-        'barangay_street_id',
-        'barangay_document_id',
-        'resident_id',
-        'purpose',
-        'is_approved',
-        'approved_at',
-        'rejected_at',
-        'remarks',
+        'constituent',
+        'constituent_data',
+        'document_data',
+        'template_id',
+        'status',
+        'reviewed_at',
         'created_by',
         'updated_by',
         'deleted_by',
     ];
 
     protected $casts = [
-        'is_approved' => 'boolean',
-        'approved_at' => 'datetime',
-        'rejected_at' => 'datetime',
+        'constituent_data' => 'json',
+        'document_data' => 'json',
     ];
 
     public $searchFields = [
         'purpose' => ':purpose',
     ];
-    
+
     public $filterFields = [
         'brgyCode' => 'slug:barangay_profile_id',
         'documentId' => 'slug:barangay_document_id',
@@ -46,10 +42,23 @@ class BarangayDocumentRequests extends Model
         'created' => ':created_at',
         'updated' => ':updated_at',
     ];
-    
+
     public $rangeFields = [
         'created' => ':created_at',
         'updated' => ':updated_at',
+    ];
+
+    public $constituentTypes = [
+        1 => 'RESIDENT',
+        2 => 'ESTABLISHMENT',
+        3 => 'BUILDING',
+    ];
+
+    public $statusTypes = [
+        0 => 'PENDING',
+        1 => 'APPROVED',
+        2 => 'REJECTED',
+        3 => 'COMPLETED',
     ];
 
     public function barangayProfile()
@@ -69,7 +78,7 @@ class BarangayDocumentRequests extends Model
 
     public function document()
     {
-        return $this->belongsTo(BarangayDocument::class, 'barangay_document_id');
+        return $this->belongsTo(BarangayDocument::class, 'template_id');
     }
 
     public function resident()
@@ -92,30 +101,30 @@ class BarangayDocumentRequests extends Model
         return $this->belongsTo(User::class, 'deleted_by');
     }
 
+    public function template()
+    {
+        return $this->belongsTo(BarangayTemplate::class, 'template_id');
+    }
+    
     public function toArray()
     {
         $arr = [
-            'purpose' => $this->purpose,
-            'is_approved' => $this->is_approved,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at ? $this->updated_at->toDateTimeString() : null,
+            'id' => $this->id,
+            'barangay_profile_id' => $this->barangay_profile_id,
+            'constituent' => $this->constituent,
+            'constituent_data' => $this->constituent_data,
+            'document_data' => $this->document_data,
+            'template_id' => $this->template_id,
+            'status' => $this->status,
+            'reviewed_at' => $this->reviewed_at,
+            'created_by' => $this->createdBy ? $this->createdBy->toArray() : null,
+            'updated_by' => $this->updatedBy ? $this->updatedBy->toArray() : null,
+            'deleted_by' => $this->deletedBy ? $this->deletedBy->toArray() : null,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'deleted_at' => $this->deleted_at,
         ];
 
-        if (request()->has('document-requests-related')) {
-            $arr['id'] = $this->id;
-            $arr['barangay_profile'] = $this->barangayProfile;
-            $arr['purok'] = $this->purok;
-            $arr['street'] = $this->street;
-            $arr['document'] = $this->document;
-            $arr['resident'] = $this->resident;
-            $arr['created_by'] = $this->createdBy ? $this->createdBy
-            ->account : null;
-            $arr['updated_by'] = $this->updatedBy ? $this->updatedBy
-            ->account : null;
-            $arr['deleted_by'] = $this->deletedBy ? $this->deletedBy
-            ->account : null;
-        }
-        
         return $arr;
     }
 }

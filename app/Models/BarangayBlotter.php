@@ -40,9 +40,18 @@ class BarangayBlotter extends Model
         'incident_narrative',
         'incident_resolution',
 
+        'remarks',
+        'is_approved',
+        'approved_at',
+        'mode',
+
         'created_by',
         'updated_by',
         'deleted_by',
+    ];
+
+    protected $casts = [
+        'is_approved' => 'boolean',
     ];
 
     public $searchFields = [
@@ -92,6 +101,11 @@ class BarangayBlotter extends Model
     public $registeredDomainOptions = [
         1 => 'KAPITAN.PH',
         2 => 'KABATAAN.PH'
+    ];
+
+    public $modes = [
+        1 => 'ONSITE',
+        2 => 'ONLINE',
     ];
 
     public function profile()
