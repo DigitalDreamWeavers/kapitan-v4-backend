@@ -97,7 +97,7 @@ class MyAccountController extends Controller
             return response()->json([
                 'message' => $e->getMessage(),
                 'errors' => $e->errors(),
-            ]);
+            ], 422);
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json([
