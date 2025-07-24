@@ -21,7 +21,7 @@ class ListResource extends JsonResource
             'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'email' => $this->email,
             'role' => $this->role ? $this->role->name : null,
-            'created_at' => $this->created_at,
+            'created_at' => $this->created_at->diffForHumans(),
             'updated_at' => $this->updated_at,
         ];
     }

@@ -24,15 +24,16 @@ class FolderController extends Controller
             ->where('owner_id', $userId)
             ->first();
 
-        $photosRoot = Folder::whereNull('parent_id')
-            ->whereNull('owner_id')
-            ->where('name', 'photos')
-            ->first();
+        $photosRoot = str_contains(strtolower(auth()->user()->role->name), 'admin') ?
+            Folder::whereNull('parent_id')
+                ->whereNull('owner_id')
+                ->where('name', 'photos')
+                ->first() : null;
 
-        $documentsRoot = Folder::whereNull('parent_id')
+        $documentsRoot = str_contains(strtolower(auth()->user()->role->name), 'admin') ? Folder::whereNull('parent_id')
             ->whereNull('owner_id')
             ->where('name', 'documents')
-            ->first();
+            ->first() : null;
 
         $files = File::where('owner_id', $userId)
             ->orderBy('created_at', 'desc')
@@ -65,6 +66,10 @@ class FolderController extends Controller
 
         if (!$folder) {
             return response()->json(['message' => 'Folder not found'], 404);
+        }
+
+        if ($folder->owner_id === null && !str_contains(strtolower(auth()->user()->role->name), 'admin')) {
+            return response()->json(['message' => 'You dont have the permission to open this folder'], 403);
         }
 
         return response()->json($folder->load(['files', 'parent', 'folders']));
@@ -127,6 +132,10 @@ class FolderController extends Controller
 
             if (!$folder) {
                 return response()->json(['message' => 'Folder not found'], 404);
+            }
+
+            if ($folder->owner_id === null) {
+                return response()->json(['message' => 'Folder cannot be deleted'], 400);
             }
 
             $this->deleteFolderRecursively($folder);

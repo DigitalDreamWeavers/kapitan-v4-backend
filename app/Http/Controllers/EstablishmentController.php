@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\FileStorage;
+use App\Http\Resources\Establishment\GeneratedDocsResource;
 use App\Http\Resources\Establishment\ListResource;
+use App\Models\BarangayDocument;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
 use App\PrimeXDrive;
@@ -40,6 +42,13 @@ class EstablishmentController extends Controller
             ->orderBy('updated_at', 'desc');
 
         return ListResource::collection($query->paginate(10));
+    }
+
+    public function generatedDocs(Request $request)
+    {
+        $documents = BarangayDocument::query()->where('constituent_type_id', 3);
+
+        return GeneratedDocsResource::collection($documents->paginate(10));
     }
 
     public function store(StoreRequest $request)

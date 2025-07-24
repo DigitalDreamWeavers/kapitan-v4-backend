@@ -57,6 +57,10 @@ class FileController extends Controller
                 return response()->json(['message' => 'File not found.'], 404);
             }
 
+            if ($file->owner_id === null && !str_contains(strtolower(auth()->user()->role->name), 'admin')) {
+                return response()->json(['message' => 'File cannot be deleted'], 400);
+            }
+
             // Delete the file from storage
             $this->deleteFileAndPhoto($file->path);
             $this->deletePDriveFile($file->path);
