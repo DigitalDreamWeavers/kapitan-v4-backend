@@ -1,0 +1,13 @@
+<?php
+
+use App\Http\Controllers\BarangayOrg\BarangayProfileController;
+
+Route::prefix('barangay-profiles')->group(function () {
+    Route::get('/search', [BarangayProfileController::class, 'search']);
+});
+
+
+Route::prefix('{tenant}')->middleware(['tenant.activated'])->group(function () {
+    include base_path('routes/api/barangay-org/my-barangay.php');
+    include base_path('routes/api/barangay-org/barangay-requests.php');
+});

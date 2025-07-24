@@ -140,14 +140,27 @@ class BarangayDocumentTemplateRepository
             'description' => $template->description,
             'created_at' => $template->created_at->toDateTimeString(),
             'updated_at' => $template->updated_at ? $template->updated_at->toDateTimeString() : $template->created_at->toDateTimeString(),
-            'view' => $template->view ? json_decode($template->view, true) : null,
-            'options' => $template->options ? json_decode($template->options, true) : null,
-            'content' => $template->content ? json_decode($template->content, true) : null,
-            'inputs' => $template->inputs ? json_decode($template->inputs, true) : null,
-            'tables' => $template->tables ? json_decode($template->tables, true) : null,
-            'approvals' => $template->approvals ? json_decode($template->approvals, true) : null,
+            'view' => $this->parseData($template->view),
+            'options' => $this->parseData($template->options),
+            'content' => $this->parseData($template->content),
+            'inputs' => $this->parseData($template->inputs),
+            'tables' => $this->parseData($template->tables),
+            'approvals' => $template->approvals ? $template->approvals : null,
             'left_signature' => $template->left_signature ? getDOAsset($template->left_signature) : null,
             'right_signature' => $template->right_signature ? getDOAsset($template->right_signature) : null,
         ]);
+    }
+
+    private function parseData($data)
+    {
+        $toParsed = $data;
+
+        // If it's a string, try to decode JSON
+        if (is_string($toParsed)) {
+            $decoded = json_decode($toParsed, true);
+            $toParsed = is_array($decoded) ? $decoded : [];
+        }
+
+        return $toParsed;
     }
 }

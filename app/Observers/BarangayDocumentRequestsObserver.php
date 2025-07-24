@@ -10,8 +10,7 @@ trait BarangayDocumentRequestsObserver
 
         self::created(function ($model) {
             $model->barangayProfile->activities()->create([
-                'description' => ' created a document request for ' . strtoupper($model->barangay
-                    ->barangayDocument->name) . ' with purpose: ' . $model->purpose,
+                'description' => ' created a document request',
                 'action' => 1,
                 'data' => [
                     'barangay_document_id
@@ -27,8 +26,7 @@ trait BarangayDocumentRequestsObserver
         self::updated(
             function ($model) {
                 $model->barangayProfile->activities()->create([
-                    'description' => ' updated a document request for ' . strtoupper($model->barangay
-                        ->barangayDocument->name) . ' with purpose: ' . $model->purpose,
+                    'description' => ' updated a document request',
                     'action' => 2,
                     'data' => $model->getChanges(),
                 ]);
@@ -37,8 +35,7 @@ trait BarangayDocumentRequestsObserver
 
         self::deleted(function ($model) {
             $model->barangayProfile->activities()->create([
-                'description' => ' deleted a document request for ' . strtoupper($model->barangay
-                    ->barangayDocument->name) . ' with purpose: ' . $model->purpose,
+                'description' => ' deleted a document request',
                 'action' => 3,
                 'data' => [
                     'barangay_document_id

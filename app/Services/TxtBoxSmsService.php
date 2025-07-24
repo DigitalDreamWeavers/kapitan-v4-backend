@@ -76,6 +76,38 @@ class TxtBoxSmsService
         return $response->json();
     }
 
+    public function sendPrimex(string $recipient, string $message, string $sender = 'barangay')
+    {
+        $config = config("services.txtbox.{$sender}");
+
+
+        if (!$config) {
+            throw new \Exception("SMS config for sender '{$sender}' not found.");
+        }
+
+        $payload = [
+            'message' => $message,
+            'number' => $recipient,
+        ];
+
+        Log::info('TxtBox Request', [
+            'url' => $config['url'],
+            'payload' => $payload,
+        ]);
+
+        $response = Http::withHeaders([
+            'X-TXTBOX-Auth' => $config['api_key'],
+        ])->asForm()->post($config['url'], $payload);
+
+        if (!$response->successful()) {
+            return response()->json([
+                'message' => 'Failed to send SMS. Please contact your admin.'
+            ], 500);
+        }
+
+        return $response->json();
+    }
+
 
     public function sendBulk(array $recipients, string $message, string $sender = 'barangay')
     {

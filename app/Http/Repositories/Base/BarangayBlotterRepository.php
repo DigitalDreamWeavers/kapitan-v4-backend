@@ -59,6 +59,9 @@ class BarangayBlotterRepository
             'incident_date' => $request['incident_date'],
             'incident_time' => $request['incident_time'],
             'incident_narrative' => strtoupper($request['incident_narrative']),
+            'is_approved' => true,
+            'approved_at' => Carbon::now(),
+            'mode' => $request['mode'] ?? 1,
             'created_by' => auth()->user()->id,
         ]);
 

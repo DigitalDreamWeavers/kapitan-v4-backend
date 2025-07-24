@@ -19,9 +19,51 @@ class BarangayBlotterController extends Controller
     {
         $this->barangayBlotterRepository = new BarangayBlotterRepository;
     }
+
     public function index(Request $request)
     {
         $blotters = BarangayBlotter::query()->when($request->filled('search'), function ($query) use ($request) {
+            $search = '%' . $request->search . '%';
+
+            $query->where(function ($q) use ($search) {
+                $q->where('blotter_no', 'like', $search)
+                    ->orWhere('complainant_first_name', 'like', $search)
+                    ->orWhere('complainant_middle_name', 'like', $search)
+                    ->orWhere('complainant_last_name', 'like', $search)
+                    // Respondent name parts
+                    ->orWhere('respondent_first_name', 'like', $search)
+                    ->orWhere('respondent_middle_name', 'like', $search)
+                    ->orWhere('respondent_last_name', 'like', $search);
+            });
+        })
+            ->latest();
+
+        return ListResource::collection($blotters->paginate(10));
+    }
+    public function onSite(Request $request)
+    {
+        $blotters = BarangayBlotter::query()->where('mode', 1)->when($request->filled('search'), function ($query) use ($request) {
+            $search = '%' . $request->search . '%';
+
+            $query->where(function ($q) use ($search) {
+                $q->where('blotter_no', 'like', $search)
+                    ->orWhere('complainant_first_name', 'like', $search)
+                    ->orWhere('complainant_middle_name', 'like', $search)
+                    ->orWhere('complainant_last_name', 'like', $search)
+                    // Respondent name parts
+                    ->orWhere('respondent_first_name', 'like', $search)
+                    ->orWhere('respondent_middle_name', 'like', $search)
+                    ->orWhere('respondent_last_name', 'like', $search);
+            });
+        })
+            ->latest();
+
+        return ListResource::collection($blotters->paginate(10));
+    }
+
+    public function onLine(Request $request)
+    {
+        $blotters = BarangayBlotter::query()->where('mode', 2)->when($request->filled('search'), function ($query) use ($request) {
             $search = '%' . $request->search . '%';
 
             $query->where(function ($q) use ($search) {

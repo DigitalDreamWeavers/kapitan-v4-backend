@@ -15,6 +15,14 @@ Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::get('/verify-token/{token}', [AuthController::class, 'verifyToken']);
 Route::post('/reset-password/{token}', [AuthController::class, 'resetPassword']);
 
+// Barangay Organization Routes
+Route::prefix('barangay-org')->group(function () {
+    Route::get('/', function () {
+        return response()->json(['message' => 'Barangay Organization API']);
+    });
+    include base_path('routes/api/barangay-org/base.php');
+});
+
 Route::middleware(['auth:sanctum', 'tenant.activated'])
     ->prefix('{tenant}')
     ->group(function () {
@@ -50,4 +58,5 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
         include base_path('routes/api/barangay-attachments.php');
         include base_path('routes/api/barangay-identification-templates.php');
         include base_path('routes/api/barangay-identifications.php');
+        include base_path('routes/api/barangay-document-requests.php');
     });
