@@ -28,29 +28,26 @@ class Role extends Model
 
     public function givePermission(array $permissionNames, $barangayProfileId = null)
     {
-        $permissions = Permission::whereIn('name', $permissionNames)
-            ->when(tenant('id'), function ($query) {
-                return $query->where('barangay_profile_id', tenant('id'));
-            })->when(
-                $barangayProfileId,
-                function ($query) use ($barangayProfileId) {
-                    return $query->where('barangay_profile_id', $barangayProfileId);
-                }
-            )->get();
+        $barangayId = $barangayProfileId ?? tenant('id');
 
-        // Check if any permissions were not found
+        $permissions = Permission::whereIn('name', $permissionNames)
+            ->when($barangayId, function ($query) use ($barangayId) {
+                $query->where('barangay_profile_id', $barangayId);
+            })
+            ->get();
+
         $foundNames = $permissions->pluck('name')->toArray();
         $notFound = array_diff($permissionNames, $foundNames);
 
         if (!empty($notFound)) {
-            throw new \Exception("The following permissions do not exist: " . implode(', ', $notFound));
+            throw new \Exception('The following permissions do not exist: ' . implode(', ', $notFound));
         }
 
-        // Attach all permissions, avoiding duplicates
-        $this->permissions()->syncWithoutDetaching($permissions->pluck('id')->toArray());
+        $this->permissions()->sync($permissions->pluck('id')->toArray());
 
         return $this;
     }
+
 
     public function revokePermission(array $permissionNames, $barangayProfileId = null)
     {

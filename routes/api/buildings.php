@@ -10,6 +10,7 @@ Route::group(['prefix' => 'buildings', 'middleware' => 'hasPermission:manage bar
     Route::get('/{id}/logs', [BuildingController::class, 'logs']);
     Route::get('/{id}/documents', [BuildingController::class, 'documents']);
     Route::get('/{id}/attachments', [BuildingController::class, 'attachments']);
+    Route::get('/generated-docs', [BuildingController::class, 'generatedDocs']);
     
     Route::get('/', [BuildingController::class, 'index']);
     Route::get('/{id}', [BuildingController::class, 'show']);

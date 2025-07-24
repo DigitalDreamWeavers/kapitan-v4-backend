@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Resources\Resident;
+
+use Illuminate\Http\Request;
+use App\Models\BarangayDocument;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class GeneratedDocsResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'code' => $this->code,
+            'constituent' => $this->constituent->fullName(),
+            'valid_until' => isset($this->content['expiration_date'])
+                ? Carbon::parse($this->content['expiration_date'])->format('F j, Y')
+                : null,
+            'created_by' => $this->createdBy->profile->fullName(),
+            'created_at' => $this->created_at->diffForHumans(),
+        ];
+    }
+}

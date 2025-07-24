@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Repositories\Base\BarangayIdentificationRepository;
+use App\Http\Resources\BarangayIdentification\ListResource;
+use App\Models\BarangayIdentification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -19,7 +21,10 @@ class BarangayIdentificationController extends Controller
 
     public function index()
     {
-        return null;
+        $identifications = BarangayIdentification::query()
+            ->orderBy('created_at', 'desc');
+
+        return ListResource::collection($identifications->paginate(10));
     }
 
     public function store(Request $request)
