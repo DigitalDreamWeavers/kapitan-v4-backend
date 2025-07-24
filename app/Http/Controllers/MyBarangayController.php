@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BarangayPosition;
 use App\Models\Role;
 use Exception;
 use Carbon\Carbon;
@@ -231,5 +232,19 @@ class MyBarangayController extends Controller
                 'name' => $role->name,
             ];
         }));
+    }
+
+
+    public function positions()
+    {
+        $positions = BarangayPosition::all();
+
+        if ($positions->isEmpty()) {
+            return response()->json([
+                'message' => 'No positions found',
+            ], 404);
+        }
+
+        return response()->json($positions);
     }
 }

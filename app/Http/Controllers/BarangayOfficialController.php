@@ -112,17 +112,4 @@ class BarangayOfficialController extends Controller
             'message' => 'Barangay official deleted successfully',
         ]);
     }
-
-    public function positions()
-    {
-        $positions = BarangayPosition::all();
-
-        if ($positions->isEmpty()) {
-            return response()->json([
-                'message' => 'No positions found',
-            ], 404);
-        }
-
-        return response()->json($positions);
-    }
 }
