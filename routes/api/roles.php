@@ -11,7 +11,7 @@ Route::group(
         Route::get('/', [RoleController::class, 'index']);
         Route::get('/{id}', [RoleController::class, 'show']);
         Route::post('/', [RoleController::class, 'store']);
-        Route::put('/{id}', [RoleController::class, 'update']);
+        Route::post('/{id}', [RoleController::class, 'update']);
         Route::patch('/{id}', [RoleController::class, 'togglePermission']);
         Route::delete('/{id}', [RoleController::class, 'destroy']);
     }

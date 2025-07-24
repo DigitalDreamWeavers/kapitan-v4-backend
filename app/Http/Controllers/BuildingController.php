@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\FileStorage;
+use App\Http\Resources\Building\GeneratedDocsResource;
+use App\Models\BarangayDocument;
 use App\Models\Building;
 use App\PrimeXDrive;
 use Illuminate\Http\Request;
@@ -95,6 +97,13 @@ class BuildingController extends Controller
         }
 
         return response()->json($building);
+    }
+
+    public function generatedDocs(Request $request)
+    {
+        $documents = BarangayDocument::query()->where('constituent_type_id', 4);
+
+        return GeneratedDocsResource::collection($documents->paginate(10));
     }
 
     public function destroy($tenant, $id)

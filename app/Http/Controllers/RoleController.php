@@ -18,7 +18,7 @@ class RoleController extends Controller
         $roles = Role::query();
 
         if ($request->has('name')) {
-            $roles->where('name', 'like', '%' . $request->input('name') . '%');
+            $roles->where('name', 'like', '%' . $request->name . '%');
         }
 
         return ListResource::collection($roles->paginate(10));
@@ -39,19 +39,26 @@ class RoleController extends Controller
     {
         DB::beginTransaction();
         try {
+            $request->merge([
+                'permissions' => json_decode($request->input('permissions'), true)
+            ]);
+
             $request->validate([
                 'name' => [
                     'required',
                     'string',
                     'max:255',
                     new UniqueRole
+                ],
+                'permissions' => [
+                    'array',
                 ]
             ]);
 
             $role = Role::create([
-                'name' => $request->input('name'),
+                'name' => $request->name,
                 'barangay_profile_id' => tenant('id'),
-            ]);
+            ])->givePermission($request->permissions);
 
             DB::commit();
 
@@ -64,7 +71,7 @@ class RoleController extends Controller
             return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors()], 422);
         } catch (Exception $e) {
             DB::rollBack();
-            return response()->json(['message' => 'An error occurred while creating the role'], 500);
+            return response()->json(['message' => 'An error occurred while creating the role ' . $e->getMessage()], 500);
         }
     }
 
@@ -78,20 +85,29 @@ class RoleController extends Controller
                 return response()->json(['message' => 'Role not found'], 404);
             }
 
+            $request->merge([
+                'permissions' => json_decode($request->input('permissions'), true)
+            ]);
+
             $request->validate([
                 'name' => [
                     'required',
                     'string',
                     'max:255',
                     new UniqueRole($id)
+                ],
+                'permissions' => [
+                    'array',
                 ]
             ]);
 
             $role->update([
-                'name' => $request->input('name'),
+                'name' => $request->name,
             ]);
 
-            DB::beginTransaction();
+            $role->givePermission($request->permissions);
+
+            DB::commit();
 
             return response()->json([
                 'message' => 'Role updated successfully',
@@ -114,6 +130,10 @@ class RoleController extends Controller
 
             if (!$role) {
                 return response()->json(['message' => 'Role not found'], 404);
+            }
+
+            if ($role->users()->exists()) {
+                return response()->json(['message' => 'Role cannot be deleted, it may be in use'], 400);
             }
 
             $role->delete();
@@ -140,7 +160,7 @@ class RoleController extends Controller
                 'permission' => ['required', 'string', new PermissionExists],
             ]);
 
-            $permission = $request->input('permission');
+            $permission = $request->permission;
 
             if ($role->permissions()->where('name', $permission)->exists()) {
                 $role->revokePermission([$permission]);

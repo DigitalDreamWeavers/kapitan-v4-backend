@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\FileStorage;
 use App\Models\Role;
 use App\Models\User;
-use App\PrimeXDrive;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\User\StoreRequest;
@@ -24,17 +22,12 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        $model = new User();
-
-        $model->query()
-            ->with([
-                'profile',
-                'roles',
-            ])
-            ->where('id', '!=', auth()->user()->id)
+        $query = User::query()
+            ->with(['profile', 'role'])
+            ->where('id', '!=', auth()->id())
             ->orderBy('updated_at', 'asc');
 
-        return ListResource::collection($model->paginate(10));
+        return ListResource::collection($query->paginate(10));
     }
 
     public function store(StoreRequest $request)
@@ -177,12 +170,5 @@ class UserController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'An error occurred while restoring the user.'], 500);
         }
-    }
-
-    public function getRoles()
-    {
-        $roles = Role::all();
-
-        return response()->json(\App\Http\Resources\Role\ListResource::collection($roles), 200);
     }
 }

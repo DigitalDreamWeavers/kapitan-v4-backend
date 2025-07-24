@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\Resident\GeneratedDocsResource;
 use Exception;
 use App\FileStorage;
 use App\PrimeXDrive;
 use App\Models\Resident;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Models\BarangayDocument;
 use App\Models\ResidentRelative;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
@@ -214,6 +216,13 @@ class ResidentController extends Controller
         return response()->json(
             $activities,
         );
+    }
+
+    public function generatedDocs(Request $request)
+    {
+        $documents = BarangayDocument::query()->where('constituent_type_id', 2);
+
+        return GeneratedDocsResource::collection($documents->paginate(10));
     }
 
     public function cases($tenant, $id)

@@ -8,8 +8,6 @@ Route::group(
         'middleware' => ['hasPermission:manage barangay user accounts']
     ],
     function () {
-        Route::get('/roles', [UserController::class, 'getRoles']);
-
         Route::get('/', [UserController::class, 'index']);
         Route::get('/{id}', [UserController::class, 'show']);
         Route::get('/{id}/basic-info', [UserController::class, 'basicInfo']);

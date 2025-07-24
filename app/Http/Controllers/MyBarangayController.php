@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
 use Exception;
 use Carbon\Carbon;
 use App\FileStorage;
@@ -216,6 +217,18 @@ class MyBarangayController extends Controller
             return [
                 'id' => $officers->id,
                 'name' => $officers->name,
+            ];
+        }));
+    }
+
+    public function getRoles()
+    {
+        $roles = Role::all();
+
+        return response()->json($roles->map(function ($role) {
+            return [
+                'id' => $role->id,
+                'name' => $role->name,
             ];
         }));
     }
