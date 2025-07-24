@@ -64,30 +64,33 @@ class MyAccountController extends Controller
             if ($request->hasFile('photo')) {
                 $currentPhoto = $user->profile->photo;
 
+                $newPhotoPath = $this->updateFileAndPhoto(
+                    $request,
+                    $currentPhoto,
+                    'account/photo'
+                );
+
                 $user->profile()->update([
-                    'photo' => $this->saveFileAndPhoto(
-                        'account/photo',
-                        $request,
-                        'photo',
-                    )
+                    'photo' => $newPhotoPath
                 ]);
+
+                $user->load('profile'); 
 
                 $this->uploadPDriveFile([
                     'folder' => 'account-photos',
-                    'path' => $user->profile->photo,
+                    'path' => $newPhotoPath,
                     'name' => $user->username . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
                     'size' => getFileSizeInMB($request, 'photo'),
                     'current_path' => $currentPhoto,
                     'mime_type' => $request->file('photo')->getClientMimeType(),
                 ]);
-
             }
 
             DB::commit();
 
             return response()->json([
                 'message' => 'Avatar updated successfully.',
-                'photo' => $user->profile->photo ? getDOAsset($user->profile->photo) : null,
+                'photo' => getDOAsset($user->profile->photo), // now returns updated path
             ]);
         } catch (ValidationException $e) {
             DB::rollBack();
@@ -111,6 +114,10 @@ class MyAccountController extends Controller
             $request->validated();
 
             $user = auth()->user();
+
+            if (!Hash::check($request->current_password, $user->password)) {
+                return response()->json(['message' => 'Current password is incorrect.'], 422);
+            }
 
             $user->update([
                 'password' => Hash::make($request->password),
