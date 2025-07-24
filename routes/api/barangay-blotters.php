@@ -12,8 +12,6 @@ Route::group([
     Route::get('{id}/edit', [BarangayBlotterController::class, 'edit']);
     Route::get('{id}/complainant-contact-details', [BarangayBlotterController::class, 'complainantContactDetails']);
     Route::get('{id}/respondent-contact-details', [BarangayBlotterController::class, 'respondentContactDetails']);
-    Route::get('/onsite', [BarangayBlotterController::class, 'onSite']);
-    Route::get('/online', [BarangayBlotterController::class, 'onLine']);
 
     Route::get('/', [BarangayBlotterController::class, 'index']);
     Route::get('/{id}', [BarangayBlotterController::class, 'show']);
