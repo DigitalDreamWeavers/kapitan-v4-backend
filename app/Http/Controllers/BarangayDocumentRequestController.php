@@ -18,6 +18,7 @@ class BarangayDocumentRequestController extends Controller
     public function index(Request $request)
     {
         $filter = $request->query('filterStatus', null);
+        $filterConstituent = $request->query('filterConstituent', null);
         $requests = BarangayDocumentRequests::query();
 
         $requests // <- this should be $requests, not $request
@@ -29,6 +30,8 @@ class BarangayDocumentRequestController extends Controller
                     $request->startDate . ' 00:00:00',
                     $request->endDate . ' 23:59:59'
                 ]);
+            })->when($filterConstituent != null, function ($query) use ($filterConstituent) {
+                $query->where('constituent', $filterConstituent);
             })
             ->when($filter != null, function ($query) use ($filter) {
                 $query->where('status', $filter);
