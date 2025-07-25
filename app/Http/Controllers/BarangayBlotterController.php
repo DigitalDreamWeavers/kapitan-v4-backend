@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\BarangayBlotter\UpdateRequest;
+use App\Services\TxtBoxSmsService;
 use Exception;
 use Illuminate\Http\Request;
 use App\Models\BarangayBlotter;
@@ -14,10 +15,11 @@ use App\Http\Repositories\Base\BarangayBlotterRepository;
 class BarangayBlotterController extends Controller
 {
     private $barangayBlotterRepository;
-
+    private $txtBoxService;
     public function __construct()
     {
         $this->barangayBlotterRepository = new BarangayBlotterRepository;
+        $this->txtBoxService = new TxtBoxSmsService;
     }
 
     public function index(Request $request)
@@ -138,6 +140,40 @@ class BarangayBlotterController extends Controller
             ->orderBy('created_at', 'desc')->get();
 
         return response()->json($logs);
+    }
+
+    public function approve(Request $request, $tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $blotter = BarangayBlotter::find($id);
+
+            if (!$blotter) {
+                return response()->json(['message' => 'Barangay blotter not found'], 404);
+            }
+
+            if ($blotter->is_approved) {
+                return response()->json(['message' => 'Barangay blotter already approved'], 400);
+            }
+            $blotter->update([
+                'is_approved' => true,
+                'approved_at' => now(),
+            ]);
+
+            $this->txtBoxService->send(
+                $blotter->complainant_mobile_no,
+                "Good day! Your blotter report filed on {$blotter->created_at->format('F d, Y')} has been approved by the barangay. We will notify you of any updates. Thank you.",
+                'primex',
+                'barangay'
+            );
+
+            DB::commit();
+
+            return response()->json(['message' => 'Barangay blotter approved successfully']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'Failed to approve barangay blotter', 'error' => $e->getMessage()], 500);
+        }
     }
 
     public function basicInfo($tenant, $id)

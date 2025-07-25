@@ -263,6 +263,11 @@ class Resident extends Model
         return $this->hasMany(Pet::class);
     }
 
+    public function assistances()
+    {
+        return $this->hasMany(ResidentAssistance::class, 'resident_id');
+    }
+
     public function cases()
     {
         // Apply orderBy on the queries before fetching

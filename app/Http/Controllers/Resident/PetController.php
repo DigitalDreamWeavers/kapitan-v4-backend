@@ -20,7 +20,7 @@ class PetController extends Controller
     /**
      * Display a listing of the resource.
      */
-    use FileStorage;
+    
     public function index($tenant, $id)
     {
         $resident = Resident::find($id);
