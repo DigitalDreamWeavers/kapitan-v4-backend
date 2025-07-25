@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories\Base;
 
+use App\Models\Scopes\TenantScope;
 use Carbon\Carbon;
 use App\Models\BarangayBlotter;
 
@@ -182,7 +183,7 @@ class BarangayBlotterRepository
 
     public function basicInfo($id)
     {
-        $blotter = BarangayBlotter::find($id);
+        $blotter = BarangayBlotter::withoutGlobalScope(TenantScope::class)->find($id);
 
         if (!$blotter) {
             return response()->json(['message' => 'Barangay blotter notfound'], 404);
@@ -202,7 +203,7 @@ class BarangayBlotterRepository
 
     public function blotterDetails($id)
     {
-        $blotter = BarangayBlotter::find($id);
+        $blotter = BarangayBlotter::withoutGlobalScope(TenantScope::class)->find($id);
 
         if (!$blotter) {
             return response()->json(['message' => 'Barangay blotter notfound'], 404);
