@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Resident\GenerateReports;
 use App\Http\Controllers\Resident\PetController;
+use App\Http\Controllers\Resident\ResidentAssistance;
 use App\Http\Controllers\Resident\VotersController;
 use App\Http\Controllers\ResidentController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,11 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::group(['prefix' => '{id}'], function () {
             Route::resource('/pets', PetController::class)->except(['update']);
             Route::post('/pets/{pet}', [PetController::class, 'update']);
+        });
+
+        Route::group(['prefix' => '{id}'], function () {
+            Route::resource('/assistances', ResidentAssistance::class)->except(['update']);
+            Route::post('/assistances/{pet}', [ResidentAssistance::class, 'update']);
         });
 
         //Generating reports
