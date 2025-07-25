@@ -20,7 +20,6 @@ class BarangayEvent extends Model
         'start_date',
         'end_date',
         'location',
-        'photos',
         'created_by',
         'updated_by',
         'deleted_by',
@@ -34,5 +33,35 @@ class BarangayEvent extends Model
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function deletedBy()
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
+
+    public function toArray()
+    {
+        return [
+            'id' => $this->id,
+            'barangay_profile_id' => $this->barangay_profile_id,
+            'name' => $this->name,
+            'code' => $this->code,
+            'description' => $this->description,
+            'start_date' => $this->start_date,
+            'end_date' => $this->end_date,
+            'location' => $this->location,
+            'created_by' => $this->createdBy ? $this->createdBy->toArray() : null,
+            'updated_by' => $this->updatedBy ? $this->updatedBy->toArray() : null,
+            'deleted_by' => $this->deletedBy ? $this->deletedBy->toArray() : null,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'deleted_at' => $this->deleted_at,
+        ];
     }
 }

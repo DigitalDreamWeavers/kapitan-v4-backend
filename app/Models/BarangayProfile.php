@@ -134,10 +134,15 @@ class BarangayProfile extends Model
     {
         return $this->hasMany(BarangayIdentification::class, 'barangay_profile_id');
     }
-    
+
     public function caseSetting()
     {
         return $this->hasOne(BarangayCaseSetting::class, 'barangay_profile_id');
+    }
+
+    public function events()
+    {
+        return $this->hasMany(BarangayEvent::class, 'barangay_profile_id');
     }
 
     public function publicDocuments()
