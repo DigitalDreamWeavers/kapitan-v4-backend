@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\BarangayBlotter\UpdateRequest;
-use App\Services\TxtBoxSmsService;
 use Exception;
 use Illuminate\Http\Request;
 use App\Models\BarangayBlotter;
+use App\Models\Scopes\TenantScope;
+use App\Services\TxtBoxSmsService;
 use Illuminate\Support\Facades\DB;
 use App\Http\Requests\BarangayBlotter\StoreRequest;
+use App\Http\Requests\BarangayBlotter\UpdateRequest;
 use App\Http\Resources\BarangayBlotter\ListResource;
 use App\Http\Repositories\Base\BarangayBlotterRepository;
 
@@ -128,7 +129,7 @@ class BarangayBlotterController extends Controller
 
     public function logs($tenant, $id)
     {
-        $blotter = BarangayBlotter::find($id);
+        $blotter = BarangayBlotter::withoutGlobalScope(TenantScope::class)->find($id);
 
         if (!$blotter) {
             return response()->json([

@@ -4,6 +4,7 @@ namespace App\Http\Repositories\Base;
 
 use Carbon\Carbon;
 use App\Models\BarangayCase;
+use App\Models\Scopes\TenantScope;
 use Illuminate\Support\Facades\Auth;
 
 class BarangayCaseRepository
@@ -210,7 +211,7 @@ class BarangayCaseRepository
 
     public function basicInfo($id)
     {
-        $case = BarangayCase::where('id', $id)
+        $case = BarangayCase::withoutGlobalScope(TenantScope::class)->where('id', $id)
             ->where('nature_of_case', '!=', 'VAWC')
             ->first();
 
@@ -231,7 +232,7 @@ class BarangayCaseRepository
 
     public function caseDetails($id)
     {
-        $case = BarangayCase::where('id', $id)
+        $case = BarangayCase::withoutGlobalScope(TenantScope::class)->where('id', $id)
             ->where('nature_of_case', '!=', 'VAWC')
             ->first();
 
@@ -263,7 +264,7 @@ class BarangayCaseRepository
 
     public function logs($id)
     {
-        $case = BarangayCase::where('id', $id)
+        $case = BarangayCase::withoutGlobalScope(TenantScope::class)->where('id', $id)
             ->where('nature_of_case', '!=', 'VAWC')
             ->first();
 

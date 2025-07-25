@@ -10,4 +10,5 @@ Route::prefix('barangay-profiles')->group(function () {
 Route::prefix('{tenant}')->middleware(['tenant.activated'])->group(function () {
     include base_path('routes/api/barangay-org/my-barangay.php');
     include base_path('routes/api/barangay-org/barangay-requests.php');
+    include base_path('routes/api/barangay-org/barangay-events.php');
 });
