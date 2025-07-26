@@ -20,24 +20,12 @@ class BarangayDocumentTemplateRepository
             'constituent_type_id' => $request['constituent_type_id'],
             'name' => strtoupper($request['name']),
             'description' => $request['description'],
-            'view' => $request['view']
-                ? json_encode($request['view'])
-                : null,
-            'options' => $request['options']
-                ? json_encode($request['options'])
-                : null,
-            'content' => $request['content']
-                ? json_encode($request['content'])
-                : null,
-            'inputs' => $request['inputs']
-                ? json_encode($request['inputs'])
-                : null,
-            'tables' => $request['tables']
-                ? json_encode($request['tables'])
-                : null,
-            'approvals' => $request['approvals']
-                ? json_encode($request['approvals'])
-                : null,
+            'view' => $request['view'],
+            'options' => $request['options'],
+            'content' => $request['content'],
+            'inputs' => $request['inputs'],
+            'tables' => $request['tables'],
+            'approvals' => $request['approvals'],
             'left_signature' => $this->saveFileAndPhoto(
                 'document/signature/left',
                 $request,
@@ -80,30 +68,54 @@ class BarangayDocumentTemplateRepository
 
     public function update(BarangayTemplate $template, $request)
     {
+        $currentRightSignature = $template->right_signature;
+        $currentLeftSignature = $template->left_signature;
         $template->update([
             'constituent_type_id' => $request['constituent_type_id'],
             'name' => strtoupper($request['name']),
             'description' => $request['description'],
-            'view' => $request['view']
-                ? json_encode($request['view'])
-                : null,
-            'options' => $request['options']
-                ? json_encode($request['options'])
-                : null,
-            'content' => $request['content']
-                ? json_encode($request['content'])
-                : null,
-            'inputs' => $request['inputs']
-                ? json_encode($request['inputs'])
-                : null,
-            'tables' => $request['tables']
-                ? json_encode($request['tables'])
-                : null,
-            'approvals' => $request['approvals']
-                ? json_encode($request['approvals'])
-                : null,
+            'view' => $request['view'],
+            'options' => $request['options'],
+            'content' => $request['content'],
+            'inputs' => $request['inputs'],
+            'tables' => $request['tables'],
+            'approvals' => $request['approvals'],
+            'left_signature' => $request->hasFile('left_signature') ? $this->updateFileAndPhoto(
+                $request,
+                $template->left_signature,
+                'document/signature/left',
+                'left_signature'
+            ) : null,
+            'right_signature' => $request->hasFile('right_signature') ? $this->updateFileAndPhoto(
+                $request,
+                $template->right_signature,
+                'document/signature/right',
+                'right_signature'
+            ) : null,
             'updated_by' => Auth::id()
         ]);
+
+        if ($request->hasFile('left_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $template->left_signature,
+                'name' => $template->code . '-left-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'left_signature'),
+                'current_path' => $currentLeftSignature,
+                'mime_type' => $request->file('left_signature')->getClientMimeType(),
+            ]);
+        }
+
+        if ($request->hasFile('right_signature')) {
+            $this->uploadPDriveFile([
+                'folder' => 'documents-signatures',
+                'path' => $template->right_signature,
+                'name' => $template->code . '-right-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                'size' => getFileSizeInMB($request, 'right_signature'),
+                'current_path' => $currentRightSignature,
+                'mime_type' => $request->file('right_signature')->getClientMimeType(),
+            ]);
+        }
 
         return response()->json([
             'message' => 'Barangay document template updated successfully.',
@@ -145,7 +157,7 @@ class BarangayDocumentTemplateRepository
             'content' => $this->parseData($template->content),
             'inputs' => $this->parseData($template->inputs),
             'tables' => $this->parseData($template->tables),
-            'approvals' => $template->approvals ? $template->approvals : null,
+            'approvals' => $this->parseData($template->approvals),
             'left_signature' => $template->left_signature ? getDOAsset($template->left_signature) : null,
             'right_signature' => $template->right_signature ? getDOAsset($template->right_signature) : null,
         ]);
