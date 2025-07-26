@@ -69,44 +69,32 @@ class BarangayDocumentRepository
             'approvals' => $request['approvals']
                 ? json_encode($request['approvals'])
                 : null,
-            'left_signature' => !$request['left_signature_for_upload']
-                ? $this->saveFileAndPhoto(
-                    'document/signature/left',
-                    $request,
-                    'left_signature'
-                )
-                : null,
-            'right_signature' => !$request['right_signature_for_upload']
-                ? $this->saveFileAndPhoto(
-                    'document/signature/right',
-                    $request,
-                    'right_signature'
-                )
-                : null,
+            'left_signature' => $request['left_signature'],
+            'right_signature' => $request['right_signature'],
             'created_by' => Auth::id()
         ]);
 
-        if ($request->hasFile('left_signature')) {
-            $this->uploadPDriveFile([
-                'folder' => 'documents-signatures',
-                'path' => $newDocument->left_signature,
-                'name' => $newDocument->code . '-left-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                'size' => getFileSizeInMB($request, 'left_signature'),
-                'current_path' => null,
-                'mime_type' => $request->file('left_signature')->getClientMimeType(),
-            ]);
-        }
+        // if ($request->hasFile('left_signature')) {
+        //     $this->uploadPDriveFile([
+        //         'folder' => 'documents-signatures',
+        //         'path' => $newDocument->left_signature,
+        //         'name' => $newDocument->code . '-left-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+        //         'size' => getFileSizeInMB($request, 'left_signature'),
+        //         'current_path' => null,
+        //         'mime_type' => $request->file('left_signature')->getClientMimeType(),
+        //     ]);
+        // }
 
-        if ($request->hasFile('right_signature')) {
-            $this->uploadPDriveFile([
-                'folder' => 'documents-signatures',
-                'path' => $newDocument->right_signature,
-                'name' => $newDocument->code . '-right-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                'size' => getFileSizeInMB($request, 'right_signature'),
-                'current_path' => null,
-                'mime_type' => $request->file('right_signature')->getClientMimeType(),
-            ]);
-        }
+        // if ($request->hasFile('right_signature')) {
+        //     $this->uploadPDriveFile([
+        //         'folder' => 'documents-signatures',
+        //         'path' => $newDocument->right_signature,
+        //         'name' => $newDocument->code . '-right-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
+        //         'size' => getFileSizeInMB($request, 'right_signature'),
+        //         'current_path' => null,
+        //         'mime_type' => $request->file('right_signature')->getClientMimeType(),
+        //     ]);
+        // }
 
         return response()->json([
             'message' => 'Barangay document created successfully.',
