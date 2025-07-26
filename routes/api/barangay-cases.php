@@ -11,6 +11,7 @@ Route::group([
     Route::get('{id}/case-details', [BarangayCaseController::class, 'caseDetails']);
     Route::get('{id}/logs', [BarangayCaseController::class, 'logs']);
     Route::get('{id}/edit', [BarangayCaseController::class, 'edit']);
+    Route::get('{id}/documents', [BarangayCaseController::class, 'documents']);
     Route::get('{id}/complainant-contact-details', [BarangayCaseController::class, 'complainantContactDetails']);
     Route::get('{id}/respondent-contact-details', [BarangayCaseController::class, 'respondentContactDetails']);
     Route::post('/{id}/update-officers', [BarangayCaseController::class, 'updateOfficers']);

@@ -6,6 +6,7 @@ use App\Http\Repositories\Base\BarangayCaseRepository;
 use App\Http\Requests\BarangayCase\StoreRequest;
 use App\Http\Requests\BarangayCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayCase\UpdateRequest;
+use App\Http\Resources\BarangayCase\DocumentsResource;
 use App\Http\Resources\BarangayCase\ListResource;
 use App\Models\BarangayCase;
 use DB;
@@ -163,6 +164,20 @@ class BarangayCaseController extends Controller
         }
     }
 
+    public function documents($tenant, $id)
+    {
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->first();
+
+        if (!$case) {
+            return response()->json([
+                'message' => 'Barangay case not found'
+            ], 404);
+        }
+
+        return DocumentsResource::collection($case->caseDocuments()->paginate(10));
+    }
     public function basicInfo($tenant, $id)
     {
         return $this->barangayCaseRepository->basicInfo($id);
