@@ -2,11 +2,11 @@
 
     <div class="ap-content-watermark">
         @if ($barangay->barangay_logo)
-            <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->barangay_logo }}">
+            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @endif
     </div>
 
-    @if(property_exists($options, 'show_case_full_header') && $options->show_case_full_header)
+    @if($options['show_full_case_header'] ?? false)
     <div class="ap-content-heading">
         <table width="100%">
             <tr>
@@ -87,13 +87,13 @@
         @php
             $modifiedContentBody = str_replace(
                 '{{content_title}}',
-                $content->title,
-                $content->body
+                $content['title'],
+                $content['body']
             );
 
             $modifiedContentBody = str_replace(
                 '{{content_subtitle}}',
-                $content->subtitle,
+                $content['subtitle'],
                 $modifiedContentBody
             );
 
@@ -253,7 +253,7 @@
 
             $modifiedContentBody = str_replace(
                 '{{punong_barangay_name}}',
-                $committees->punong_barangay_name,
+                $committees['punong_barangay_name'],
                 $modifiedContentBody
             );
 
@@ -261,10 +261,10 @@
                 '{{punong_barangay_with_position}}',
                 "<div>
                     <p style='text-decoration: underline;'>
-                        ". $committees->punong_barangay_name ."
+                        ". $committees['punong_barangay_name'] ."
                     </p>
                     <p>
-                        ". $committees->punong_barangay_position ."
+                        'PUNONG BARANGAY'
                     </p>
                 </div>",
                 $modifiedContentBody
@@ -272,7 +272,7 @@
 
             $modifiedContentBody = str_replace(
                 '{{lupon_chairman_name}}',
-                $committees->lupon_chairman_name,
+                $committees['lupon_chairman_name'],
                 $modifiedContentBody
             );
 
@@ -280,10 +280,10 @@
                 '{{lupon_chairman_with_position}}',
                 "<div>
                     <p style='text-decoration: underline;'>
-                        ". $committees->lupon_chairman_name ."
+                        ". $committees['lupon_chairman_name'] ."
                     </p>
                     <p>
-                        ". $committees->lupon_chairman_position ."
+                        'LUPON CHAIRMAN'
                     </p>
                 </div>",
                 $modifiedContentBody
@@ -291,7 +291,7 @@
 
             $modifiedContentBody = str_replace(
                 '{{lupon_secretary_name}}',
-                $committees->lupon_secretary_name,
+                $committees['lupon_secretary_name'],
                 $modifiedContentBody
             );
 
@@ -299,48 +299,10 @@
                 '{{lupon_secretary_with_position}}',
                 "<div>
                     <p style='text-decoration: underline;'>
-                        ". $committees->lupon_secretary_name ."
+                        ". $committees['lupon_secretary_name'] ."
                     </p>
                     <p>
-                        ". $committees->lupon_secretary_position ."
-                    </p>
-                </div>",
-                $modifiedContentBody
-            );
-
-            $modifiedContentBody = str_replace(
-                '{{pangkat_chairman_name}}',
-                $committees->pangkat_chairman_name,
-                $modifiedContentBody
-            );
-
-            $modifiedContentBody = str_replace(
-                '{{pangkat_chairman_with_position}}',
-                "<div>
-                    <p style='text-decoration: underline;'>
-                        ". $committees->pangkat_chairman_name ."
-                    </p>
-                    <p>
-                        ". $committees->pangkat_chairman_position ."
-                    </p>
-                </div>",
-                $modifiedContentBody
-            );
-
-            $modifiedContentBody = str_replace(
-                '{{pangkat_secretary_name}}',
-                $committees->pangkat_secretary_name,
-                $modifiedContentBody
-            );
-
-            $modifiedContentBody = str_replace(
-                '{{pangkat_secretary_with_position}}',
-                "<div>
-                    <p style='text-decoration: underline;'>
-                        ". $committees->pangkat_secretary_name ."
-                    </p>
-                    <p>
-                        ". $committees->pangkat_secretary_position ."
+                        'LUPON SECRETARY'
                     </p>
                 </div>",
                 $modifiedContentBody
@@ -348,7 +310,7 @@
 
             $modifiedContentBody = str_replace(
                 '{{pangkat_member_name}}',
-                $committees->pangkat_member_name,
+                $committees['pangkat_member_name'],
                 $modifiedContentBody
             );
 
@@ -356,10 +318,10 @@
                 '{{pangkat_member_with_position}}',
                 "<div>
                     <p style='text-decoration: underline;'>
-                        ". $committees->pangkat_member_name ."
+                        ". $committees['pangkat_member_name'] ."
                     </p>
                     <p>
-                        ". $committees->pangkat_member_position ."
+                        'PANGKAT MEMBER'
                     </p>
                 </div>",
                 $modifiedContentBody
@@ -367,7 +329,7 @@
 
             $modifiedContentBody = str_replace(
                 '{{warrant_officer_name}}',
-                $committees->warrant_officer_name,
+                $committees['warrant_officer_name'],
                 $modifiedContentBody
             );
 
@@ -375,51 +337,12 @@
                 '{{warrant_officer_with_position}}',
                 "<div>
                     <p style='text-decoration: underline;'>
-                        ". $committees->warrant_officer_name ."
+                        ". $committees['warrant_officer_name'] ."
                     </p>
                     <p>
-                        ". $committees->warrant_officer_position ."
+                        'WARRANT OFFICER'
                     </p>
                 </div>",
-                $modifiedContentBody
-            );
-
-            $modifiedContentBody = str_replace(
-                '{{pangkat_chairman_secretary_member_center}}',
-                "<table width='100%'>
-                    <tr>
-                        <td width='33%'>
-                            <div style='text-align: center;'>
-                                <p style='text-decoration: underline; text-align: center !important;'>
-                                    ". $committees->pangkat_chairman_name ."
-                                </p>
-                                <p style='text-align: center !important;'>
-                                    ". $committees->pangkat_chairman_position ."
-                                </p>
-                            </div>
-                        </td>
-                        <td width='34%'>
-                            <div style='text-align: center;'>
-                                <p style='text-decoration: underline; text-align: center !important;'>
-                                    ". $committees->pangkat_secretary_name ."
-                                </p>
-                                <p style='text-align: center !important;'>
-                                    ". $committees->pangkat_secretary_position ."
-                                </p>
-                            </div>
-                        </td>
-                        <td width='33%'>
-                            <div style='text-align: center;'>
-                                <p style='text-decoration: underline; text-align: center !important;'>
-                                    ". $committees->pangkat_member_name ."
-                                </p>
-                                <p style='text-align: center !important;'>
-                                    ". $committees->pangkat_member_position ."
-                                </p>
-                            </div>
-                        </td>
-                    </tr>
-                </table>",
                 $modifiedContentBody
             );
 
@@ -432,22 +355,22 @@
             if(count($inputs)):
                 foreach($inputs as $input):
 
-                $inputValue = $input->value;
+                $inputValue = $input['value'];
 
-                if(strpos($input->key, 'date') !== false):
-                    $inputValue = $inputValue
-                        ? (new \Carbon\Carbon($inputValue))->format('F d, Y')
-                        : '';
-                elseif(strpos($input->key, 'time') !== false):
-                    $inputValue = $inputValue
-                        ? (new \Carbon\Carbon($inputValue))->format('h:iA')
-                        : '';
-                elseif(strpos($input->key, 'statement') !== false):
-                    $inputValue = "<div style='padding-left: 50px; padding-right: 50px;'><p style='white-space: pre-wrap;'>".$inputValue."</p></div>";
-                endif;
+               // if(strpos($input['key'], 'date') !== false):
+                //    $inputValue = $inputValue
+                  //      ? (new \Carbon\Carbon($inputValue))->format('F d, Y')
+                   //     : '';
+               // elseif(strpos($input['key'], 'time') !== false):
+                 //   $inputValue = $inputValue
+                   //     ? (new \Carbon\Carbon($inputValue))->format('h:iA')
+                     //   : '';
+               // elseif(strpos($input['key'], 'statement') !== false):
+                 //   $inputValue = "<div style='padding-left: 50px; padding-right: 50px;'><p style='white-space: pre-wrap;'>".$inputValue."</p></div>";
+               // endif;
 
                 $modifiedContentBody = str_replace(
-                    '{{' . $input->key . '}}',
+                    '{{' . $input["key"] . '}}',
                     $inputValue,
                     $modifiedContentBody
                 );
@@ -461,7 +384,7 @@
                 foreach($tables as $table):
 
                     $modifiedContentBody = str_replace(
-                        '{{' . $table->key . '}}',
+                        '{{' . $table["key"] . '}}',
                         formDocumentTable($table),
                         $modifiedContentBody
                     );

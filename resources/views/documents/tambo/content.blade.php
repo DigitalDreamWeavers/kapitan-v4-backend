@@ -241,7 +241,7 @@
                 foreach($tables as $table):
 
                     $modifiedContentBody = str_replace(
-                        '{{' . $table->key . '}}',
+                        '{{' . $table["key"] . '}}',
                         formDocumentTable($table),
                         $modifiedContentBody
                     );

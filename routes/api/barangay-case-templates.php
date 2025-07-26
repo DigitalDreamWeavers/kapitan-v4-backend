@@ -6,7 +6,8 @@ Route::prefix('barangay-case-templates')
     ->group(function () {
         Route::get('/', [BarangayCaseTemplateController::class, 'index']);
         Route::post('/', [BarangayCaseTemplateController::class, 'store']);
-        Route::post('/', [BarangayCaseTemplateController::class, 'update']);
+        Route::get('/templates', [BarangayCaseTemplateController::class, 'getTemplates']);
+        Route::post('/{id}', [BarangayCaseTemplateController::class, 'update']);
         Route::delete('/{id}', [BarangayCaseTemplateController::class, 'destroy']);
-        Route::get('/{id}/edit', [BarangayCaseTemplateController::class, 'edit']);
+        Route::get('/{id}', [BarangayCaseTemplateController::class, 'show']);
     });

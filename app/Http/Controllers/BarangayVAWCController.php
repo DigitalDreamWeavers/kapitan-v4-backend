@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\BarangayVAWCCase\StoreRequest;
 use App\Http\Requests\BarangayVAWCCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayVAWCCase\UpdateRequest;
+use App\Http\Resources\BarangayVAWCCase\DocumentsResource;
 use App\Models\BarangayCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -137,7 +138,7 @@ class BarangayVAWCController extends Controller
         }
     }
 
-     public function updateOfficers(UpdatePresidingOfficer $request, $tenant, $id)
+    public function updateOfficers(UpdatePresidingOfficer $request, $tenant, $id)
     {
         DB::beginTransaction();
         try {
@@ -165,6 +166,21 @@ class BarangayVAWCController extends Controller
         }
     }
 
+    public function documents($tenant, $id)
+    {
+        $case = BarangayCase::where('id', $id)
+            ->where('nature_of_case', 'VAWC')
+            ->first();
+
+        if (!$case) {
+            return response()->json([
+                'message' => 'Barangay case not found'
+            ], 404);
+        }
+
+        return DocumentsResource::collection($case->caseDocuments()->paginate(10));
+    }
+
     public function basicInfo($tenant, $id)
     {
         return $this->barangayVAWCCaseRepository->basicInfo($id);
@@ -185,7 +201,7 @@ class BarangayVAWCController extends Controller
         return $this->barangayVAWCCaseRepository->edit($id);
     }
 
-     public function complainantContactDetails($tenant, $id)
+    public function complainantContactDetails($tenant, $id)
     {
         return $this->barangayVAWCCaseRepository->complainantContactDetails($id);
     }
