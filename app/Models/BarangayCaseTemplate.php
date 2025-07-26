@@ -9,6 +9,31 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayCaseTemplate extends Model
 {
     use Observer, HasTenantScope, SoftDeletes;
+
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'case_level',
+        'name',
+        'description',
+        'view',
+        'options',
+        'content',
+        'inputs',
+        'tables',
+        'created_by',
+        'updated_by',
+        'deleted_by'
+    ];
+
+    protected $casts = [
+        'view' => 'json',
+        'options' => 'json',
+        'content' => 'json',
+        'inputs' => 'json',
+        'tables' => 'json',
+    ];
+    
     public $searchFields = [
         'name' => ':name',
         'barangayName' => 'profile:barangay_name'
