@@ -45,7 +45,7 @@ class BarangayCaseTemplateController extends Controller
             return $response;
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['message' => 'An error occurred while creating the template.'], 500);
+            return response()->json(['message' => 'An error occurred while creating the template. ' . $e->getMessage()], 500);
         }
     }
 
@@ -92,5 +92,22 @@ class BarangayCaseTemplateController extends Controller
             return response()->json(['message' => 'An error occurred while deleting the template.'], 500);
         }
 
+    }
+
+    public function show($tenant, $id)
+    {
+        return $this->barangayCaseTemplateRepository->show($id);
+    }
+
+    public function getTemplates()
+    {
+        $templates = tenant()->caseTemplates()->get();
+
+        return response()->json($templates->map(function ($template) {
+            return [
+                'id' => $template->id,
+                'name' => $template->name,
+            ];
+        }));
     }
 }

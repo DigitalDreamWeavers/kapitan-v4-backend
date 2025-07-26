@@ -17,27 +17,27 @@
         @php
             $barangay = $case->profile;
             $view = $caseDocument->view
-                ? json_decode($caseDocument->view)
+                ? parseData($caseDocument->view)
                 : null;
             $options = $caseDocument->options
-                ? json_decode($caseDocument->options)
+                ? parseData($caseDocument->options)
                 : null;
             $content = $caseDocument->content
-                ? json_decode($caseDocument->content)
+                ? parseData($caseDocument->content)
                 : null;
             $committees = $caseDocument->committees
-                ? json_decode($caseDocument->committees)
+                ? parseData($caseDocument->committees)
                 : null;
             $inputs = $caseDocument->inputs
-                ? json_decode($caseDocument->inputs)
+                ? parseData($caseDocument->inputs)
                 : [];
             $tables = $caseDocument->tables
-                ? json_decode($caseDocument->tables)
+                ? parseData($caseDocument->tables)
                 : [];
         @endphp
 
-        @if($view->index && $view->header)
-            @include("cases.{$view->header}", [
+        @if($view['index'] && $view['header'])
+            @include("cases.{$view['header']}", [
                 'barangay' => $barangay,
                 'content' => $content
             ])
@@ -48,8 +48,8 @@
             ])
         @endif
 
-        @if($view->index && $view->content)
-            @include("cases.{$view->content}", [
+        @if($view['index'] && $view['content'])
+            @include("cases.{$view['content']}", [
                 'case' => $case,
                 'barangay' => $barangay,
                 'content' => $content,

@@ -34,7 +34,7 @@
                 ? json_decode($document->inputs)
                 : [];
             $tables = $document->tables
-                ? json_decode($document->tables)
+                ? parseData($document->tables)
                 : [];
             $approvals = $document->approvals
                 ? json_decode($document->approvals)

@@ -152,27 +152,14 @@ class BarangayDocumentTemplateRepository
             'description' => $template->description,
             'created_at' => $template->created_at->toDateTimeString(),
             'updated_at' => $template->updated_at ? $template->updated_at->toDateTimeString() : $template->created_at->toDateTimeString(),
-            'view' => $this->parseData($template->view),
-            'options' => $this->parseData($template->options),
-            'content' => $this->parseData($template->content),
-            'inputs' => $this->parseData($template->inputs),
-            'tables' => $this->parseData($template->tables),
-            'approvals' => $this->parseData($template->approvals),
+            'view' => parseData($template->view),
+            'options' => parseData($template->options),
+            'content' => parseData($template->content),
+            'inputs' => parseData($template->inputs),
+            'tables' => parseData($template->tables),
+            'approvals' => parseData($template->approvals),
             'left_signature' => $template->left_signature ? getDOAsset($template->left_signature) : null,
             'right_signature' => $template->right_signature ? getDOAsset($template->right_signature) : null,
         ]);
-    }
-
-    private function parseData($data)
-    {
-        $toParsed = $data;
-
-        // If it's a string, try to decode JSON
-        if (is_string($toParsed)) {
-            $decoded = json_decode($toParsed, true);
-            $toParsed = is_array($decoded) ? $decoded : [];
-        }
-
-        return $toParsed;
     }
 }
