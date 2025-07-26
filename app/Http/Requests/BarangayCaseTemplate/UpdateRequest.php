@@ -3,7 +3,7 @@
 namespace App\Http\Requests\BarangayCaseTemplate;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Validation\Factory as ValidationFactory;
 class UpdateRequest extends FormRequest
 {
     /**
@@ -12,6 +12,38 @@ class UpdateRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'options' => json_decode($this->input('options'), true),
+            'view' => json_decode($this->input('view'), true),
+            'content' => json_decode($this->input('content'), true),
+            'inputs' => json_decode($this->input('inputs'), true),
+            'tables' => json_decode($this->input('tables'), true),
+        ]);
+    }
+
+    public function __construct(ValidationFactory $validationFactory)
+    {
+        $validationFactory->extend('unique_name', function ($attribute, $value, $parameters, $validator) {
+            $data = $validator->getData();
+
+            $barangay = tenant();
+
+            $checking = $barangay->caseTemplates()->where('name', $data['name'])->when(
+                $this->route('id'),
+                function ($query) {
+                    return $query->where('id', '!=', $this->route('id'));
+                }
+            )->first();
+
+            if ($checking)
+                return false;
+
+            return true;
+        });
     }
 
     /**
@@ -23,7 +55,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'case_level' => ['required', 'string', 'in:MEDIATION,CONCILIATION,CFA'],
-            'name' => ['required', 'string', 'max:255', 'unique:barangay_case_templates,name,' . $this->route('id')],
+            'name' => ['required', 'string', 'max:255', 'unique_name'],
             'description' => ['nullable', 'string'],
 
             // view
@@ -40,8 +72,6 @@ class UpdateRequest extends FormRequest
             'options.show_barangay_secretary' => ['required', 'boolean'],
             'options.show_lupon_chairman' => ['required', 'boolean'],
             'options.show_lupon_secretary' => ['required', 'boolean'],
-            'options.show_pangkat_chairman' => ['required', 'boolean'],
-            'options.show_pangkat_secretary' => ['required', 'boolean'],
             'options.show_pangkat_member' => ['required', 'boolean'],
             'options.show_warrant_officer' => ['required', 'boolean'],
 
@@ -51,12 +81,18 @@ class UpdateRequest extends FormRequest
             'content.subtitle' => ['nullable', 'string'],
             'content.body' => ['required', 'string'],
 
-            // inputs
-            'inputs' => ['required', 'array'],
-            'inputs.*.type' => ['required', 'string'],
-            'inputs.*.label' => ['required', 'string'],
-            'inputs.*.key' => ['required', 'string'],
-            'inputs.*.value' => ['nullable', 'string'],
+            // tables
+            'inputs' => ['nullable', 'array'],
+
+            // tables
+            'tables' => ['nullable', 'array'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'name.unique_name' => 'The name has already been taken. Please choose a different name.',
         ];
     }
 }

@@ -9,6 +9,33 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayCaseDocument extends Model
 {
     use Observer, HasTenantScope, SoftDeletes;
+
+    protected $fillable = [
+        'code',
+        'barangay_profile_id',
+        'barangay_case_id',
+        'case_level',
+        'name',
+        'view',
+        'options',
+        'content',
+        'inputs',
+        'tables',
+        'committees',
+        'created_by',
+        'updated_by',
+        'deleted_by',
+    ];
+
+    protected $casts = [
+        'view' => 'json',
+        'options' => 'json',
+        'content' => 'json',
+        'inputs' => 'json',
+        'tables' => 'json',
+        'committees' => 'json',
+    ];
+
     public $searchFields = [
         'name' => ':name',
         'caseLevel' => ':case_level',
@@ -40,63 +67,24 @@ class BarangayCaseDocument extends Model
     public function toArray()
     {
         $arr = [
+            'id' => $this->id,
+            'code' => $this->code,
+            'barangay_profile_id' => $this->barangay_profile_id,
+            'barangay_case_id' => $this->barangay_case_id,
             'case_level' => $this->case_level,
             'name' => $this->name,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString()
+            'view' => $this->view,
+            'options' => $this->options,
+            'content' => $this->content,
+            'inputs' => $this->inputs,
+            'tables' => $this->tables,
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : null,
+            'created_at' => $this->created_at ? $this->created_at->diffForHumans() : null,
+            'updated_at' => $this->updated_at ? $this->updated_at->diffForHumans() : null,
         ];
-
-        if (request()->has('cases-related')):
-            $arr['id'] = $this->id;
-            $arr['created_by'] = $this->createdBy->account;
-        endif;
-
-        if (request()->has('case-documents-related')):
-            $arr['id'] = $this->id;
-            $arr['created_by'] = $this->createdBy->account;
-        endif;
 
         return $arr;
     }
 
-    public function toArrayEdit()
-    {
-        return [
-            'case_level' => $this->case_level,
-            'name' => $this->name,
-            'view' => $this->view
-                ? json_decode($this->view)
-                : null,
-            'options' => $this->options
-                ? json_decode($this->options)
-                : null,
-            'content' => $this->content
-                ? json_decode($this->content)
-                : null,
-            'inputs' => $this->inputs
-                ? json_decode($this->inputs)
-                : [],
-            'tables' => $this->tables
-                ? json_decode($this->tables)
-                : [],
-            'committees' => $this->committees
-                ? json_decode($this->committees)
-                : null,
-        ];
-    }
 
-    public function toArrayCaseDocumentsRelated()
-    {
-        return [
-            'id' => $this->id,
-            'case_level' => $this->case_level,
-            'name' => $this->name,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString()
-        ];
-    }
 }

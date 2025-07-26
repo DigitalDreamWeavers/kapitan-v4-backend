@@ -139,8 +139,8 @@ if (!function_exists('formPath')) {
 if (!function_exists('formDocumentTable')) {
     function formDocumentTable($table)
     {
-        $fields = $table->fields;
-        $values = $table->values;
+        $fields = $table['fields'];
+        $values = $table['values'];
 
         $html = "<div class='ap-content-vehicle'>";
         $html .= "<table class='ap-vehicle-table'>";
@@ -148,27 +148,21 @@ if (!function_exists('formDocumentTable')) {
         $html .= "<tr>";
 
         foreach ($fields as $key => $field):
-            $html .= "<th><small>{$field->label}</small></th>";
+            $html .= "<th><small>{$field['label']}</small></th>";
         endforeach;
 
         $html .= "</tr>";
         $html .= "</thead>";
         $html .= "<tbody>";
 
-        foreach ($values as $value):
-
+        foreach ($values as $value) {
             $html .= "<tr>";
-
-            foreach ($fields as $key => $field):
-
-                $html .= "<td><small>{$value->{$field->key} }</small></td>";
-
-                if ($key == count($fields) - 1)
-                    $html .= "</tr>";
-
-            endforeach;
-
-        endforeach;
+            foreach ($fields as $field) {
+                $cell = $value[$field['key']] ?? '';
+                $html .= "<td><small>{$cell}</small></td>";
+            }
+            $html .= "</tr>";
+        }
 
         $html .= "</tbody></table></div>";
 
@@ -272,7 +266,7 @@ if (!function_exists('getDOAsset')) {
             }
         }
 
-        if($fallBack == 'image') {
+        if ($fallBack == 'image') {
             return asset('assets/default_photo.png');
         } else {
             return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
@@ -306,4 +300,18 @@ if (!function_exists('formatPlaceholder')) {
     }
 }
 
+if (!function_exists('parseData')) {
+    function parseData($data)
+    {
+        $toParsed = $data;
+
+        // If it's a string, try to decode JSON
+        if (is_string($toParsed)) {
+            $decoded = json_decode($toParsed, true);
+            $toParsed = is_array($decoded) ? $decoded : [];
+        }
+
+        return $toParsed;
+    }
+}
 ?>

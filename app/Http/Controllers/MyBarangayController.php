@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BarangayPosition;
+use App\Models\CaseType;
 use App\Models\Role;
 use Exception;
 use Carbon\Carbon;
@@ -195,7 +196,26 @@ class MyBarangayController extends Controller
 
     public function getCaseTypes()
     {
+        $caseTypes = CaseType::all();
 
+        return response()->json(
+            $caseTypes->map(function ($case) {
+                return [
+                    'id' => $case->id,
+                    'code' => $case->code,
+                    'case_level' => $case->case_level,
+                    'name' => $case->name,
+                    'description' => $case->description,
+                    'created_at' => $case->created_at->toDateTimeString(),
+                    'updated_at' => $case->updated_at ? $case->updated_at->toDateTimeString() : $case->created_at->toDateTimeString(),
+                    'view' => $case->view,
+                    'options' => $case->options,
+                    'content' => $case->content,
+                    'inputs' => $case->inputs,
+                    'tables' => $case->tables,
+                ];
+            })
+        );
     }
 
     public function getCaseMembers(Request $request)
