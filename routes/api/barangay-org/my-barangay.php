@@ -8,5 +8,6 @@ Route::prefix('my-barangay')->group(function () {
     Route::get('/streets', [MyBarangayController::class, 'getStreets']);
     Route::get('/document-templates', [MyBarangayController::class, 'getDocumentTemplates']);
     Route::get('/officials', [MyBarangayController::class, 'officials']);
+    Route::get('/contents', [MyBarangayController::class, 'contents']);
     Route::get('/', [MyBarangayController::class, 'index']);
 });

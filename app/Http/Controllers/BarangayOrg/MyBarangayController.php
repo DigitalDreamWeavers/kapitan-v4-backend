@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\BarangayOrg;
 
 use App\Http\Controllers\Controller;
+use App\Models\BarangayContent;
 use App\Models\BarangayOfficial;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
@@ -90,5 +91,19 @@ class MyBarangayController extends Controller
                 ];
             })
         );
+    }
+
+    public function contents()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No contents found'], 404);
+        }
+
+        return response()->json([
+            'id' => $contents->id,
+            'content' => $contents->content,
+        ]);
     }
 }
