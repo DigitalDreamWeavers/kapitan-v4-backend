@@ -50,6 +50,57 @@ class BarangayBlotterController extends Controller
         return ListResource::collection($blotters->paginate(10));
     }
 
+    public function archives(Request $request)
+    {
+        $filterMode = $request->query('mode', null);
+
+        $blotters = BarangayBlotter::query()
+            ->onlyTrashed()
+            ->when($filterMode, function ($query) use ($filterMode) {
+                $query->where('mode', $filterMode);
+            })
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = '%' . $request->search . '%';
+
+                $query->where(function ($q) use ($search) {
+                    $q->where('blotter_no', 'like', $search)
+                        ->orWhere('complainant_first_name', 'like', $search)
+                        ->orWhere('complainant_middle_name', 'like', $search)
+                        ->orWhere('complainant_last_name', 'like', $search)
+                        // Respondent name parts
+                        ->orWhere('respondent_first_name', 'like', $search)
+                        ->orWhere('respondent_middle_name', 'like', $search)
+                        ->orWhere('respondent_last_name', 'like', $search);
+                });
+            })
+            ->latest();
+
+        return ListResource::collection($blotters->paginate(10));
+    }
+
+    public function restore($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $blotter = BarangayBlotter::onlyTrashed()->find($id);
+
+            if (!$blotter) {
+                return response()->json([
+                    'message' => 'Barangay blotter not found'
+                ], 404);
+
+            }
+
+            $blotter->restore();
+            DB::commit();
+
+            return response()->json(['message' => 'Barangay blotter restored successfully']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'Failed to restore barangay blotter', 'error' => $e->getMessage()], 500);
+        }
+    }
+
     public function store(StoreRequest $request)
     {
         DB::beginTransaction();

@@ -13,6 +13,8 @@ Route::group([
     Route::get('{id}/complainant-contact-details', [BarangayBlotterController::class, 'complainantContactDetails']);
     Route::get('{id}/respondent-contact-details', [BarangayBlotterController::class, 'respondentContactDetails']);
     Route::patch('{id}/approve', [BarangayBlotterController::class, 'approve']);
+    Route::get('/archives', [BarangayBlotterController::class, 'archives']);
+    Route::get('/archives/{id}', [BarangayBlotterController::class, 'restore']);
 
     Route::get('/', [BarangayBlotterController::class, 'index']);
     Route::get('/{id}', [BarangayBlotterController::class, 'show']);

@@ -44,6 +44,45 @@ class EstablishmentController extends Controller
         return ListResource::collection($query->paginate(10));
     }
 
+    public function archives(Request $request)
+    {
+        $query = Establishment::query()
+            ->onlyTrashed()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('address', 'like', '%' . $request->search . '%');
+            })
+            ->when($request->filled('startDate') && $request->filled('endDate'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->startDate . ' 00:00:00',
+                    $request->endDate . ' 23:59:59'
+                ]);
+            })
+            ->orderBy('updated_at', 'desc');
+
+        return ListResource::collection($query->paginate(10));
+    }
+
+    public function restore($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $establishment = Establishment::onlyTrashed()->find($id);
+
+            if (!$establishment) {
+                return response()->json(['message' => 'Establishment not found'], 404);
+            }
+
+            $establishment->restore();
+
+            DB::commit();
+            return response()->json(['message' => 'Establishment restored successfully'], 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'Error restoring establishment: ' . $e->getMessage()], 500);
+        }
+    }
+
     public function generatedDocs(Request $request)
     {
         $documents = BarangayDocument::query()->where('constituent_type_id', 3);

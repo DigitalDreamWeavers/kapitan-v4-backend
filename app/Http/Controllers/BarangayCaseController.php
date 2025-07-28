@@ -41,6 +41,51 @@ class BarangayCaseController extends Controller
         return ListResource::collection($cases->paginate(10));
     }
 
+    public function archives(Request $request)
+    {
+        $cases = BarangayCase::query()
+            ->onlyTrashed()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = '%' . $request->search . '%';
+
+                $query->where(function ($q) use ($search) {
+                    $q->where('case_no', 'like', $search)
+                        ->orWhere('complainant_first_name', 'like', $search)
+                        ->orWhere('complainant_middle_name', 'like', $search)
+                        ->orWhere('complainant_last_name', 'like', $search)
+                        // Respondent name parts
+                        ->orWhere('respondent_first_name', 'like', $search)
+                        ->orWhere('respondent_middle_name', 'like', $search)
+                        ->orWhere('respondent_last_name', 'like', $search);
+                });
+            })->where('nature_of_case', '!=', 'VAWC')
+            ->latest();
+
+        return ListResource::collection($cases->paginate(10));
+    }
+
+    public function restore($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $case = BarangayCase::onlyTrashed()->find($id);
+
+            if (!$case) {
+                return response()->json(['message' => 'Barangay case not found'], 404);
+            }
+            $case->restore();
+
+            DB::commit();
+            return response()->json(['message' => 'Barangay case restored successfully']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to restore barangay case',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
 
     public function store(StoreRequest $request)
     {
