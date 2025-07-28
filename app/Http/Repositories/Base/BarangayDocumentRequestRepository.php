@@ -78,6 +78,7 @@ class BarangayDocumentRequestRepository
                     'id' => $docRequest->id,
                     'template' => $docRequest->template_id,
                     'inputs' => $docRequest->document_data,
+                    'path' => $docRequest->path ? getDOAsset($docRequest->path) : null,
                 ]
             ],
         ]);
@@ -143,6 +144,7 @@ class BarangayDocumentRequestRepository
 
         $docRequest->update([
             'status' => 3,
+            'path' => $request['path'] ? $request['path'] : null
         ]);
 
         // $docRequest->delete();
