@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             // UserSeeder::class,
-            BarangayPositionsSeeder::class,
+            // BarangayPositionsSeeder::class,
             DocumentTypeSeeder::class,
             CaseTypeSeeder::class,
             SystemSettingSeeder::class
