@@ -26,10 +26,16 @@
   .ap-content-body strong {
     font-weight: bold;
   }
+
+  .no-page-break {
+    page-break-inside: avoid;
+    page-break-before: avoid;
+    page-break-after: avoid;
+  }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
-    <div class="ap-paper" style="font-family: Arial, sans-serif;">
+    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif;">
 
         @php
             $barangay = $document->profile;
