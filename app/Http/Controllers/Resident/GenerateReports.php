@@ -76,7 +76,7 @@ class GenerateReports extends Controller
         unlink($tempPath);
 
         // Generate download URL
-        $url = Storage::disk('spaces')->temporaryUrl($storedPath, now()->addMinutes(5));
+        Storage::disk('spaces')->temporaryUrl($storedPath, now()->addMinutes(5));
 
         DocumentReport::create([
             'category' => 'Constituent',
@@ -86,7 +86,7 @@ class GenerateReports extends Controller
         ]);
         return response()->json([
             'message' => 'Excel report generated successfully.',
-            'download_url' => $url,
+            'download_url' => getDOAsset($storedPath),
         ]);
     }
 }
