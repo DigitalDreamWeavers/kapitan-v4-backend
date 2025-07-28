@@ -24,7 +24,7 @@ class UpdateRequest extends FormRequest
     {
         return [
             'address' => ['nullable', 'string', 'max:255'],
-            'contact_no' => ['nullable', 'string', 'max:15'],
+            'contact_no' => ['nullable', 'string'],
             'tagline' => ['nullable', 'string', 'max:255'],
             'barangay_logo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'city_logo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
