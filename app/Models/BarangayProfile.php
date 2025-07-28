@@ -155,6 +155,16 @@ class BarangayProfile extends Model
         return $this->hasMany(BarangayEvent::class, 'barangay_profile_id');
     }
 
+    public function personnels()
+    {
+        return $this->hasMany(BarangayPersonnel::class, 'barangay_profile_id');
+    }
+
+    public function positions()
+    {
+        return $this->hasMany(BarangayPosition::class, 'barangay_profile_id');
+    }
+
     public function publicDocuments()
     {
         return $this->hasMany(File::class, 'barangay_profile_id')

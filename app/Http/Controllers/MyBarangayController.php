@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BarangayPosition;
-use App\Models\CaseType;
-use App\Models\Role;
+use App\Http\Resources\BarangayEvent\ListResource;
 use Exception;
 use Carbon\Carbon;
 use App\FileStorage;
+use App\Models\Role;
 use App\PrimeXDrive;
+use App\Models\CaseType;
 use App\Models\DocumentType;
 use Illuminate\Http\Request;
+use App\Models\BarangayEvent;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Models\BarangayPosition;
 use App\Models\BarangayCaseMember;
 use Illuminate\Support\Facades\DB;
 use App\Models\BarangayCaseOfficer;
@@ -266,5 +268,15 @@ class MyBarangayController extends Controller
         }
 
         return response()->json($positions);
+    }
+
+    public function upcomingEvents()
+    {
+        $events = BarangayEvent::query();
+
+        $events->whereDate('start_date', '>=', Carbon::today())
+            ->orderBy('start_date', 'asc')->limit(5);
+
+        return ListResource::collection($events->get());
     }
 }

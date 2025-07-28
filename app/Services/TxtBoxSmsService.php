@@ -19,7 +19,7 @@ class TxtBoxSmsService
             throw new \Exception("SMS config for sender '{$sender}' not found.");
         }
 
-        $barangay = BarangayProfile::select('sms_credits')->where('barangay_id', $barangayId)->first();
+        $barangay = BarangayProfile::select('id', 'sms_credits')->where('barangay_id', $barangayId)->first();
 
         if (!$barangay) {
             throw new \Exception("Barangay profile not found.");

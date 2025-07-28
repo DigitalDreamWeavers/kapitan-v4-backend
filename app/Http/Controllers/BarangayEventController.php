@@ -45,17 +45,7 @@ class BarangayEventController extends Controller
             });
         }
 
-        return ListResource::collection($events->get());
-    }
-
-    public function upcomingEvents()
-    {
-        $events = BarangayEvent::query();
-
-        $events->whereDate('start_date', '>=', Carbon::today())
-            ->orderBy('start_date', 'asc')->limit(5);
-
-        return ListResource::collection($events->get());
+        return ListResource::collection(resource: $events->get());
     }
 
     public function store(StoreRequest $request)

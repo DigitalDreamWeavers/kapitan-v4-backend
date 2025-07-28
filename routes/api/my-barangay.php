@@ -16,4 +16,5 @@ Route::prefix('my-barangay')->group(function () {
     Route::post('/update-profile', [MyBarangayController::class, 'updateProfile']);
     Route::get('/roles', [MyBarangayController::class, 'getRoles'])->middleware('hasPermission:manage barangay user accounts');
     Route::get('/positions', [MyBarangayController::class, 'positions']);
+    Route::get('/upcoming-events', [MyBarangayController::class, 'upcomingEvents']);
 });
