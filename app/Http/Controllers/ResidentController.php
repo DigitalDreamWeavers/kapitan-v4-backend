@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\Resident\ArchiveListResource;
 use App\Http\Resources\Resident\GeneratedDocsResource;
 use App\Http\Resources\Resident\ReportResource;
 use Exception;
@@ -62,6 +63,70 @@ class ResidentController extends Controller
         return ListResource::collection($query->paginate(10));
     }
 
+    public function archives(Request $request)
+    {
+        $query = Resident::query()
+            ->onlyTrashed()
+            ->when($request->filled('firstName'), function ($query) use ($request) {
+                $query->where('first_name', 'like', '%' . $request->firstName . '%');
+            })
+            ->when($request->filled('middleName'), function ($query) use ($request) {
+                $query->where('middle_name', 'like', '%' . $request->middleName . '%');
+            })
+            ->when($request->filled('lastName'), function ($query) use ($request) {
+                $query->where('last_name', 'like', '%' . $request->lastName . '%');
+            })
+            ->when($request->filled('gender'), function ($query) use ($request) {
+                $query->where('gender', $request->gender);
+            })
+            ->when($request->filled('isHousehold'), function ($query) use ($request) {
+                $query->whereHas('information', function ($q) use ($request) {
+                    $q->where('is_household', $request->isHousehold);
+                });
+            })
+            ->when($request->filled('startDate') && $request->filled('endDate'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->startDate . ' 00:00:00',
+                    $request->endDate . ' 23:59:59'
+                ]);
+            })
+            ->with(['barangay', 'city', 'province'])
+            ->orderBy('updated_at', 'desc');
+
+        return ArchiveListResource::collection($query->paginate(10));
+    }
+
+    public function restore($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $resident = Resident::onlyTrashed()->find($id);
+
+            if (!$resident) {
+                return response()->json(['message' => 'Resident not found'], 404);
+            }
+
+            $resident->restore();
+
+            // Restore related soft-deleted information (if it exists)
+            if ($resident->information()->withTrashed()->exists()) {
+                $resident->information()->withTrashed()->first()->restore();
+            }
+
+            DB::commit();
+            return response()->json([
+                'message' => 'Resident restored successfully',
+                'resident' => ListResource::make($resident)
+            ], 200);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to restore resident',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function report(Request $request)
     {
         $query = Resident::query()
@@ -76,7 +141,7 @@ class ResidentController extends Controller
             })
             ->when($request->filled('is_household'), function ($query) use ($request) {
                 $query->whereHas('information', function ($q) use ($request) {
-                    $q->where('is_household', $request->is_household === 'true' ? 1 : 0 );
+                    $q->where('is_household', $request->is_household === 'true' ? 1 : 0);
                 });
             })
             ->when($request->filled('civil_status'), function ($query) use ($request) {

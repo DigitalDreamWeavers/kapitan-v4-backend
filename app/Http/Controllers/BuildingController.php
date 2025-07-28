@@ -44,6 +44,44 @@ class BuildingController extends Controller
         return ListResource::collection($query->paginate(10));
     }
 
+    public function archives(Request $request)
+    {
+        $query = Building::query()
+            ->onlyTrashed()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('owner_name', 'like', '%' . $request->search . '%')
+                    ->orWhere('address', 'like', '%' . $request->search . '%');
+            })
+            ->when($request->filled('startDate') && $request->filled('endDate'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->startDate . ' 00:00:00',
+                    $request->endDate . ' 23:59:59'
+                ]);
+            })
+            ->orderBy('updated_at', 'desc');
+
+        return ListResource::collection($query->paginate(10));
+    }
+
+    public function restore($tenant, $id)
+    {
+        DB::beginTransaction();
+        try {
+            $building = Building::onlyTrashed()->find($id);
+
+            if (!$building) {
+                return response()->json(['message' => 'Building not found'], 404);
+            }
+            $building->restore();
+
+            DB::commit();
+            return response()->json(['message' => 'Building restored successfully'], 200);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'Error restoring building: ' . $e->getMessage()], 500);
+        }
+    }
+
     public function store(StoreRequest $request)
     {
         DB::beginTransaction();

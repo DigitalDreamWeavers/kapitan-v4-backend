@@ -24,7 +24,7 @@
                       text-overflow: ellipsis;
                       width: 100%;
                   ">
-                      {{ strtoupper($official->name) }}
+                      {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
                   </p>
 
                   @if($official->show_certificate_position)
