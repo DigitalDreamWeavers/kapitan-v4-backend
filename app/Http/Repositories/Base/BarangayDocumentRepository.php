@@ -145,8 +145,6 @@ class BarangayDocumentRepository
 
         $qrBase64 = base64_encode($qr->build()->getString());
 
-        $footerHtml = view("documents.tambo.footer")->render();
-
         $pdf = \PDF::loadView(
             "documents.{$file}.index",
             [
@@ -157,9 +155,7 @@ class BarangayDocumentRepository
             ->setOption('margin-bottom', '0mm')
             ->setOption('margin-top', '0mm')
             ->setOption('margin-right', '0mm')
-            ->setOption('margin-left', '0mm')
-            ->setOption('footer-html', $footerHtml)
-            ->setOption('footer-spacing', 3); //;
+            ->setOption('margin-left', '0mm');
 
         $pdfOutput = $pdf->output();
 
