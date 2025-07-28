@@ -17,11 +17,23 @@ class BarangayPersonnel extends Model
         'email',
         'contact_no',
         'address',
+        'place_of_birth',
+        'date_of_birth',
+        'gender',
         'photo',
         'is_active',
         'created_by',
         'updated_by',
         'deleted_by',
+    ];
+
+    public $genders = [
+        1 => 'MALE',
+        2 => 'FEMALE'
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function profile()
@@ -40,9 +52,16 @@ class BarangayPersonnel extends Model
             'id' => $this->id,
             'name' => $this->name,
             'position' => $this->position_id ? $this->position : null,
-            'contact_number' => $this->contact_number,
+            'place_of_birth' => $this->place_of_birth,
+            'date_of_birth' => $this->date_of_birth,
+            'gender' => $this->gender ? [
+                'id' => $this->gender,
+                'name' => $this->genders[$this->gender]
+            ] : null,
+            'contact_no' => $this->contact_no,
+            'address' => $this->address,
             'email' => $this->email,
-            'photo' => $this->photo,
+            'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'is_active' => $this->is_active,
         ];
     }

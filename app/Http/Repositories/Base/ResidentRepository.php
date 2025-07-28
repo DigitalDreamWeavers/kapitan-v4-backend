@@ -287,6 +287,13 @@ class ResidentRepository
     public function basicInfo($id)
     {
         $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
         $residentInformationModel = new ResidentInformation();
 
         return response()->json([
@@ -314,6 +321,13 @@ class ResidentRepository
     public function personalInfo($id)
     {
         $resident = Resident::find($id);
+
+        if (!$resident) {
+            return response()->json([
+                'message' => 'Resident not found'
+            ], 404);
+        }
+
         $residentInformationModel = new ResidentInformation();
 
         return response()->json([

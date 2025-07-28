@@ -18,7 +18,7 @@ class ListResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'position' => $this->position ? $this->position->name : null,
-            'contact_number' => $this->contact_no,
+            'contact_no' => $this->contact_no,
             'email' => $this->email,
             'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'is_active' => $this->is_active,

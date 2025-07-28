@@ -6,6 +6,7 @@ use App\FileStorage;
 use App\Http\Repositories\Base\BarangayPersonnelRepository;
 use App\Http\Requests\BarangayPersonnel\StoreRequest;
 use App\Http\Requests\BarangayPersonnel\UpdateRequest;
+use App\Http\Resources\BarangayPersonnel\ListResource;
 use App\PrimeXDrive;
 use DB;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ class BarangayPersonnelController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
-        return response()->json($personnels);
+        return ListResource::collection($personnels);
     }
 
     public function store(StoreRequest $request)
@@ -49,7 +50,7 @@ class BarangayPersonnelController extends Controller
         }
     }
 
-    public function show($id)
+    public function show($tenant, $id)
     {
         $personnel = tenant()->personnels()->find($id);
 

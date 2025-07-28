@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\BarangayPersonnel;
 
+use App\Rules\ValidPhoneNumber;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Factory as ValidationFactory;
 
@@ -34,6 +35,19 @@ class StoreRequest extends FormRequest
 
             return true;
         });
+
+        $validationFactory->extend('existing_position', function ($attribute, $value, $parameters, $validator) {
+            $data = $validator->getData();
+
+            $barangay = tenant();
+
+            $exists = $barangay->positions()->where('id', $data['position'])->exists();
+
+            if (!$exists)
+                return false;
+
+            return true;
+        });
     }
 
     /**
@@ -45,10 +59,13 @@ class StoreRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255', 'unique_name'],
-            'position' => ['required', 'exists:barangay_positions,id'],
-            'contact_no' => ['nullable', 'string', 'max:20'],
+            'position' => ['required', 'existing_position'],
+            'contact_no' => ['required', 'string', 'max:20', new ValidPhoneNumber],
             'email' => ['nullable', 'email', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
+            'date_of_birth' => ['required', 'date'],
+            'place_of_birth' => ['nullable', 'string', 'max:255'],
+            'gender' => ['required', 'in:1,2'],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
         ];
     }
@@ -62,6 +79,8 @@ class StoreRequest extends FormRequest
             'email.email' => 'The email must be a valid email address.',
             'address.required' => 'The address field is required.',
             'photo.image' => 'The photo must be an image.',
+            'position.existing_position' => 'The selected position does not exist.',
+            'name.unique_name' => 'The name has already been taken.',
         ];
     }
 }
