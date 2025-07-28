@@ -26,6 +26,18 @@
   .ap-content-body strong {
     font-weight: bold;
   }
+  body {
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+  .footer {
+        border-top: 1px solid #000;
+        padding-top: 5px;
+    }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
@@ -139,15 +151,11 @@
             </tbody>
         </table>
 
-        @if($view->footer)
-            @include("documents.{$view->footer}", [
-                'barangay' => $barangay,
-            ])
-        @else
-            @include('documents.tambo.footer', [
-                'barangay' => $barangay,
-            ])
-        @endif
+        <div class="footer">
+            <strong>Barangay Hall, Tambo, City of Parañaque, Philippines</strong><br>
+            <strong>Seaside Coastal: Tel. Nos. 825-30503 • 8733-7943 • Hotline (0977) 7232933 / (0960) 2547401</strong>
+            <p style="margin-top: 5px;">&copy; 2025 Barangay Tambo. All rights reserved.</p>
+        </div>
 
     </div>
 </body>
