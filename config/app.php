@@ -126,6 +126,6 @@ return [
     //DO asset
 
     'do_enpoint' => env('DO_ENDPOINT'),
-    'doc_verification_url' => env('DOC_VERIFICATION_URL')
-
+    'doc_verification_url' => env('DOC_VERIFICATION_URL'),
+    'do_cdn' => env('DO_CDN', false),
 ];

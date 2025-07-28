@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\Resident\GeneratedDocsResource;
+use App\Http\Resources\Resident\ReportResource;
 use Exception;
 use App\FileStorage;
 use App\PrimeXDrive;
@@ -59,6 +60,40 @@ class ResidentController extends Controller
             ->orderBy('updated_at', 'desc');
 
         return ListResource::collection($query->paginate(10));
+    }
+
+    public function report(Request $request)
+    {
+        $query = Resident::query()
+            ->when($request->filled('purok'), function ($query) use ($request) {
+                $query->where('barangay_purok_id', $request->purok);
+            })
+            ->when($request->filled('street'), function ($query) use ($request) {
+                $query->where('barangay_street_id', $request->street);
+            })
+            ->when($request->filled('gender'), function ($query) use ($request) {
+                $query->where('gender', $request->gender);
+            })
+            ->when($request->filled('is_household'), function ($query) use ($request) {
+                $query->whereHas('information', function ($q) use ($request) {
+                    $q->where('is_household', $request->is_household === 'true' ? 1 : 0 );
+                });
+            })
+            ->when($request->filled('civil_status'), function ($query) use ($request) {
+                $query->whereHas('information', function ($q) use ($request) {
+                    $q->where('civil_status', $request->civil_status);
+                });
+            })
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->with(['barangay', 'city', 'province'])
+            ->orderBy('updated_at', 'desc');
+
+        return ReportResource::collection($query->paginate(10));
     }
 
     public function store(StoreRequest $request)
