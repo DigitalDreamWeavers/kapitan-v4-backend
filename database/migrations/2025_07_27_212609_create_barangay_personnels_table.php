@@ -35,9 +35,6 @@ return new class extends Migration {
             $table->dropColumn('enabled');
             // Drop the unique index first
             $table->dropUnique(['name']); // or dropIndex('barangay_positions_name_unique') if needed
-
-            // Modify the column
-            $table->string('name')->change();
         });
     }
 
