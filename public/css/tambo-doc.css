@@ -1323,6 +1323,27 @@
     Component: Paper
    ================================================== */
 
+.ap-footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10pt;
+    padding: 5px 10px;
+    border-top: 1px solid #000;
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin-bottom: 80px; /* Leave space for footer */
+}
+
+.ap-paper {
+    page-break-inside: avoid;
+}
+
 .ap-paper-landscape {
     position: relative;
     box-sizing: border-box;
