@@ -145,7 +145,7 @@ class BarangayDocumentRepository
 
         $qrBase64 = base64_encode($qr->build()->getString());
 
-        $footerHtml = view("documents.{$file}.footer")->render();
+        $footerHtml = view("documents.tambo.footer")->render();
 
         $pdf = \PDF::loadView(
             "documents.{$file}.index",
