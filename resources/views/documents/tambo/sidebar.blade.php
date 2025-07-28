@@ -1,6 +1,7 @@
 <div style="background: <?php echo property_exists($view, 'sidebar_background_color') ? $view->sidebar_background_color : ''?>
   padding: 5px 5px;
-  text-align: start;">
+  text-align: start;
+  border: 1px solid black;">
     @php
         $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
     @endphp
