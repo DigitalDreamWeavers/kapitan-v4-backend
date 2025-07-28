@@ -12,7 +12,9 @@ Route::group(['prefix' => 'establishments', 'middleware' => 'hasPermission:manag
     Route::get('/{id}/documents', [EstablishmentController::class, 'documents']);
     Route::get('/{id}/attachments', [EstablishmentController::class, 'attachments']);
     Route::get('/generated-docs', [EstablishmentController::class, 'generatedDocs']);
-    
+    Route::get('/archives', [EstablishmentController::class, 'archives']);
+    Route::get('/archives/{id}', [EstablishmentController::class, 'restore']);
+
     Route::get('/', [EstablishmentController::class, 'index']);
     Route::get('/{id}', [EstablishmentController::class, 'show']);
     Route::post('/', [EstablishmentController::class, 'store']);

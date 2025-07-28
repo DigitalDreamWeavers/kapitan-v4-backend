@@ -14,18 +14,18 @@
                 $initials = collect(explode(' ', $officialName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
               @endphp
 
-            @if($official->show_certificate)
-                <div class="ap-list-item" style="padding: 5px 8px;">
-                    <p class="ap-list-item-title item-first" style="
-                              font-weight: bolder;
-                              margin-bottom: 0;
-                              white-space: nowrap;
-                              overflow: hidden;
-                              text-overflow: ellipsis;
-                              width: 100%;
-                          ">
-                        {{ strtoupper($official->name) }}
-                    </p>
+          @if($official->show_certificate)
+              <div class="ap-list-item" style="padding: 5px 8px;">
+                  <p class="ap-list-item-title item-first" style="
+                      font-weight: bolder;
+                      margin-bottom: 0;
+                      white-space: nowrap;
+                      overflow: hidden;
+                      text-overflow: ellipsis;
+                      width: 100%;
+                  ">
+                      {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                  </p>
 
                     @if($official->show_certificate_position)
                         <small class="ap-list-item-subtitle" style="
