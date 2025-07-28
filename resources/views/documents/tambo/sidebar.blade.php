@@ -22,10 +22,10 @@
 
                 <div class="ap-list-item">
                     <p class="ap-list-item-title item-first" style="font-weight: bolder; margin-bottom: 0;">
-                        {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                        {{ strtoupper($official->name) }}
                     </p>
                     @if($official->show_certificate_position)
-                        <small class="ap-list-item-subtitle" style="font-size: medium; margin-top: 0;">
+                        <small class="ap-list-item-subtitle" style="margin-top: 0;">
                             {{ $official->position->name }}
                         </small>
                     @endif
