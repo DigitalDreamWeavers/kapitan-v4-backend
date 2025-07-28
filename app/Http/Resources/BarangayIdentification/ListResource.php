@@ -18,7 +18,7 @@ class ListResource extends JsonResource
             'id' => $this->id,
             'created_by' => $this->createdBy->profile->fullName(),
             'created_at' => $this->created_at->diffForHumans(),
-            'constituent' => $this->constituent->fullName(),
+            'constituent' => $this->constituent ? $this->constituent->fullName() : 'Not Found',
         ];
     }
 }

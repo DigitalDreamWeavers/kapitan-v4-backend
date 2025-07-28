@@ -18,7 +18,7 @@ class GeneratedDocsResource extends JsonResource
         return [
             'id' => $this->id,
             'code' => $this->code,
-            'constituent' => $this->constituent->fullName(),
+            'constituent' => $this->constituent ? $this->constituent->fullName() : 'Not Found',
             'valid_until' => isset($this->content['expiration_date'])
                 ? Carbon::parse($this->content['expiration_date'])->format('F j, Y')
                 : null,
