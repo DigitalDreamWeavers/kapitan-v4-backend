@@ -19,7 +19,7 @@
         <p style="font-size: 13px; margin: 0; font-weight: 500;">Office of Tambo Barangay Council</p>
     </div>
 
-    Border Divider
+    <!-- Border Divider -->
     <div class="ap-header-border" style="margin-top: 1rem;">
         @if($template->header_border)
             <img src="{{ getDOAsset($template->header_border) }}" alt="Header Border" style="width: 100%;" />
