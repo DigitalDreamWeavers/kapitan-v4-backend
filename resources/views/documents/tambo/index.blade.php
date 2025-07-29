@@ -20,7 +20,7 @@
         right: 10%;
         transform: translateX(-50%);
         width: 500px; /* reduce size to prevent overflow */
-        opacity: 0.15;
+        opacity: 0.70;
         filter: alpha(opacity=15); /* For IE8 and below */
         pointer-events: none;
     }
