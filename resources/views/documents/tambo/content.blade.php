@@ -1,8 +1,10 @@
 <div class="ap-content-content">
     <div class="ap-content-watermark">
-      
+        @if($barangay->barangay_logo)
+            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
+        @else
             <img src="{{ asset('assets/app_icon.png') }}">
-       
+        @endif
     </div>
 
     <!-- <p class="ap-content-title">
@@ -688,7 +690,7 @@
                                 </td>
                             </tr>
                             @endif
-
+                            
                             @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
                                 <tr>
                                     <td width="40%">
