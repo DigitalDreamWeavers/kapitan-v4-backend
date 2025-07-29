@@ -1,8 +1,10 @@
 <div class="ap-content">
 
-    <div class="ap-content-watermark">
+    <div class="ap-content-watermark" style="position: relative; width: 100%;">
         @if ($barangay->barangay_logo)
-            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
+            <div style="position: absolute; top: 125px; left: 7.5%; width: 675px; height: 675px; z-index: 0;">
+                <img src="{{ getDOAsset($barangay->barangay_logo, 'blank') }}" style="width: 100%; height: 100%; opacity: 0.25;" />
+            </div>
         @endif
     </div>
 
