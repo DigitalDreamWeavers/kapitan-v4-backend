@@ -13,6 +13,10 @@
     .ap-content-body {
         font-size: 0.85em;
     }
+    
+    .ap-content-content {
+        font-size: 0.50em;
+    }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
