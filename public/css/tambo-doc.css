@@ -1611,12 +1611,12 @@
 .ap-content-content .ap-content-watermark img {
   position: absolute;
   opacity: 0.25;
-  /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
-  filter: alpha(opacity=25);
-  /* for <= IE 8 */
+  filter: alpha(opacity=25); /* for <= IE 8 */
   width: 675px;
   height: 675px;
   top: 125px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .ap-content-content .ap-content-watermark-large {
