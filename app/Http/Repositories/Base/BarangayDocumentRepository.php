@@ -152,8 +152,8 @@ class BarangayDocumentRepository
                 'qrBase64' => $qrBase64
             ]
         )
-            ->setPaper('legal')
-            ->setOption('zoom', 0.9)
+            ->setPaper('A4')
+            ->setOption('zoom', 0.7)
             ->setOption('margin-bottom', '0mm')
             ->setOption('margin-top', '0mm')
             ->setOption('margin-right', '0mm')
