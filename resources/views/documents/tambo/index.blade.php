@@ -15,15 +15,15 @@
   }
 
   .ap-content-watermark {
-        position: absolute;
-        top: 50px; /* adjust as needed */
-        right: 10%;
-        transform: translateX(-50%);
-        width: 500px; /* reduce size to prevent overflow */
-        opacity: 0.70;
-        filter: alpha(opacity=15); /* For IE8 and below */
-        pointer-events: none;
-    }
+  position: absolute;
+  top: 50px;
+  right: 10%;
+  transform: translateX(-50%);
+  width: 500px;
+  opacity: 0.15; /* lower to avoid gray appearance in PDF */
+  pointer-events: none;
+  z-index: 0; /* ensure it's behind text */
+}
 
   .ap-content-watermark img {
     width: 100%;
