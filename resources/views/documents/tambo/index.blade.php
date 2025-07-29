@@ -13,9 +13,15 @@
     .ap-content-body {
         text-align: justify;
         font-size: 12pt;
-        line-height: 1.6;
+        line-height: 1;
         word-break: break-word;
         overflow-wrap: break-word;
+    }
+
+    .no-page-break {
+        page-break-inside: avoid;
+        page-break-before: avoid;
+        page-break-after: avoid;
     }
 </style>
 <body>

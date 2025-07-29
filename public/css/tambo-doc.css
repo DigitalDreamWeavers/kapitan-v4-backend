@@ -1307,7 +1307,7 @@
   max-width: 400px;
   height: 66px;
   margin: 0 auto;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -1442,7 +1442,7 @@
 }
 
 .ap-header .ap-header-table .ap-header-republic {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 6px;
   letter-spacing: 2px;
   font-weight: bold;
@@ -1450,21 +1450,21 @@
 }
 
 .ap-header .ap-header-table .ap-header-city {
-  font-size: 17px;
+  font-size: 20px;
   line-height: 4px;
   letter-spacing: 2px;
   font-weight: bold;
 }
 
 .ap-header .ap-header-table .ap-header-barangay {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: bold;
   line-height: 4px;
   letter-spacing: 2px;
 }
 
 .ap-header .ap-header-table .ap-header-office {
-  font-size: 23px;
+  font-size: 26px;
   line-height: 6px;
   letter-spacing: 2px;
   font-weight: 800;
@@ -1489,13 +1489,13 @@
 .ap-sidebar-officials .ap-sidebar-title {
   margin: 0%;
   font-weight: bold;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .ap-sidebar-officials .ap-sidebar-subtitle {
   font-weight: bold;
   margin: 0%;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .ap-sidebar-officials .ap-sidebar-list {
@@ -1526,22 +1526,22 @@
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-item .ap-list-item-title {
   font-weight: bolder;
-  font-size: 13px;
+  font-size: 16px;
   margin-bottom: -5px;
 }
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-item .item-first {
-  font-size: 15px;
+  font-size: 18px;
   margin-top: 0px;
 }
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-item .ap-list-item-subtitle {
   font-weight: 600;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-item .ap-list-item-label {
-  font-size: 8px;
+  font-size: 11px;
   margin: 0%;
   line-height: 10px;
 }
@@ -1574,7 +1574,7 @@
 }
 
 .ap-sidebar-document .ap-label {
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .ap-sidebar-document .ap-text {
@@ -1582,7 +1582,7 @@
 }
 
 .ap-sidebar-document .ap-text small {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: bold;
 }
 
@@ -1642,41 +1642,41 @@
 
 .ap-content-content .ap-content-title {
   margin: 0%;
-  font-size: 29px;
+  font-size: 32px;
   font-weight: bold;
   text-align: center;
 }
 
 .ap-content-content .ap-content-salutation {
-  font-size: 25px;
+  font-size: 28px;
   font-weight: bold;
   margin-top: 50px;
   margin-bottom: 5px;
 }
 
 .ap-content-content .ap-content-body p {
-  font-size: 17px;
+  font-size: 20px;
   text-indent: 50px;
   text-align: justify;
   margin-top: 12px;
 }
 
 .ap-content-content .ap-content-body h1 {
-  font-size: 39px;
+  font-size: 42px;
   font-weight: 500;
   margin-top: 12px;
   margin-bottom: 12px;
 }
 
 .ap-content-content .ap-content-body h2 {
-  font-size: 31px;
+  font-size: 34px;
   font-weight: 500;
   margin-top: 12px;
   margin-bottom: 12px;
 }
 
 .ap-content-content .ap-content-body h3 {
-  font-size: 25.72px;
+  font-size: 28.72px;
   font-weight: 500;
   margin-top: 12px;
   margin-top: 12px;
@@ -1684,21 +1684,21 @@
 }
 
 .ap-content-content .ap-content-body h4 {
-  font-size: 23px;
+  font-size: 26px;
   font-weight: 500;
   margin-top: 12px;
   margin-bottom: 12px;
 }
 
 .ap-content-content .ap-content-body h5 {
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 500;
   margin-top: 8px;
   margin-bottom: 8px;
 }
 
 .ap-content-content .ap-content-body h6 {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 500;
   margin-top: 8px;
   margin-bottom: 8px;
@@ -1710,7 +1710,7 @@
 
 .ap-content-content .ap-content-details p {
   margin-top: 5px;
-  font-size: 21px;
+  font-size: 24px;
   text-indent: 50px;
   font-weight: bold;
 }
@@ -1813,7 +1813,7 @@
 }
 
 .ap-content-content .ap-content-details-signature .ap-label {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .ap-content-content .ap-content-details-signature .ap-text {
@@ -1821,7 +1821,7 @@
 }
 
 .ap-content-content .ap-content-details-signature .ap-text small {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: bold;
 }
 
@@ -1868,7 +1868,7 @@
 }
 
 .ap-content-content .ap-content-document .ap-label {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .ap-content-content .ap-content-document .ap-text {
@@ -1876,7 +1876,7 @@
 }
 
 .ap-content-content .ap-content-document .ap-text small {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: bold;
 }
 
@@ -1897,7 +1897,7 @@
 }
 
 .ap-content-content .ap-content-tagline p {
-  font-size: 19px;
+  font-size: 22px;
   font-style: italic;
   text-align: center;
 }
@@ -1945,7 +1945,7 @@
   text-align: left;
   vertical-align: bottom;
   /* 1 */
-  font-size: 13px;
+  font-size: 16px;
   font-weight: bold;
   color: #111;
 }
