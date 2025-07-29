@@ -4,7 +4,7 @@ use App\Http\Controllers\DashboardController;
 
 Route::group(
     [
-        
+        'prefix' => 'dashboard',
     ],
     function () {
         Route::get('/statistics', [DashboardController::class, 'statistics']);
