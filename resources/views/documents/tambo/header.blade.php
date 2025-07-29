@@ -22,9 +22,9 @@
     <!-- Border Divider -->
     <div class="ap-header-border" style="margin-top: 1rem;">
         @if($template->header_border)
-            <img src="{{ getDOAsset($template->header_border) }}" alt="Header Border" style="width: 100%;" />
+            <img src="{{ getDOAsset($template->header_border) }}" alt="Header Border" style="width: 100%; height: 60px;" />
         @else
-            <img src="{{ asset('assets/images/default-border.png') }}" alt="Default Border" style="width: 100%;" />
+            <img src="{{ asset('assets/images/default-border.png') }}" alt="Default Border" style="width: 100%; height: 60px;" />
         @endif
     </div>
 </div>
