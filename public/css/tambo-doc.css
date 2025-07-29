@@ -1614,8 +1614,8 @@
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
   /* for <= IE 8 */
-  width: 675px;
-  height: 675px;
+  width: 400px;
+  height: 400px;
   top: 125px;
 }
 
