@@ -5,10 +5,10 @@
   border: 1px solid black;
 ">
 
-    <p class="ap-sidebar-title">
+    <p class="ap-sidebar-title" style="font-weight: bold;">
         BARANGAY OFFICIALS
     </p>
-    <p class="ap-sidebar-subtitle">
+    <p class="ap-sidebar-subtitle" style="font-weight: bold;">
         2023 - 2026
     </p>
     @php
