@@ -153,7 +153,7 @@ class BarangayDocumentRepository
             ]
         )
             ->setPaper('A4')
-            ->setOption('zoom', 0.8)
+            ->setOption('zoom', 0.9)
             ->setOption('margin-bottom', '0mm')
             ->setOption('margin-top', '0mm')
             ->setOption('margin-right', '0mm')
