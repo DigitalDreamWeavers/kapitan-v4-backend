@@ -1,8 +1,16 @@
-<div style="background: {{ property_exists($view, 'sidebar_background_color') ? $view->sidebar_background_color : '' }};
+<div style="
+  background: linear-gradient(135deg, white 0%, blue 50%, red 100%);
   padding: 5px;
-  text-align: start;
-  border: 1px solid black;">
+  text-align: center;
+  border: 1px solid black;
+">
 
+    <p class="ap-sidebar-title">
+        BARANGAY OFFICIALS
+    </p>
+    <p class="ap-sidebar-subtitle">
+        2023 - 2026
+    </p>
     @php
         $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
       @endphp

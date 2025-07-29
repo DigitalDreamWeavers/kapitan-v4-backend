@@ -1,13 +1,13 @@
 <div class="ap-content-content">
-    <!-- <div class="ap-content-watermark">
+    <div class="ap-content-watermark">
         @if($barangay->barangay_logo)
             <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @else
             <img src="{{ asset('assets/app_icon.png') }}">
         @endif
-    </div> -->
+    </div>
 
-    {{-- <p class="ap-content-title">
+    <!-- <p class="ap-content-title">
         @if(property_exists($content, 'title') && $content->title)
             {{strtoupper($content->title)}}
         @endif
@@ -17,7 +17,7 @@
         @if(property_exists($content, 'salutation') && $content->salutation)
             {{$content->salutation}}
         @endif
-    </p> --}}
+    </p>  -->
 
     <div class="ap-content-body">
         @php

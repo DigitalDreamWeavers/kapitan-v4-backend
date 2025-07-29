@@ -2,21 +2,21 @@
     <!-- Logos Row (No Gaps Between) -->
     <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">
         <img src="{{ asset('assets/images/tambo/brgy_logo.jpg') }}" alt="Barangay Logo"
-            style="width: 100px; height: 100px; object-fit: contain;" />
+            style="width: 150px; height: 150px; object-fit: contain;" />
 
         <img src="{{ asset('assets/images/tambo/bagong_pilipinas.png') }}" alt="Center Logo"
-            style="width: 100px; height: 100px; object-fit: contain;" />
+            style="width: 150px; height: 150px; object-fit: contain;" />
 
         <img src="{{ asset('assets/images/tambo/city_logo.jpg') }}" alt="City Logo"
-            style="width: 100px; height: 100px; object-fit: contain;" />
+            style="width: 150px; height: 150px; object-fit: contain;" />
     </div>
 
     <!-- Header Text -->
     <div style="margin-top: 0.5rem;">
-        <p style="font-size: 12px; margin: 0; font-weight: 500;">REPUBLIC OF THE PHILIPPINES</p>
-        <p style="font-size: 14px; margin: 0; font-weight: bold;">CITY OF PARAÑAQUE</p>
+        <p style="font-size: 13px; margin: 0; font-weight: bold;">REPUBLIC OF THE PHILIPPINES</p>
+        <p style="font-size: 15px; margin: 0; font-weight: bold;">CITY OF PARAÑAQUE</p>
         <p style="font-size: 13px; margin: 0; font-weight: 600;">METRO MANILA</p>
-        <p style="font-size: 13px; margin: 0; font-weight: 500;">Office of Tambo Barangay Council</p>
+        <p style="font-size: 15px; margin: 0; font-weight: bold;">Office of Tambo Barangay Council</p>
     </div>
 
     <!-- Border Divider -->
