@@ -296,6 +296,39 @@ class DashboardController extends Controller
             return response()->json($responses);
         }
 
+        if ($filter === 'street') {
+            $residents = Resident::select('barangay_street_id', DB::raw('count(*) as total'))
+                ->groupBy('barangay_street_id')
+                ->get();
+
+            $responses = [];
+            $naTotal = 0;
+
+            foreach ($residents as $resident) {
+                $street = tenant()->streets()->find($resident->barangay_street_id);
+
+                if (!$street) {
+                    $naTotal += $resident->total;
+                    continue;
+                }
+
+                $responses[] = [
+                    'label' => $street->name,
+                    'count' => $resident->total,
+                ];
+            }
+
+            // Add N/A if any
+            if ($naTotal > 0) {
+                $responses[] = [
+                    'label' => 'N/A',
+                    'count' => $naTotal,
+                ];
+            }
+
+            return response()->json($responses);
+        }
+
         if ($filter === 'residentType') {
             $residents = ResidentInformation::select('resident_type', \DB::raw('count(*) as total'))
                 ->groupBy('resident_type')
