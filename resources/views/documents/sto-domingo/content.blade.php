@@ -484,7 +484,7 @@
                         <table class="ap-content-table" width="100%">
                             @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
                             <tr>
-                                <td width="40%">
+                                <td width="45%">
                                     <small class="ap-label">
                                         BARANGAY ID:
                                     </small>
@@ -501,26 +501,9 @@
                             </tr>
                             @endif
                 
-                            @if(property_exists($options, 'with_control_no') && $options->with_control_no)
-                            <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
-                                        DOCUMENT NO:
-                                    </small>
-                                </td>
-                                <td width="60%">
-                                    <div class="ap-text">
-                                        <small>
-                                            {{$document->code}}
-                                        </small>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endif
-                
                             @if(property_exists($options, 'with_or_no') && $options->with_or_no)
                             <tr>
-                                <td width="40%">
+                                <td width="45%">
                                     <small class="ap-label">
                                         O.R. NO:
                                     </small>
@@ -539,7 +522,7 @@
                 
                             @if(property_exists($options, 'with_or_amount') && $options->with_or_amount)
                             <tr>
-                                <td width="40%">
+                                <td width="45%">
                                     <small class="ap-label">
                                         O.R. AMOUNT:
                                     </small>
@@ -559,7 +542,7 @@
                             @if($document->constituent_type_id == 2)
                                 @if(property_exists($options, 'with_res_cert_no') && $options->with_res_cert_no)
                                 <tr>
-                                    <td width="40%">
+                                    <td width="45%">
                                         <small class="ap-label">
                                             RESIDENT NO:
                                         </small>
@@ -577,9 +560,26 @@
                                 @endif
                             @endif
 
+                            @if(property_exists($options, 'with_control_no') && $options->with_control_no)
+                            <tr>
+                                <td width="45%">
+                                    <small class="ap-label">
+                                        DOCUMENT NO:
+                                    </small>
+                                </td>
+                                <td width="60%">
+                                    <div class="ap-text">
+                                        <small>
+                                            {{$document->code}}
+                                        </small>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
+
                             @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
                                 <tr>
-                                    <td width="40%">
+                                    <td width="45%">
                                         <small class="ap-label">
                                             CTC NO:
                                         </small>
@@ -598,7 +598,7 @@
 
                                 @if(property_exists($options, 'with_ctc_date') && $options->with_ctc_date)
                                 <tr>
-                                    <td width="40%">
+                                    <td width="45%">
                                         <small class="ap-label">
                                             CTC DATE:
                                         </small>
@@ -617,7 +617,7 @@
 
                                 @if(property_exists($options, 'with_ctc_place') && $options->with_ctc_place)
                                 <tr>
-                                    <td width="40%">
+                                    <td width="45%">
                                         <small class="ap-label">
                                             CTC PLACE:
                                         </small>
