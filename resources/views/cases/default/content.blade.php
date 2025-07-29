@@ -1,10 +1,10 @@
 <div class="ap-content">
 
-    <div class="ap-content-watermark">
+    <!-- <div class="ap-content-watermark">
         @if ($barangay->barangay_logo)
             <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @endif
-    </div>
+    </div> -->
 
     @if($options['show_full_case_header'] ?? false)
     <div class="ap-content-heading">
