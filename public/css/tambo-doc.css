@@ -1615,7 +1615,7 @@
   width: 675px;
   height: 675px;
   top: 125px;
-  left: 50%;
+  left: 10000px;
   transform: translateX(-50%);
 }
 
