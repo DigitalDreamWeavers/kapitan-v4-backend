@@ -10,8 +10,12 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
 <style>
-    .ap-content-body .ql-editor {
-        font-size: 0.50em !important;
+    .ap-content-body {
+        text-align: justify;
+        font-size: 12pt;
+        line-height: 1.6;
+        word-break: break-word;
+        overflow-wrap: break-word;
     }
 </style>
 <body>
