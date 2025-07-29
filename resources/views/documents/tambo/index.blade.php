@@ -10,15 +10,35 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
 <style>
+  .ap-content-container {
+    position: relative;
+  }
+
+  .ap-content-watermark {
+    position: absolute;
+    top: 125px;
+    left: 7.5%;
+    width: 675px;
+    height: 675px;
+    opacity: 0.25;
+    filter: alpha(opacity=25);
+    pointer-events: none;
+  }
+
+  .ap-content-watermark img {
+    width: 100%;
+    height: auto;
+  }
+
   .ap-content-body {
+    position: relative;
+    z-index: 1;
     text-align: justify;
     font-family: Arial, sans-serif;
     font-size: 12pt;
     line-height: 1.6;
     word-break: break-word;
     overflow-wrap: break-word;
-    position: relative;
-    z-index: 1;
   }
 
   .ap-content-body p {
@@ -34,31 +54,6 @@
     page-break-before: avoid;
     page-break-after: avoid;
   }
-
-  .ap-content-container {
-    position: relative;
-    z-index: 0;
-}
-
-.ap-content-watermark {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1; /* Push behind all content */
-    pointer-events: none; /* Prevent blocking clicks */
-}
-
-.ap-content-watermark img {
-    opacity: 0.25;
-    filter: alpha(opacity=25); /* For old IE */
-    width: 675px;
-    height: 675px;
-    position: absolute;
-    top: 125px;
-    left: 7.5%;
-}
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
