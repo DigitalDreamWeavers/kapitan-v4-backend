@@ -596,7 +596,7 @@
                     <td width="50%"></td>
                     <td width="50%">
                         <table class="ap-content-table" width="100%">
-                            @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
+                            <!-- @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
                             <tr>
                                 <td width="40%">
                                     <small class="ap-label">
@@ -613,24 +613,7 @@
                                     </div>
                                 </td>
                             </tr>
-                            @endif
-                
-                            @if(property_exists($options, 'with_control_no') && $options->with_control_no)
-                            <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
-                                        DOCUMENT NO:
-                                    </small>
-                                </td>
-                                <td width="60%">
-                                    <div class="ap-text">
-                                        <small>
-                                            {{$document->code}}
-                                        </small>
-                                    </div>
-                                </td>
-                            </tr>
-                            @endif
+                            @endif -->
                 
                             @if(property_exists($options, 'with_or_no') && $options->with_or_no)
                             <tr>
@@ -691,6 +674,23 @@
                                 @endif
                             @endif
 
+                            @if(property_exists($options, 'with_control_no') && $options->with_control_no)
+                            <tr>
+                                <td width="40%">
+                                    <small class="ap-label">
+                                        DOCUMENT NO:
+                                    </small>
+                                </td>
+                                <td width="60%">
+                                    <div class="ap-text">
+                                        <small>
+                                            {{$document->code}}
+                                        </small>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endif
+                            
                             @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
                                 <tr>
                                     <td width="40%">
