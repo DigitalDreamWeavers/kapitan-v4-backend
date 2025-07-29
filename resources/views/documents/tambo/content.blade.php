@@ -19,7 +19,7 @@
         @endif
     </p>  -->
 
-    <div class="ap-content-body" style="color: black; z-index: 10;">
+    <div class="ap-content-body">
         @php
 
             $modifiedContentBody = str_replace(
