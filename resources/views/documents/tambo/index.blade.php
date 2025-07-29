@@ -9,54 +9,6 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
-<style>
-  .ap-content-container {
-    position: relative;
-  }
-
-  .ap-content-watermark {
-  position: absolute;
-  top: 50px;
-  right: 10%;
-  transform: translateX(-50%);
-  width: 500px;
-  opacity: 0.15; /* lower to avoid gray appearance in PDF */
-  pointer-events: none;
-  z-index: 0; /* ensure it's behind text */
-}
-
-  .ap-content-watermark img {
-    width: 100%;
-    height: auto;
-    display: block;
-    }
-
-    .ap-content-body {
-        position: relative;
-        z-index: 1;
-        text-align: justify;
-        font-family: Arial, sans-serif;
-        font-size: 15pt;
-        line-height: 1.6;
-        word-break: break-word;
-        overflow-wrap: break-word;
-        padding: 20px;
-    }
-
-  .ap-content-body p {
-    margin-bottom: 10px;
-  }
-
-  .ap-content-body strong {
-    font-weight: bold;
-  }
-
-  .no-page-break {
-    page-break-inside: avoid;
-    page-break-before: avoid;
-    page-break-after: avoid;
-  }
-</style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
     <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif;">
