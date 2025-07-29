@@ -262,7 +262,10 @@ if (!function_exists('getDOAsset')) {
             $disk = Storage::disk('spaces'); // assumes 's3' is configured for DO Spaces
 
             if ($disk->exists($path)) {
-                return config('app.do_cdn') . '/' . $path; // generates full URL to object
+                $cdn = rtrim(config('app.do_cdn'), '/');
+                $normalizedPath = ltrim($path, '/');
+
+                return $cdn . '/' . $normalizedPath;
             }
         }
 
