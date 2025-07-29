@@ -1605,6 +1605,7 @@
 
 .ap-content-content .ap-content-watermark {
   position: relative;
+  width: 100%;
 }
 
 .ap-content-content .ap-content-watermark img {
@@ -1612,9 +1613,6 @@
   opacity: 0.25;
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
-  /* for <= IE 8 */
-  width: 400px;
-  height: 400px;
   top: 125px;
 }
 
