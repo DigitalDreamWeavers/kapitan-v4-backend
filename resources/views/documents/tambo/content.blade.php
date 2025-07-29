@@ -1,6 +1,10 @@
 <div class="ap-content-content">
     <div class="ap-content-watermark">
+        @if($barangay->barangay_logo)
             <img src="{{ asset('assets/images/tambo/watermark.png') }}">
+        @else
+            <img src="{{ asset('assets/app_icon.png') }}">
+        @endif
     </div>
 
     <!-- <p class="ap-content-title">
