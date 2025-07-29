@@ -14,9 +14,9 @@
     <!-- Header Text -->
     <div style="margin-top: 0.5rem;">
         <p style="font-size: 13px; margin: 0; font-weight: bold;">REPUBLIC OF THE PHILIPPINES</p>
-        <p style="font-size: 19px; margin: 0; font-weight: bold;">CITY OF PARAÑAQUE</p>
+        <p style="font-size: 25px; margin: 0; font-weight: bold;">CITY OF PARAÑAQUE</p>
         <p style="font-size: 13px; margin: 0; font-weight: 600;">METRO MANILA</p>
-        <p style="font-size: 19px; margin: 0; font-weight: bold;">Office of Tambo Barangay Council</p>
+        <p style="font-size: 25px; margin: 0; font-weight: bold;">Office of Tambo Barangay Council</p>
     </div>
 
     <!-- Border Divider -->

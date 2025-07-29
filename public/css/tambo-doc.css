@@ -1616,8 +1616,8 @@
 .ap-content-watermark-large img {
   opacity: 0.1; /* More subtle effect */
   width: auto;
-  max-width: 80%;
-  max-height: 80%;
+  max-width: 60%;
+  max-height: 60%;
   display: block;
   margin: 0 auto;
   filter: grayscale(100%) blur(0.2px); /* Optional softening */
