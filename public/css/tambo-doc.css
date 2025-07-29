@@ -1613,7 +1613,12 @@
   opacity: 0.25;
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
+  /* for <= IE 8 */
+  width: 675px;
+  height: 675px;
   top: 125px;
+  left: 7.5%;
+  right: 0;
 }
 
 .ap-content-content .ap-content-watermark-large {

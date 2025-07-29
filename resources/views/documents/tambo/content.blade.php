@@ -1,13 +1,13 @@
 <div class="ap-content-content">
     <div class="ap-content-watermark">
         @if($barangay->barangay_logo)
-            <img src="{{ asset('assets/images/tambo/watermark.png') }}">
+            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @else
             <img src="{{ asset('assets/app_icon.png') }}">
         @endif
     </div>
 
-    <!-- <p class="ap-content-title">
+    {{-- <p class="ap-content-title">
         @if(property_exists($content, 'title') && $content->title)
             {{strtoupper($content->title)}}
         @endif
@@ -17,7 +17,7 @@
         @if(property_exists($content, 'salutation') && $content->salutation)
             {{$content->salutation}}
         @endif
-    </p>  -->
+    </p> --}}
 
     <div class="ap-content-body">
         @php
@@ -36,13 +36,13 @@
 
             $modifiedContentBody = str_replace(
                 '{{box_checked}}',
-                '<span class="bx bx-checkbox-checked" style="font-size: 20px; line-height: 8px; vertical-align: middle;"></span>',
+                '<span class="bx bx-checkbox-checked" style="font-size: 20px; line-height: 38px; vertical-align: middle;"></span>',
                 $modifiedContentBody
             );
 
             $modifiedContentBody = str_replace(
                 '{{box_unchecked}}',
-                '<span class="bx bx-checkbox" style="font-size: 20x; line-height: 8px; vertical-align: middle;"></span>',
+                '<span class="bx bx-checkbox" style="font-size: 20px; line-height: 38px; vertical-align: middle;"></span>',
                 $modifiedContentBody
             );
 
@@ -56,9 +56,10 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_age}}',
-                    $constituent->age(),
+                    (new \Carbon\Carbon($constituent->date_of_birth))->age,
                     $modifiedContentBody
                 );
+
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
                     strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
@@ -596,7 +597,7 @@
                     <td width="50%"></td>
                     <td width="50%">
                         <table class="ap-content-table" width="100%">
-                            <!-- @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
+                            @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
                             <tr>
                                 <td width="40%">
                                     <small class="ap-label">
@@ -613,7 +614,7 @@
                                     </div>
                                 </td>
                             </tr>
-                            @endif -->
+                            @endif
                 
                             @if(property_exists($options, 'with_or_no') && $options->with_or_no)
                             <tr>
@@ -675,22 +676,22 @@
                             @endif
 
                             @if(property_exists($options, 'with_control_no') && $options->with_control_no)
-                            <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
-                                        DOCUMENT NO:
-                                    </small>
-                                </td>
-                                <td width="60%">
-                                    <div class="ap-text">
-                                        <small>
-                                            {{$document->code}}
+                                <tr>
+                                    <td width="40%">
+                                        <small class="ap-label">
+                                            DOCUMENT NO:
                                         </small>
-                                    </div>
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td width="60%">
+                                        <div class="ap-text">
+                                            <small>
+                                                {{$document->code}}
+                                            </small>
+                                        </div>
+                                    </td>
+                                </tr>
                             @endif
-                            
+
                             @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
                                 <tr>
                                     <td width="40%">
