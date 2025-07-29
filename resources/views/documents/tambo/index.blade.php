@@ -10,9 +10,8 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
 <style>
-    .ap-content-body {
-        transform: scale(0.85);
-        transform-origin: top left;
+    .ap-content-body .ql-editor {
+        font-size: 0.85em !important;
     }
 </style>
 <body>
