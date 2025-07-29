@@ -198,23 +198,22 @@
     padding-right: 20px;
 }
 
-.ap-content .ap-content-watermark {
-    position: relative;
-    width: 100%;
+.ap-content-content .ap-content-watermark {
+  position: relative;
+  width: 100%;
 }
 
-.ap-content .ap-content-watermark img {
-    position: absolute;
-    opacity: 0.25;
-    /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
-    filter: alpha(opacity=25);
-    /* for <= IE 8 */
-    width: 750px;
-    height: 750px;
-    top: 125px;
-    left: 15%;
-    right: 0;
-    z-index: -1;
+.ap-content-content .ap-content-watermark img {
+  position: absolute;
+  opacity: 0.25;
+  /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
+  filter: alpha(opacity=25);
+  /* for <= IE 8 */
+  width: 675px;
+  height: 675px;
+  top: 125px;
+  left: 7.5%;
+  right: 0;
 }
 
 .ap-content .ap-content-heading {
