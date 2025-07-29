@@ -11,11 +11,8 @@
 </head>
 <style>
     .ap-content-body {
-        font-size: 0.85em;
-    }
-    
-    .ap-content-content {
-        font-size: 0.50em;
+        transform: scale(0.85);
+        transform-origin: top left;
     }
 </style>
 <body>
