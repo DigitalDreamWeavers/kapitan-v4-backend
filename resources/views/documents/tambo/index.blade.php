@@ -11,7 +11,7 @@
 </head>
 <style>
     .ap-content-body .ql-editor {
-        font-size: 0.85em !important;
+        font-size: 0.50em !important;
     }
 </style>
 <body>
