@@ -16,30 +16,32 @@
 
   .ap-content-watermark {
     position: absolute;
-    top: 50px;
-    left: 7.5%;
-    width: 675px;
-    height: 675px;
-    opacity: 0.50;
-    filter: alpha(opacity=50);
+    top: 100px; /* adjust as needed */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px; /* reduce size to prevent overflow */
+    opacity: 0.80;
+    filter: alpha(opacity=80);
     pointer-events: none;
-  }
+    }
 
   .ap-content-watermark img {
     width: 100%;
     height: auto;
-  }
+    display: block;
+    }
 
-  .ap-content-body {
-    position: relative;
-    z-index: 1;
-    text-align: justify;
-    font-family: Arial, sans-serif;
-    font-size: 12pt;
-    line-height: 1.6;
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
+ .ap-content-body {
+  position: relative;
+  z-index: 1;
+  text-align: justify;
+  font-family: Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  padding: 20px;
+}
 
   .ap-content-body p {
     margin-bottom: 10px;
