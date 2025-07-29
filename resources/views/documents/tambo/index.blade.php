@@ -16,12 +16,12 @@
 
   .ap-content-watermark {
     position: absolute;
-    top: 125px;
+    top: 50px;
     left: 7.5%;
     width: 675px;
     height: 675px;
-    opacity: 0.25;
-    filter: alpha(opacity=25);
+    opacity: 0.50;
+    filter: alpha(opacity=50);
     pointer-events: none;
   }
 
