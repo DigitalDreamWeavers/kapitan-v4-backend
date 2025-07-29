@@ -145,7 +145,8 @@ class BarangayDocumentRepository
 
         $qrBase64 = base64_encode($qr->build()->getString());
 
-        $bodyHtml = $document->content['body'];
+        $content = parseData($document->content);
+        $bodyHtml = $content['body'];
         $wordCount = str_word_count(strip_tags($bodyHtml));
 
         // Use your provided content as the threshold (~190 words)
