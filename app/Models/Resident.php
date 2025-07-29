@@ -423,7 +423,7 @@ class Resident extends Model
             'age' => $this->age(),
             'contact_no' => $this->contact_no,
             'email' => $this->email,
-            'photo' => $this->photo ? asset('storage/' . $this->photo) : null,
+            'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'information' => $this->information,
             'created_by' => $this->createdBy,
             'updated_by' => $this->updatedBy,
@@ -432,7 +432,6 @@ class Resident extends Model
                 ? $this->updated_at->toDateTimeString()
                 : $this->created_at->toDateTimeString()
         ];
-
 
         return $arr;
     }

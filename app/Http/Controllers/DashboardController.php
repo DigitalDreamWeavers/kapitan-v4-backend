@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\Resident\DashboardResource;
+use App\Models\ResidentInformation;
+use Carbon\Carbon;
 use App\Models\Resident;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Http\Resources\Resident\DashboardResource;
 
 class DashboardController extends Controller
 {
@@ -84,11 +86,6 @@ class DashboardController extends Controller
         return response()->json($statistics);
     }
 
-    public function generatedDocuments(Request $request)
-    {
-
-    }
-
     public function server()
     {
         return [
@@ -141,7 +138,10 @@ class DashboardController extends Controller
             'barangay_templates',
             'barangay_tourist_spots',
             'roles',
-            'permissions'
+            'permissions',
+            'barangay_contents',
+            'barangay_document_requests',
+            'barangay_personnels'
         ];
 
         $placeholders = implode(',', array_fill(0, count($tables), '?'));
@@ -182,4 +182,235 @@ class DashboardController extends Controller
 
         return $totalMB;
     }
+
+    public function generatedDocuments()
+    {
+        $documents = tenant()->templates()->with(['documents'])->get();
+
+        return response()->json($documents->map(function ($document) {
+            return [
+                'name' => $document->name,
+                'count' => $document->documents->count(),
+            ];
+        }));
+    }
+
+    public function residents(Request $request)
+    {
+        $filter = $request->input('filter', 'gender');
+
+        if ($filter === 'gender') {
+
+            $residents = Resident::select('gender', DB::raw('count(*) as total'))
+                ->groupBy('gender')
+                ->get();
+
+            return response()->json($residents->map(function ($resident) {
+                $residentModel = new Resident();
+                return [
+                    'label' => $residentModel->genders[$resident->gender],
+                    'count' => $resident->total,
+                ];
+            }));
+        }
+
+        if ($filter === 'ageGroup') {
+            $now = Carbon::now();
+
+            $residents = Resident::select('date_of_birth')
+                ->whereNotNull('date_of_birth') // Exclude those with no birthdate
+                ->get();
+
+            $groups = [
+                'Minor' => 0,
+                'Adult' => 0,
+                'Senior Citizen' => 0,
+            ];
+
+            foreach ($residents as $resident) {
+                $age = $resident->age();
+
+                if ($age < 18) {
+                    $groups['Minor']++;
+                } elseif ($age < 60) {
+                    $groups['Adult']++;
+                } else {
+                    $groups['Senior Citizen']++;
+                }
+            }
+
+            return response()->json(
+                collect($groups)->map(function ($count, $label) {
+                    return [
+                        'label' => $label,
+                        'count' => $count,
+                    ];
+                })->values()
+            );
+        }
+
+        if ($filter === 'civilStatus') {
+            $residents = ResidentInformation::select('civil_status', \DB::raw('count(*) as total'))
+                ->groupBy('civil_status')
+                ->get();
+
+            return response()->json($residents->map(function ($row) {
+                $info = new ResidentInformation();
+                return [
+                    'label' => $info->civilStatuses[$row->civil_status] ?? 'N/A',
+                    'count' => $row->total,
+                ];
+            }));
+        }
+
+        if ($filter === 'purok') {
+            $residents = Resident::select('barangay_purok_id', DB::raw('count(*) as total'))
+                ->groupBy('barangay_purok_id')
+                ->get();
+
+            $responses = [];
+            $naTotal = 0;
+
+            foreach ($residents as $resident) {
+                $purok = tenant()->puroks()->find($resident->barangay_purok_id);
+
+                if (!$purok) {
+                    $naTotal += $resident->total;
+                    continue;
+                }
+
+                $responses[] = [
+                    'label' => $purok->name,
+                    'count' => $resident->total,
+                ];
+            }
+
+            // Add N/A if any
+            if ($naTotal > 0) {
+                $responses[] = [
+                    'label' => 'N/A',
+                    'count' => $naTotal,
+                ];
+            }
+
+            return response()->json($responses);
+        }
+
+        if ($filter === 'residentType') {
+            $residents = ResidentInformation::select('resident_type', \DB::raw('count(*) as total'))
+                ->groupBy('resident_type')
+                ->get();
+
+            return response()->json($residents->map(function ($row) {
+                return [
+                    'label' => $row->resident_type ?? 'N/A',
+                    'count' => $row->total,
+                ];
+            }));
+        }
+
+        return response()->json([]);
+    }
+
+    public function residentsBarGraph(Request $request)
+    {
+        $filter = $request->input('filter', 'day');
+
+        if ($filter === 'day') {
+            // Today's counts
+            $today = now()->toDateString();
+
+            $todayTotal = Resident::whereDate('created_at', $today)->count();
+            $maleCount = Resident::whereDate('created_at', $today)->where('gender', 1)->count(); // assuming 1 = male
+            $femaleCount = Resident::whereDate('created_at', $today)->where('gender', 2)->count(); // assuming 2 = female
+
+            return response()->json([
+                'total' => $todayTotal,
+                'male' => $maleCount,
+                'female' => $femaleCount,
+            ]);
+        }
+
+        if ($filter === 'week') {
+            $startOfWeek = now()->startOfWeek(); // Monday
+            $endOfWeek = now()->endOfWeek();     // Sunday
+
+            $results = [];
+
+            for ($date = $startOfWeek->copy(); $date->lte($endOfWeek); $date->addDay()) {
+                $total = Resident::whereDate('created_at', $date)->count();
+                $male = Resident::whereDate('created_at', $date)->where('gender', 1)->count();
+                $female = Resident::whereDate('created_at', $date)->where('gender', 2)->count();
+
+                $results[] = [
+                    'label' => $date->format('l'), // e.g. Monday, Tuesday
+                    'total' => $total,
+                    'male' => $male,
+                    'female' => $female,
+                ];
+            }
+
+            return response()->json($results);
+        }
+
+        if ($filter === 'month') {
+            $startOfMonth = now()->startOfMonth();
+            $endOfMonth = now()->endOfMonth();
+
+            $results = [];
+
+            for ($date = $startOfMonth->copy(); $date->lte($endOfMonth); $date->addDay()) {
+                $total = Resident::whereDate('created_at', $date)->count();
+                $male = Resident::whereDate('created_at', $date)->where('gender', 1)->count();
+                $female = Resident::whereDate('created_at', $date)->where('gender', 2)->count();
+
+                $results[] = [
+                    'label' => $date->format('d'), // e.g. 01, 02, ..., 31
+                    'total' => $total,
+                    'male' => $male,
+                    'female' => $female,
+                ];
+            }
+
+            return response()->json($results);
+        }
+
+        if ($filter === 'year') {
+            $results = [];
+            $currentYear = now()->year;
+
+            for ($month = 1; $month <= 12; $month++) {
+                $startOfMonth = Carbon::create($currentYear, $month, 1)->startOfMonth();
+                $endOfMonth = $startOfMonth->copy()->endOfMonth();
+
+                $total = Resident::whereYear('created_at', $currentYear)
+                    ->whereMonth('created_at', $month)
+                    ->count();
+
+                $male = Resident::whereYear('created_at', $currentYear)
+                    ->whereMonth('created_at', $month)
+                    ->where('gender', 1)
+                    ->count();
+
+                $female = Resident::whereYear('created_at', $currentYear)
+                    ->whereMonth('created_at', $month)
+                    ->where('gender', 2)
+                    ->count();
+
+                $results[] = [
+                    'label' => $startOfMonth->format('F'), // January, February, etc.
+                    'total' => $total,
+                    'male' => $male,
+                    'female' => $female,
+                ];
+            }
+
+            return response()->json($results);
+        }
+
+
+
+        return response()->json([]);
+    }
+
 }
