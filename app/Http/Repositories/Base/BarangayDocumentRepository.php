@@ -145,6 +145,12 @@ class BarangayDocumentRepository
 
         $qrBase64 = base64_encode($qr->build()->getString());
 
+        $bodyHtml = $document->content['body'];
+        $wordCount = str_word_count(strip_tags($bodyHtml));
+
+        // Use your provided content as the threshold (~190 words)
+        $zoom = $wordCount > 190 ? 0.7 : 0.85;
+
         $pdf = \PDF::loadView(
             "documents.{$file}.index",
             [
@@ -153,7 +159,7 @@ class BarangayDocumentRepository
             ]
         )
             ->setPaper('A4')
-            ->setOption('zoom', 0.7)
+            ->setOption('zoom', $zoom)
             ->setOption('margin-bottom', '0mm')
             ->setOption('margin-top', '0mm')
             ->setOption('margin-right', '0mm')
