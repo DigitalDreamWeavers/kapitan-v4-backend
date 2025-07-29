@@ -9,6 +9,11 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
+<style>
+    .ap-content-body {
+        font-size: 0.85em;
+    }
+</style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
     <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif;">

@@ -7,12 +7,15 @@
   border: 1px solid black;
 ">
 
-    <p class="ap-sidebar-title" style="font-weight: bold;">
-        BARANGAY OFFICIALS
-    </p>
-    <p class="ap-sidebar-subtitle" style="font-weight: bold;">
-        2023 - 2026
-    </p>
+    <div style="margin: 0; padding: 0;">
+        <p class="ap-sidebar-title" style="font-weight: bold; margin: 0; padding: 0;">
+            BARANGAY OFFICIALS
+        </p>
+        <p class="ap-sidebar-subtitle" style="font-weight: bold; margin: 0; padding: 0;">
+            2023 - 2026
+        </p>
+    </div>
+
     @php
         $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
       @endphp
