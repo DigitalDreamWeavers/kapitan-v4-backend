@@ -1614,11 +1614,9 @@
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
   /* for <= IE 8 */
-  width: 675px;
-  height: 675px;
+  width: 900px;
+  height: 900px;
   top: 125px;
-  left: 5%;
-  right: 0;
 }
 
 .ap-content-content .ap-content-watermark-large {
