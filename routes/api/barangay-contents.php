@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\BarangayContentController;
-Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay profile'])->group(function () {
+Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay org'])->group(function () {
     Route::get('/contents', [BarangayContentController::class, 'contents']);
     Route::get('/chairman-message', [BarangayContentController::class, 'chairmanMessage']);
     Route::get('/history-heritage', [BarangayContentController::class, 'historyHeritage']);

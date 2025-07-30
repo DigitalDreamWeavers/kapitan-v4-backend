@@ -73,7 +73,14 @@ class BarangayContentController extends Controller
             return response()->json(['message' => 'No notice boards found'], 404);
         }
 
-        return response()->json($contents->notice_boards);
+        return response()->json(collect($contents->notice_boards)->map(function ($board) {
+            return [
+                'date' => $board['date'],
+                'title' => $board['title'],
+                'content' => $board['content'],
+                'document' => isset($board['document']) ? getDOAsset($board['document']) : null,
+            ];
+        }));
     }
 
     public function trivias()
@@ -95,7 +102,14 @@ class BarangayContentController extends Controller
             return response()->json(['message' => 'No tourists spots found'], 404);
         }
 
-        return response()->json($contents->tourists_spots);
+        return response()->json(collect($contents->tourists_spots)->map(function ($spot) {
+            return [
+                'name' => $spot['name'],
+                'location' => $spot['location'],
+                'description' => $spot['description'],
+                'image' => getDOAsset($spot['image']),
+            ];
+        }));
     }
 
     public function news()
@@ -106,7 +120,14 @@ class BarangayContentController extends Controller
             return response()->json(['message' => 'No news found'], 404);
         }
 
-        return response()->json($contents->news);
+        return response()->json(collect($contents->news)->map(function ($newItem) {
+            return [
+                'date' => $newItem['date'],
+                'title' => $newItem['title'],
+                'content' => $newItem['content'],
+                'photo' => getDOAsset($newItem['photo']),
+            ];
+        }));
     }
 
 
