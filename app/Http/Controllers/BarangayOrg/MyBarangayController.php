@@ -216,6 +216,10 @@ class MyBarangayController extends Controller
                 'date' => $newItem['date'],
                 'title' => $newItem['title'],
                 'content' => $newItem['content'],
+                'source' => [
+                    'from' => $newItem['source']['from'] ?? null,
+                    'link' => $newItem['source']['link'] ?? null,
+                ],
                 'photo' => getDOAsset($newItem['photo']),
             ];
         }));

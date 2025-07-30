@@ -64,6 +64,8 @@ class UpdateRequest extends FormRequest
             'news.*.title' => ['required_with:news', 'string'],
             'news.*.content' => ['required_with:news', 'string'],
             'news.*.date' => ['required_with:news', 'date'],
+            'news.*.source.from' => ['nullable', 'string'],
+            'news.*.source.link' => ['nullable', 'string'],
             'news.*.photo' => ['nullable', 'mimes:jpeg,jpg,png', 'max:2048'], // Assuming document can be a file type
         ];
     }
