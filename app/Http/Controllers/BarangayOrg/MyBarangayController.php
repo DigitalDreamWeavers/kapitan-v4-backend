@@ -93,17 +93,67 @@ class MyBarangayController extends Controller
         );
     }
 
-    public function contents()
+    public function establishments()
+    {
+        $establishments = tenant()->establishments()->inRandomOrder()->limit(2)->get();
+
+        return response()->json($establishments->map(function ($establishment) {
+            return [
+                'name' => $establishment->name,
+                'contact' => $establishment->contact,
+                'address' => $establishment->address,
+            ];
+        }));
+    }
+
+    private function getContentSection(string $section)
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
-            return response()->json(['message' => 'No contents found'], 404);
+        if (!$contents || !isset($contents->{$section})) {
+            return response()->json(['message' => "No {$section} found"], 404);
         }
 
-        return response()->json([
-            'id' => $contents->id,
-            'content' => $contents->content,
-        ]);
+        return response()->json($contents->{$section});
+    }
+
+    public function contents()
+    {
+        return $this->getContentSection('content');
+    }
+
+    public function chairmanMessage()
+    {
+        return $this->getContentSection('chairman_message');
+    }
+
+    public function historyHeritage()
+    {
+        return $this->getContentSection('history_heritage');
+    }
+
+    public function quickFacts()
+    {
+        return $this->getContentSection('quick_facts');
+    }
+
+    public function noticeBoards()
+    {
+        return $this->getContentSection('notice_boards');
+    }
+
+    public function trivias()
+    {
+        return $this->getContentSection('trivias');
+    }
+
+    public function touristsSpots()
+    {
+        return $this->getContentSection('tourists_spots');
+    }
+
+    public function news()
+    {
+        return $this->getContentSection('news');
     }
 }

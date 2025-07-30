@@ -2,6 +2,13 @@
 
 use App\Http\Controllers\BarangayContentController;
 Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay profile'])->group(function () {
-    Route::get('/', [BarangayContentController::class, 'index']);
+    Route::get('/contents', [BarangayContentController::class, 'contents']);
+    Route::get('/chairman-message', [BarangayContentController::class, 'chairmanMessage']);
+    Route::get('/history-heritage', [BarangayContentController::class, 'historyHeritage']);
+    Route::get('/quick-facts', [BarangayContentController::class, 'quickFacts']);
+    Route::get('/notice-boards', [BarangayContentController::class, 'noticeBoards']);
+    Route::get('/trivias', [BarangayContentController::class, 'trivias']);
+    Route::get('/tourists-spots', [BarangayContentController::class, 'touristsSpots']);
+    Route::get('/news', [BarangayContentController::class, 'news']);
     Route::post('/', [BarangayContentController::class, 'update']);
 });
