@@ -2,56 +2,147 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BarangayContent;
+use App\Http\Requests\BarangayContent\UpdateRequest;
 use DB;
 use Exception;
 use Illuminate\Http\Request;
+use App\Models\BarangayContent;
 use Illuminate\Validation\ValidationException;
+use App\Http\Repositories\Base\BarangayContentRepository;
 
 class BarangayContentController extends Controller
 {
-    public function index()
+    private $barangayContentRepository;
+
+    public function __construct()
     {
-        $content = BarangayContent::first();
-
-        if (!$content) {
-            return response()->json([
-                'message' => 'No content found',
-            ], 404);
-        }
-
-        return response()->json([
-            'content' => $content->toArray(),
-        ]);
+        $this->barangayContentRepository = new BarangayContentRepository();
     }
 
-    public function update(Request $request)
+    public function contents()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No contents found'], 404);
+        }
+
+        return response()->json(
+            $contents->content
+        );
+    }
+
+    public function chairmanMessage()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No chairman message found'], 404);
+        }
+
+        return response()->json($contents->chairman_message);
+    }
+
+    public function historyHeritage()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No history found'], 404);
+        }
+
+        return response()->json($contents->history_heritage);
+    }
+
+    public function quickFacts()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No quick facts found'], 404);
+        }
+
+        return response()->json($contents->quick_facts);
+    }
+
+    public function noticeBoards()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No notice boards found'], 404);
+        }
+
+        return response()->json(collect($contents->notice_boards)->map(function ($board) {
+            return [
+                'date' => $board['date'],
+                'title' => $board['title'],
+                'content' => $board['content'],
+                'document' => isset($board['document']) ? getDOAsset($board['document']) : null,
+            ];
+        }));
+    }
+
+    public function trivias()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No notice boards found'], 404);
+        }
+
+        return response()->json($contents->trivias);
+    }
+
+    public function touristsSpots()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No tourists spots found'], 404);
+        }
+
+        return response()->json(collect($contents->tourists_spots)->map(function ($spot) {
+            return [
+                'name' => $spot['name'],
+                'location' => $spot['location'],
+                'description' => $spot['description'],
+                'image' => getDOAsset($spot['image']),
+            ];
+        }));
+    }
+
+    public function news()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No news found'], 404);
+        }
+
+        return response()->json(collect($contents->news)->map(function ($newItem) {
+            return [
+                'date' => $newItem['date'],
+                'title' => $newItem['title'],
+                'content' => $newItem['content'],
+                'photo' => getDOAsset($newItem['photo']),
+            ];
+        }));
+    }
+
+
+    public function update(UpdateRequest $request)
     {
         DB::beginTransaction();
 
         try {
-            $request->validate([
-                'contents' => 'required|string',
-            ]);
+            $request->validated();
 
-            $barangayProfileId = tenant('id'); // assuming you use this for multi-tenancy
-
-            // You probably want to update or create by tenant and section
-            $barangayContent = BarangayContent::updateOrCreate(
-                [
-                    'barangay_profile_id' => $barangayProfileId,
-                ],
-                [
-                    'content' => $request->contents,
-                ]
-            );
+            $response = $this->barangayContentRepository->update($request);
 
             DB::commit();
 
-            return response()->json(['message' => 'Content updated successfully.', 'content' => $barangayContent]);
-        } catch (ValidationException $e) {
-            DB::rollBack();
-            return response()->json(['message' => $e->getMessage(), 'errors' => $e->errors()], 422);
+            return $response;
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 500);

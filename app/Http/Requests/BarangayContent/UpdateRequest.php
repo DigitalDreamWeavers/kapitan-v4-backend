@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Requests\BarangayContent;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function prepareForValidation(): void
+    {
+        $this->merge([
+            'quick_facts' => parseData($this->input('quick_facts')),
+            'notice_boards' => parseData($this->input('notice_boards')),
+            'trivias' => parseData($this->input('trivias')),
+            'tourists_spots' => parseData($this->input('tourists_spots')),
+        ]);
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'contents' => ['nullable', 'string'],
+            'chairman_message' => ['nullable', 'string'],
+            'history_heritage' => ['nullable', 'string'],
+
+            // quick facts
+            'quick_facts' => ['nullable', 'array'],
+            'quick_facts.*.name' => ['required_with:quick_facts', 'string'],
+            'quick_facts.*.value' => ['required_with:quick_facts.*.name', 'string'],
+
+            // notice boards
+            'notice_boards' => ['nullable', 'array'],
+            'notice_boards.*.title' => ['required_with:notice_boards', 'string'],
+            'notice_boards.*.content' => ['required_with:notice_boards', 'string'],
+            'notice_boards.*.date' => ['required_with:notice_boards', 'date'],
+            'notice_boards.*.document' => ['nullable', 'mimes:pdf'], // Assuming document can be a file type
+
+            // trivias
+            'trivias' => ['nullable', 'array'],
+            'trivias.*.content' => ['required_with:trivias', 'string'],
+
+            // tourists spots
+            'tourists_spots' => ['nullable', 'array'],
+            'tourists_spots.*.name' => ['required_with:tourists_spots', 'string'],
+            'tourists_spots.*.description' => ['required_with:tourists_spots', 'string'],
+            'tourists_spots.*.location' => ['required_with:tourists_spots', 'string'],
+            'tourists_spots.*.image' => ['nullable', 'image', 'mimes:jpeg,jpg,png', 'max:2048'], // Assuming image can be a file type
+
+            // news 
+            'news' => ['nullable', 'array'],
+            'news.*.title' => ['required_with:news', 'string'],
+            'news.*.content' => ['required_with:news', 'string'],
+            'news.*.date' => ['required_with:news', 'date'],
+            'news.*.photo' => ['nullable', 'mimes:jpeg,jpg,png', 'max:2048'], // Assuming document can be a file type
+        ];
+    }
+}

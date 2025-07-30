@@ -9,5 +9,13 @@ Route::prefix('my-barangay')->group(function () {
     Route::get('/document-templates', [MyBarangayController::class, 'getDocumentTemplates']);
     Route::get('/officials', [MyBarangayController::class, 'officials']);
     Route::get('/contents', [MyBarangayController::class, 'contents']);
+    Route::get('/chairman-message', [MyBarangayController::class, 'chairmanMessage']);
+    Route::get('/history-heritage', [MyBarangayController::class, 'historyHeritage']);
+    Route::get('/quick-facts', [MyBarangayController::class, 'quickFacts']);
+    Route::get('/notice-boards', [MyBarangayController::class, 'noticeBoards']);
+    Route::get('/trivias', [MyBarangayController::class, 'trivias']);
+    Route::get('/tourists-spots', [MyBarangayController::class, 'touristsSpots']);
+    Route::get('/news', [MyBarangayController::class, 'news']);
+    Route::get('/establishments', [MyBarangayController::class, 'establishments']);
     Route::get('/', [MyBarangayController::class, 'index']);
 });
