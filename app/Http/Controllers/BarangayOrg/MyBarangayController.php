@@ -22,6 +22,8 @@ class MyBarangayController extends Controller
             'barangay_logo' => getDOAsset(tenant('barangay_logo')),
             'city_logo' => getDOAsset(tenant('city_logo')),
             'tagline' => tenant('tagline'),
+            'address' => tenant('address'),
+            'contact_no' => tenant('contact_no'),
             'total_residents' => tenant()->residents()->count(),
         ]);
     }
