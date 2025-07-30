@@ -83,12 +83,25 @@ class BarangayContentController extends Controller
         }));
     }
 
+    public function trivia()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents || empty($contents->trivias)) {
+            return response()->json(['message' => 'No trivias found'], 404);
+        }
+
+        $randomTrivia = collect($contents->trivias)->random();
+
+        return response()->json($randomTrivia['content']);
+    }
+
     public function trivias()
     {
         $contents = BarangayContent::first();
 
         if (!$contents) {
-            return response()->json(['message' => 'No notice boards found'], 404);
+            return response()->json(['message' => 'No trivias found'], 404);
         }
 
         return response()->json($contents->trivias);

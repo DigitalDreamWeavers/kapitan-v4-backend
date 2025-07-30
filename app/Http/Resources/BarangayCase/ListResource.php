@@ -24,7 +24,7 @@ class ListResource extends JsonResource
             'case_level' => $this->case_level,
             'nature_of_case' => $this->nature_of_case,
             'case_type' => $this->case_type,
-            'case_status' => $this->case_status ? $barangayCaseModel->caseStatuses[$this->case_status] : null,
+            // 'case_status' => $this->case_status ? $barangayCaseModel->caseStatuses[$this->case_status] : null,
             'case_no' => $this->case_no,
             'created_at' => $this->created_at->diffForHumans(),
             'updated_at' => $this->updated_at ? $this->updated_at->diffForHumans() : null,

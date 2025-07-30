@@ -13,7 +13,7 @@ Route::prefix('my-barangay')->group(function () {
     Route::get('/history-heritage', [MyBarangayController::class, 'historyHeritage']);
     Route::get('/quick-facts', [MyBarangayController::class, 'quickFacts']);
     Route::get('/notice-boards', [MyBarangayController::class, 'noticeBoards']);
-    Route::get('/trivias', [MyBarangayController::class, 'trivias']);
+    Route::get('/trivia', [MyBarangayController::class, 'trivia']);
     Route::get('/tourists-spots', [MyBarangayController::class, 'touristsSpots']);
     Route::get('/news', [MyBarangayController::class, 'news']);
     Route::get('/establishments', [MyBarangayController::class, 'establishments']);
