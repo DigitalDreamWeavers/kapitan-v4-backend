@@ -12,9 +12,24 @@ class BarangayContent extends Model
     protected $fillable = [
         'barangay_profile_id',
         'content',
+        'chairman_message',
+        'history_heritage',
+        'quick_facts',
+        'notice_boards',
+        'trivias',
+        'tourists_spots',
+        'news',
         'created_by',
         'updated_by',
         'deleted_by',
+    ];
+
+    protected $casts = [
+        'quick_facts' => 'json',
+        'notice_boards' => 'json',
+        'trivias' => 'json',
+        'tourists_spots' => 'json',
+        'news' => 'json',
     ];
 
     public function barangayProfile()
@@ -42,6 +57,13 @@ class BarangayContent extends Model
         return [
             'id' => $this->id,
             'barangay_profile_id' => $this->barangay_profile_id,
+            'chairman_message' => $this->chairman_message,
+            'history_heritage' => $this->history_heritage,
+            'quick_facts' => $this->quick_facts,
+            'notice_boards' => $this->notice_boards,
+            'trivias' => $this->trivias,
+            'tourists_spots' => $this->tourists_spots,
+            'news' => $this->news,
             'content' => $this->content,
             'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : null,
             'updated_by' => $this->updatedBy ? $this->updatedBy->profile->fullName() : null,
