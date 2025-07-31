@@ -37,7 +37,7 @@ class BarangayCaseDocumentController extends Controller
             });
         }
 
-        return ListResource::collection($documents->paginate(10));
+        return ListResource::collection($documents->orderBy('created_at', 'desc')->paginate(10));
     }
 
     public function store(StoreRequest $request)

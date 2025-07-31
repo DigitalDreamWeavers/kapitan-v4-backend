@@ -73,7 +73,7 @@ class BarangayBlotterController extends Controller
                         ->orWhere('respondent_last_name', 'like', $search);
                 });
             })
-            ->latest();
+            ->orderBy('deleted_at', 'desc');
 
         return ListResource::collection($blotters->paginate(10));
     }

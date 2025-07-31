@@ -48,8 +48,7 @@ class BarangayIdentificationTemplate extends Model
 
     public $constituentTypes = [
         1 => 'RESIDENT',
-        2 => 'ESTABLISHMENT',
-        3 => 'LOT/BUILDING'
+        2 => 'PERSONNEL'
     ];
 
     public $registeredDomainOptions = [

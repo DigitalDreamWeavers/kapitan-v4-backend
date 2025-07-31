@@ -59,7 +59,7 @@ class BarangayCaseController extends Controller
                         ->orWhere('respondent_last_name', 'like', $search);
                 });
             })->where('nature_of_case', '!=', 'VAWC')
-            ->latest();
+            ->orderBy('deleted_at', 'desc');
 
         return ListResource::collection($cases->paginate(10));
     }

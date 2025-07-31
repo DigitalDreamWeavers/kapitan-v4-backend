@@ -37,9 +37,15 @@ class BarangayIdentificationTemplateController extends Controller
 
     public function getAvailableTemplates()
     {
-        $templates = BarangayIdentificationTemplate::all();
+        $constituentType = request()->input('constituentType', 1);
 
-        return ListResource::collection($templates);
+        $templates = BarangayIdentificationTemplate::query();
+
+        $templates->when($constituentType, function ($query) use ($constituentType) {
+            $query->where('constituent_type_id', $constituentType);
+        });
+
+        return ListResource::collection($templates->get());
     }
 
     public function store(StoreRequest $request)
