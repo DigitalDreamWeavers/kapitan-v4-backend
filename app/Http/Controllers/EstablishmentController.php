@@ -58,7 +58,7 @@ class EstablishmentController extends Controller
                     $request->endDate . ' 23:59:59'
                 ]);
             })
-            ->orderBy('updated_at', 'desc');
+            ->orderBy('deleted_at', 'desc');
 
         return ListResource::collection($query->paginate(10));
     }
@@ -85,7 +85,9 @@ class EstablishmentController extends Controller
 
     public function generatedDocs(Request $request)
     {
-        $documents = BarangayDocument::query()->where('constituent_type_id', 3);
+        $documents = BarangayDocument::query()
+            ->where('constituent_type_id', 3)
+            ->orderBy('created_at', 'desc');
 
         return GeneratedDocsResource::collection($documents->paginate(10));
     }

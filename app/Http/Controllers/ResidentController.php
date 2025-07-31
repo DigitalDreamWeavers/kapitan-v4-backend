@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\Resident\ArchiveListResource;
-use App\Http\Resources\Resident\GeneratedDocsResource;
-use App\Http\Resources\Resident\ReportResource;
+use App\Http\Resources\Resident\IdentificationListResource;
 use Exception;
 use App\FileStorage;
 use App\PrimeXDrive;
@@ -15,11 +13,15 @@ use App\Models\BarangayDocument;
 use App\Models\ResidentRelative;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\BarangayIdentification;
 use App\Http\Requests\Resident\StoreRequest;
 use App\Http\Requests\Resident\UpdateRequest;
 use App\Http\Resources\Resident\ListResource;
 use Illuminate\Validation\ValidationException;
+use App\Http\Resources\Resident\ReportResource;
 use App\Http\Repositories\Base\ResidentRepository;
+use App\Http\Resources\Resident\ArchiveListResource;
+use App\Http\Resources\Resident\GeneratedDocsResource;
 
 
 class ResidentController extends Controller
@@ -91,7 +93,7 @@ class ResidentController extends Controller
                 ]);
             })
             ->with(['barangay', 'city', 'province'])
-            ->orderBy('updated_at', 'desc');
+            ->orderBy('deleted_at', 'desc');
 
         return ArchiveListResource::collection($query->paginate(10));
     }
@@ -320,9 +322,20 @@ class ResidentController extends Controller
 
     public function generatedDocs(Request $request)
     {
-        $documents = BarangayDocument::query()->where('constituent_type_id', 2);
+        $documents = BarangayDocument::query()
+            ->where('constituent_type_id', 2)
+            ->orderBy('created_at', 'desc');
 
         return GeneratedDocsResource::collection($documents->paginate(10));
+    }
+
+    public function generatedIdentifications(Request $request)
+    {
+        $templates = BarangayIdentification::query()
+            ->where('constituent_type_id', 1)
+            ->orderBy('created_at', 'desc');
+
+        return IdentificationListResource::collection($templates->paginate(10));
     }
 
     public function cases($tenant, $id)

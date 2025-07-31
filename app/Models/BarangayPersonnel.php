@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class BarangayPersonnel extends Model
 {
     use HasTenantScope, SoftDeletes;
+
+    protected $table = 'barangay_personnels';
+    
     protected $fillable = [
         'barangay_profile_id',
         'code',
@@ -44,6 +47,11 @@ class BarangayPersonnel extends Model
     public function position()
     {
         return $this->belongsTo(BarangayPosition::class, 'position_id');
+    }
+
+    public function identifications()
+    {
+        return $this->morphMany(BarangayIdentification::class, 'constituent');
     }
 
     public function toArray()
