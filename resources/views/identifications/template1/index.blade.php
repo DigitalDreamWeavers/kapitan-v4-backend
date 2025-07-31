@@ -83,7 +83,7 @@
                                 'qrBase64' => $qrBase64 ?? null,
                             ])
                         @else
-                            @include('identifications.default.back', [
+                            @include('identifications.template1.back', [
                                 'constituent' => $constituent,
                                 'profile' => $profile,
                                 'identification' => $identification,

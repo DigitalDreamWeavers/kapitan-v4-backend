@@ -18,9 +18,9 @@ class GeneratedDocsResource extends JsonResource
         $buildingModel = new Building(); // Assuming you have a Building model
         return [
             'id' => $this->id,
-            'owner' => $this->constituent->owner_name,
-            'size' => $this->constituent->size,
-            'classification' => $buildingModel->classifications[$this->constituent->classification],
+            'owner' => $this->constituent ? $this->constituent->owner_name : 'Not Found',
+            'size' => $this->constituent ? $this->constituent->size : 'Not Found',
+            'classification' => $this->constituent ? $buildingModel->classifications[$this->constituent->classification] : 'Not Found',
             'created_by' => $this->createdBy->profile->fullName(),
             'created_at' => $this->created_at->diffForHumans(),
         ];

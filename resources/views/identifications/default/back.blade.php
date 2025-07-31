@@ -30,9 +30,6 @@
                                             $name = $contact->name;
                                         }
                                     }
-
-                                    return $name;
-
                                 @endphp
                                 <small>
                                     FULL NAME
@@ -56,9 +53,6 @@
                                             $contact_no = $contact->contact_no;
                                         }
                                     }
-
-                                    return $contact_no;
-
                                 @endphp
                                 <small>
                                     CONTACT NO
@@ -85,9 +79,6 @@
                                             $address = $contact->address;
                                         }
                                     }
-
-                                    return $address;
-
                                 @endphp
                                 <small>
                                     ADDRESS
@@ -105,20 +96,19 @@
 
     @endif
 
-    <div class="ap-content-approvals">
-
+    <div style="margin-top: -15px;">
         <table width="100%">
             <tr>
                 <td>
                     @if($options['with_approval'])
-                        <div class="ap-approval" style="margin-top: 20px; text-align: right; padding-right: 2rem;">
+                        <div class="ap-approval" style="text-align: right; padding-right: 2rem;">
                             @if(!empty($approvals['signature']))
                                 <img src="{{ getDOAsset($approvals['signature'], 'blank') }}" alt="Signature"
                                     style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
                             @endif
 
-                            <p style="font-weight: bold; margin: 0;">{{ $approvals['name'] }}</p>
-                            <small>{{ $approvals['position'] }}</small>
+                            <p style="font-weight: bold; margin: 0; font-size: 10px;">{{ $approvals['name'] }}</p>
+                            <small style="font-size: 7px;">{{ $approvals['position'] }}</small>
                         </div>
                     @endif
                 </td>

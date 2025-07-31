@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BarangayPersonnel\IdentificationListResource;
+use DB;
 use App\FileStorage;
-use App\Http\Repositories\Base\BarangayPersonnelRepository;
+use App\PrimeXDrive;
+use Illuminate\Http\Request;
+use App\Models\BarangayIdentification;
 use App\Http\Requests\BarangayPersonnel\StoreRequest;
 use App\Http\Requests\BarangayPersonnel\UpdateRequest;
 use App\Http\Resources\BarangayPersonnel\ListResource;
-use App\PrimeXDrive;
-use DB;
-use Illuminate\Http\Request;
+use App\Http\Repositories\Base\BarangayPersonnelRepository;
 
 class BarangayPersonnelController extends Controller
 {
@@ -103,5 +105,14 @@ class BarangayPersonnelController extends Controller
             DB::rollBack();
             return response()->json(['error' => $e->getMessage()], 500);
         }
+    }
+
+    public function generatedIdentifications(Request $request)
+    {
+        $templates = BarangayIdentification::query()
+            ->where('constituent_type_id', 2)
+            ->orderBy('created_at', 'desc');
+
+        return IdentificationListResource::collection($templates->paginate(10));
     }
 }

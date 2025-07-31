@@ -2,11 +2,12 @@
 
 namespace App\Http\Repositories\Base;
 
-use App\Models\BarangayIdentification;
 use Carbon\Carbon;
 use App\FileStorage;
 use App\PrimeXDrive;
 use App\Models\Resident;
+use App\Models\BarangayPersonnel;
+use App\Models\BarangayIdentification;
 use App\Models\BarangayIdentificationTemplate;
 
 class BarangayIdentificationTemplateRepository
@@ -146,19 +147,44 @@ class BarangayIdentificationTemplateRepository
             return response()->json(['message' => 'Template not found'], 404);
         }
 
-        $identification = BarangayIdentification::where('template_id', $template->id)->first();
-
-        if (!$identification) {
-            return response()->json(['message' => 'No generated sample cant preview.'], 404);
+        if ($template->constituent_type_id == 1) {
+            $constituent = Resident::orderBy('created_at', 'desc')->first();
+        } else if ($template->constituent_type_id == 2) {
+            $constituent = BarangayPersonnel::orderBy('created_at', 'desc')->first();
         }
 
-        $resident = Resident::first();
+        if (!$constituent) {
+            return response()->json(['message' => 'No constituent found for preview.'], 404);
+        }
+
+        $identification = [
+            'id' => $template->id,
+            'code' => 'SAMPLE-ONLY',
+            'barangay_profile_id' => $template->barangay_profile_id,
+            'constituent_type_id' => $template->constituent_type_id,
+            'constituent' => $constituent,
+            'profile' => $template->profile,
+            'template_type' => BarangayIdentificationTemplate::class,
+            'template_id' => $template->id,
+            'view' => $template->view,
+            'options' => $template->options,
+            'content' => [
+                'title' => $template->content['title'] ?? 'BARANGAY IDENTIFICATION',
+                'salutation' => $template->content['salutation'] ?? null,
+                'body' => $template->content['body'] ?? null,
+            ],
+            'approvals' => $template->approvals,
+            'left_signature' => $template->left_signature,
+            'right_signature' => $template->right_signature,
+        ];
 
         return response()->json([
             'id' => $template->id,
             'name' => $template->name,
             'description' => $template->description,
-            'html' => view('identifications.' . $template->view['index'] . '.index', compact('identification', 'resident'))->render(),
+            'html' => view('identifications.' . $template->view['index'] . '.index', [
+                'identification' => (object) $identification
+            ])->render(),
         ]);
     }
 }

@@ -48,6 +48,7 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::post('/{id}/relatives', [ResidentController::class, 'storeRelatives']);
         Route::delete('/{id}/relatives/{relativeId}', [ResidentController::class, 'removeRelative']);
         Route::get('/generated-docs', [ResidentController::class, 'generatedDocs']);
+        Route::get('/generated-ids', [ResidentController::class, 'generatedIdentifications']);
         Route::get('/report', [ResidentController::class, 'report']);
         Route::get('/archives', [ResidentController::class, 'archives']);
         Route::get('/archives/{id}', [ResidentController::class, 'restore']);

@@ -33,7 +33,7 @@ class BarangayIdentificationController extends Controller
             $request->validate([
                 'constituent_id' => ['required', 'integer'],
                 'template_id' => ['required', 'integer'],
-                'constituent_type' => ['required', 'in:resident,establishment,building'],
+                'constituent_type' => ['required', 'in:resident,personnel'],
             ]);
 
             $response = $this->barangayIdentificationRepository->store($request);

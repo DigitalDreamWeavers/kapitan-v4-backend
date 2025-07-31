@@ -20,7 +20,7 @@ class BarangayIdentificationTemplateSeeder extends Seeder
         foreach ($barangayProfiles as $profile) {
             $repository = new BarangayIdentificationTemplateRepository();
 
-            $templates = $profile->identificationTemplates()->count();
+            $templates = $profile->identificationTemplates()->where('constituent_type_id', 1)->count();
 
             if ($templates < 1) {
                 $profile->identificationTemplates()->create([

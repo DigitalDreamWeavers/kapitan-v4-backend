@@ -2,11 +2,9 @@
 
 namespace App\Http\Repositories\Base;
 
-use Carbon\Carbon;
+use App\Models\BarangayPersonnel;
 use App\PrimeXDrive;
-use App\Models\Building;
 use App\Models\Resident;
-use App\Models\Establishment;
 use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Writer\PngWriter;
 use Illuminate\Support\Facades\Auth;
@@ -38,16 +36,9 @@ class BarangayIdentificationRepository
         if ($request->constituent_type === 'resident') {
             $constituent = Resident::findOrFail($request['constituent_id']);
             $constituent_type_id = 1;
-        } elseif ($request->constituent_type === 'establishment') {
-            $constituent = Establishment::findOrFail($request['constituent_id']);
+        } elseif ($request->constituent_type === 'personnel') {
+            $constituent = BarangayPersonnel::findOrFail($request['constituent_id']);
             $constituent_type_id = 2;
-        } elseif ($request->constituent_type === 'buildings') {
-            $constituent = Building::findOrFail($request['constituent_id']);
-            $constituent_type_id = 3;
-        } else {
-            return response()->json([
-                'message' => 'Invalid constituent provided.',
-            ], 422);
         }
 
         $newIdentification = tenant()->identifications()->create([
@@ -113,7 +104,7 @@ class BarangayIdentificationRepository
             '.pdf'
         );
 
-        $url = config('app.doc_verification_url') . '/document/verify/' . $identification->code;
+        $url = config('app.doc_verification_url') . '/identification/verify/' . $identification->code;
 
         $qr = new Builder(
             writer: new PngWriter(),
@@ -127,7 +118,6 @@ class BarangayIdentificationRepository
             roundBlockSizeMode: RoundBlockSizeMode::Margin,
             logoResizeToWidth: 50,
             logoPunchoutBackground: true,
-            labelText: 'This is the label',
             labelFont: new OpenSans(20),
             labelAlignment: LabelAlignment::Center,
         );
