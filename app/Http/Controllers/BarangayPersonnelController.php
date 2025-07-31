@@ -92,7 +92,7 @@ class BarangayPersonnelController extends Controller
                 return response()->json(['message' => 'Personnel not found'], 404);
             }
 
-            $this->deleteFile($personnel->photo);
+            $this->deleteFileAndPhoto($personnel->photo);
             $this->deletePDriveFile($personnel->photo);
             $personnel->delete();
 
