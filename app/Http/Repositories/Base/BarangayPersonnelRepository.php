@@ -2,9 +2,10 @@
 
 namespace App\Http\Repositories\Base;
 
+use Carbon\Carbon;
 use App\FileStorage;
-use App\Models\BarangayPersonnel;
 use App\PrimeXDrive;
+use App\Models\BarangayPersonnel;
 
 class BarangayPersonnelRepository
 {
@@ -29,7 +30,7 @@ class BarangayPersonnelRepository
 
         if ($request->hasFile('photo')) {
             $this->uploadPDriveFile([
-                'folder' => 'logo-barangay',
+                'folder' => 'personnel-photo',
                 'path' => $newPersonnel->photo,
                 'name' => $newPersonnel->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
                 'size' => getFileSizeInMB($request, 'photo'),
@@ -67,7 +68,7 @@ class BarangayPersonnelRepository
 
         if ($request->hasFile('photo')) {
             $this->uploadPDriveFile([
-                'folder' => 'logo-barangay',
+                'folder' => 'personnel-photo',
                 'path' => $personnel->photo,
                 'name' => $personnel->name . '-' . Carbon::now()->format('Y-m-d_H-i-s'),
                 'size' => getFileSizeInMB($request, 'photo'),
