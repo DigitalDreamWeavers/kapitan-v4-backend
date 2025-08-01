@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\FileStorage;
 use App\Http\Resources\Establishment\GeneratedDocsResource;
 use App\Http\Resources\Establishment\ListResource;
+use App\Http\Resources\Establishment\ReportResource;
 use App\Models\BarangayDocument;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
@@ -81,6 +82,27 @@ class EstablishmentController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'Error restoring establishment: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function report(Request $request)
+    {
+        $query = Establishment::query()
+            ->when($request->filled('purok'), function ($query) use ($request) {
+                $query->where('barangay_purok_id', $request->purok);
+            })
+            ->when($request->filled('street'), function ($query) use ($request) {
+                $query->where('barangay_street_id', $request->street);
+            })
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->with(['barangay', 'city', 'province'])
+            ->orderBy('updated_at', 'desc');
+
+        return ReportResource::collection($query->paginate(10));
     }
 
     public function generatedDocs(Request $request)

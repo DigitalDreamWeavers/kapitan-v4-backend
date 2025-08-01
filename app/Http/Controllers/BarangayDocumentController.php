@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\BarangayDocument\ListResource;
-use App\Models\BarangayDocument;
+use App\Http\Resources\BarangayDocument\ReportResource;
 use DB;
 use Illuminate\Http\Request;
+use App\Models\BarangayDocument;
+use App\Models\BarangayTemplate;
 use App\Http\Requests\BarangayDocument\StoreRequest;
+use App\Http\Resources\BarangayDocument\ListResource;
 use App\Http\Repositories\Base\BarangayDocumentRepository;
 
 class BarangayDocumentController extends Controller
@@ -48,5 +50,21 @@ class BarangayDocumentController extends Controller
     public function download($tenant, $id)
     {
         return $this->barangayDocumentRepository->download($id);
+    }
+
+    public function report(Request $request)
+    {
+        $query = BarangayTemplate::with([
+            'documents' => function ($q) use ($request) {
+                if (!blank($request->date_from) && !blank($request->date_to)) {
+                    $q->whereBetween('created_at', [
+                        $request->date_from . ' 00:00:00',
+                        $request->date_to . ' 23:59:59'
+                    ]);
+                }
+            }
+        ]);
+
+        return ReportResource::collection($query->paginate(10));
     }
 }

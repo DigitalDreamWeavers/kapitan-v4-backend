@@ -107,11 +107,11 @@ class BarangayDocumentTemplateController extends Controller
 
     public function getTemplatesByConstituentType(Request $request)
     {
-        $request->validate([
-            'constituent_type_id' => ['required', 'integer', 'in:1,2,3,4']
-        ]);
-        
-        $templates = tenant()->templates()->where('constituent_type_id', $request->constituent_type_id)->get();
+        $templates = BarangayTemplate::query()
+            ->when($request->filled('constituent_type_id'), function ($query) use ($request) {
+                $query->where('constituent_type_id', $request->constituent_type_id);
+            })
+            ->get(); // ← assign the result
 
         return response()->json($templates->map(function ($template) {
             return [
@@ -120,4 +120,5 @@ class BarangayDocumentTemplateController extends Controller
             ];
         }));
     }
+
 }

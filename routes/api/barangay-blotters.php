@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BarangayBlotter\GenerateReports;
 use App\Http\Controllers\BarangayBlotterController;
 
 Route::group([
@@ -15,6 +16,8 @@ Route::group([
     Route::patch('{id}/approve', [BarangayBlotterController::class, 'approve']);
     Route::get('/archives', [BarangayBlotterController::class, 'archives']);
     Route::get('/archives/{id}', [BarangayBlotterController::class, 'restore']);
+    Route::get('/report', [BarangayBlotterController::class, 'report']);
+    Route::post('/generate-reports', GenerateReports::class);
 
     Route::get('/', [BarangayBlotterController::class, 'index']);
     Route::get('/{id}', [BarangayBlotterController::class, 'show']);

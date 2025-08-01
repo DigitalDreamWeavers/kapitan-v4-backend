@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Building\GenerateReports;
 use App\Http\Controllers\BuildingController;
 
 Route::group(['prefix' => 'buildings', 'middleware' => 'hasPermission:manage barangay buildings'], function () {
@@ -13,7 +14,9 @@ Route::group(['prefix' => 'buildings', 'middleware' => 'hasPermission:manage bar
     Route::get('/generated-docs', [BuildingController::class, 'generatedDocs']);
     Route::get('/archives', [BuildingController::class, 'archives']);
     Route::get('/archives/{id}', [BuildingController::class, 'restore']);
-    
+    Route::get('/report', [BuildingController::class, 'report']);
+    Route::post('/generate-reports', GenerateReports::class);
+
     Route::get('/', [BuildingController::class, 'index']);
     Route::get('/{id}', [BuildingController::class, 'show']);
     Route::post('/', [BuildingController::class, 'store']);

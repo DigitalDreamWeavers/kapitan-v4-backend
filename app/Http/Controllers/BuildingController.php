@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\FileStorage;
 use App\Http\Resources\Building\GeneratedDocsResource;
+use App\Http\Resources\Building\ReportResource;
 use App\Models\BarangayDocument;
 use App\Models\Building;
 use App\PrimeXDrive;
@@ -80,6 +81,30 @@ class BuildingController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'Error restoring building: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function report(Request $request)
+    {
+        $query = Building::query()
+            ->when($request->filled('purok'), function ($query) use ($request) {
+                $query->where('barangay_purok_id', $request->purok);
+            })
+            ->when($request->filled('street'), function ($query) use ($request) {
+                $query->where('barangay_street_id', $request->street);
+            })
+            ->when($request->filled('classification'), function ($query) use ($request) {
+                $query->where('classification', $request->classification);
+            })
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('created_at', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->with(['barangay', 'city', 'province'])
+            ->orderBy('updated_at', 'desc');
+
+        return ReportResource::collection($query->paginate(10));
     }
 
     public function store(StoreRequest $request)

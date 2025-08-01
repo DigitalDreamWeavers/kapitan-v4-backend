@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BarangayVAWCCase\GenerateReports;
 use App\Http\Controllers\BarangayVAWCController;
 
 
@@ -17,6 +18,8 @@ Route::group([
     Route::post('/{id}/update-officers', [BarangayVAWCController::class, 'updateOfficers']);
     Route::get('/archives', [BarangayVAWCController::class, 'archives']);
     Route::get('/archives/{id}', [BarangayVAWCController::class, 'restore']);
+    Route::get('/report', [BarangayVAWCController::class, 'report']);
+    Route::post('/generate-reports', GenerateReports::class);
 
     Route::get('/', [BarangayVAWCController::class, 'index']);
     Route::get('/{id}', [BarangayVAWCController::class, 'show']);
