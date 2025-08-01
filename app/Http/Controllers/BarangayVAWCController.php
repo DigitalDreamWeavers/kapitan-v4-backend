@@ -6,6 +6,7 @@ use App\Http\Requests\BarangayVAWCCase\StoreRequest;
 use App\Http\Requests\BarangayVAWCCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayVAWCCase\UpdateRequest;
 use App\Http\Resources\BarangayVAWCCase\DocumentsResource;
+use App\Http\Resources\BarangayVAWCCase\ReportResource;
 use App\Models\BarangayCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -88,7 +89,23 @@ class BarangayVAWCController extends Controller
         }
     }
 
+    public function report(Request $request)
+    {
+        $query = BarangayCase::query()
+            ->when($request->filled('case_level'), function ($query) use ($request) {
+                $query->where('case_level', $request->case_level);
+            })
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('case_filed_date', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->where('nature_of_case', 'VAWC')
+            ->orderBy('updated_at', 'desc');
 
+        return ReportResource::collection($query->paginate(10));
+    }
     public function store(StoreRequest $request)
     {
         DB::beginTransaction();

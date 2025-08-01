@@ -8,6 +8,7 @@ use App\Http\Requests\BarangayCase\UpdatePresidingOfficer;
 use App\Http\Requests\BarangayCase\UpdateRequest;
 use App\Http\Resources\BarangayCase\DocumentsResource;
 use App\Http\Resources\BarangayCase\ListResource;
+use App\Http\Resources\BarangayCase\ReportResource;
 use App\Models\BarangayCase;
 use DB;
 use Illuminate\Http\Request;
@@ -62,6 +63,24 @@ class BarangayCaseController extends Controller
             ->orderBy('deleted_at', 'desc');
 
         return ListResource::collection($cases->paginate(10));
+    }
+
+    public function report(Request $request)
+    {
+        $query = BarangayCase::query()
+            ->when($request->filled('case_level'), function ($query) use ($request) {
+                $query->where('case_level', $request->case_level);
+            })
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('case_filed_date', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->where('nature_of_case', '!=', 'VAWC')
+            ->orderBy('updated_at', 'desc');
+
+        return ReportResource::collection($query->paginate(10));
     }
 
     public function restore($tenant, $id)
