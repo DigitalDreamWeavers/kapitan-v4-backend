@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Establishment\GenerateReports;
 use App\Http\Controllers\EstablishmentController;
 
 Route::group(['prefix' => 'establishments', 'middleware' => 'hasPermission:manage barangay establishments'], function () {
@@ -14,6 +15,8 @@ Route::group(['prefix' => 'establishments', 'middleware' => 'hasPermission:manag
     Route::get('/generated-docs', [EstablishmentController::class, 'generatedDocs']);
     Route::get('/archives', [EstablishmentController::class, 'archives']);
     Route::get('/archives/{id}', [EstablishmentController::class, 'restore']);
+    Route::get('/report', [EstablishmentController::class, 'report']);
+    Route::post('/generate-reports', GenerateReports::class);
 
     Route::get('/', [EstablishmentController::class, 'index']);
     Route::get('/{id}', [EstablishmentController::class, 'show']);

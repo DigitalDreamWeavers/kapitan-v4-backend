@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BarangayBlotter\ReportResource;
 use Exception;
 use Illuminate\Http\Request;
 use App\Models\BarangayBlotter;
@@ -99,6 +100,20 @@ class BarangayBlotterController extends Controller
             DB::rollBack();
             return response()->json(['message' => 'Failed to restore barangay blotter', 'error' => $e->getMessage()], 500);
         }
+    }
+
+    public function report(Request $request)
+    {
+        $query = BarangayBlotter::query()
+            ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
+                $query->whereBetween('case_filed_date', [
+                    $request->date_from . ' 00:00:00',
+                    $request->date_to . ' 23:59:59'
+                ]);
+            })
+            ->orderBy('updated_at', 'desc');
+
+        return ReportResource::collection($query->paginate(10));
     }
 
     public function store(StoreRequest $request)
