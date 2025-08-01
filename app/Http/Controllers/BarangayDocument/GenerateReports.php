@@ -28,7 +28,7 @@ class GenerateReports extends Controller
         $dateTo = $filters['date_to'] ?? now()->format('Y-m-d');
         $random = Str::random(6);
 
-        $tempFileName = "bcmp-app-vawc-cases-report-{$dateFrom}-{$dateTo}-{$random}.xlsx";
+        $tempFileName = "bcmp-app-documents-report-{$dateFrom}-{$dateTo}-{$random}.xlsx";
         $tempPath = storage_path('app/private/temp/' . $tempFileName);
 
         if (!file_exists(dirname($tempPath))) {
