@@ -106,7 +106,7 @@ class BarangayBlotterController extends Controller
     {
         $query = BarangayBlotter::query()
             ->when($request->filled('date_from') && $request->filled('date_to'), function ($query) use ($request) {
-                $query->whereBetween('case_filed_date', [
+                $query->whereBetween('blotter_date', [
                     $request->date_from . ' 00:00:00',
                     $request->date_to . ' 23:59:59'
                 ]);

@@ -34,7 +34,7 @@ class BarangayBlotterReportExport implements FromQuery, WithMapping, WithHeading
             ->where('barangay_profile_id', tenant('id'));
 
         if (!blank($this->filters['date_from'] ?? null) && !blank($this->filters['date_to'] ?? null)) {
-            $query->whereBetween('case_filed_date', [
+            $query->whereBetween('blotter_date', [
                 $this->filters['date_from'],
                 $this->filters['date_to']
             ]);

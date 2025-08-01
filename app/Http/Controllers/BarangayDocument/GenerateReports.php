@@ -48,7 +48,7 @@ class GenerateReports extends Controller
 
         // Save to DigitalOcean Spaces
         $barangayId = tenant('barangay_id');
-        $filePath = 'vawc-case/reports/excel/' . now()->format('Y/m/d') . '/' . $tempFileName;
+        $filePath = 'document/reports/excel/' . now()->format('Y/m/d') . '/' . $tempFileName;
         $storedPath = $this->saveFile($barangayId, $filePath, $tempPath, false);
 
         if (!$storedPath) {

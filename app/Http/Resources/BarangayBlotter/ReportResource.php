@@ -29,7 +29,7 @@ class ReportResource extends JsonResource
         ];
 
         if ($columns->contains('Filed Date')) {
-            $arr['case_filed_date'] = $this->case_filed_date;
+            $arr['blotter_date'] = $this->blotter_date;
         }
 
         if ($columns->contains('Complainant')) {
