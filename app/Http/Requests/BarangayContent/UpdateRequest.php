@@ -21,6 +21,9 @@ class UpdateRequest extends FormRequest
             'notice_boards' => parseData($this->input('notice_boards')),
             'trivias' => parseData($this->input('trivias')),
             'tourists_spots' => parseData($this->input('tourists_spots')),
+            'news' => parseData($this->input('news')),
+            'socials' => parseData($this->input('socials')),
+            'adjacent_locations' => parseData($this->input('adjacent_locations'))
         ]);
     }
 
@@ -67,6 +70,14 @@ class UpdateRequest extends FormRequest
             'news.*.source.from' => ['nullable', 'string'],
             'news.*.source.link' => ['nullable', 'string'],
             'news.*.photo' => ['nullable', 'mimes:jpeg,jpg,png', 'max:2048'], // Assuming document can be a file type
+
+            'socials' => ['nullable', 'array'],
+            'socials.*.name' => ['required_with:socials', 'string'],
+            'socials.*.url' => ['required_with:socials.*.name'],
+
+            'adjacent_locations' => ['nullable', 'array'],
+            'adjacent_locations.*.name' => ['required_with:adjacent_locations', 'string'],
+            'adjacent_locations.*.url' => ['required_with:adjacent_locations.*.name'],
         ];
     }
 }

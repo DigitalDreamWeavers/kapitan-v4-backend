@@ -111,6 +111,8 @@ class BarangayContentRepository
                 'trivias' => $request['trivias'] ?? ($barangayContent->trivias ?? null),
                 'tourists_spots' => $tourists_spots ?: ($barangayContent->tourists_spots ?? null),
                 'news' => $news ?: ($barangayContent->news ?? null),
+                'socials' => $request['socials'] ?? ($barangayContent->socials ?? null),
+                'adjacent_locations' => $request['adjacent_locations'] ?? ($barangayContent->adjacent_locations ?? null),
                 'updated_by' => auth()->id(),
             ]
         );
