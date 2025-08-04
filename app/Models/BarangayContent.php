@@ -19,6 +19,8 @@ class BarangayContent extends Model
         'trivias',
         'tourists_spots',
         'news',
+        'socials',
+        'adjacent_locations',
         'created_by',
         'updated_by',
         'deleted_by',
@@ -30,6 +32,8 @@ class BarangayContent extends Model
         'trivias' => 'json',
         'tourists_spots' => 'json',
         'news' => 'json',
+        'socials' => 'json',
+        'adjacent_locations' => 'json',
     ];
 
     public function barangayProfile()
@@ -64,6 +68,8 @@ class BarangayContent extends Model
             'trivias' => $this->trivias,
             'tourists_spots' => $this->tourists_spots,
             'news' => $this->news,
+            'socials' => $this->socials,
+            'adjacent_locations' => $this->adjacent_locations,
             'content' => $this->content,
             'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : null,
             'updated_by' => $this->updatedBy ? $this->updatedBy->profile->fullName() : null,

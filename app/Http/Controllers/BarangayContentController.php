@@ -147,6 +147,28 @@ class BarangayContentController extends Controller
         }));
     }
 
+    public function socials()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No socials found'], 404);
+        }
+
+        return response()->json($contents->socials);
+    }
+
+    public function adjacentLocations()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No adjacent locations found'], 404);
+        }
+
+        return response()->json($contents->adjacent_locations);
+    }
+
 
     public function update(UpdateRequest $request)
     {
