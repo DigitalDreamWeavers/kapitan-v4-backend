@@ -15,7 +15,6 @@ class BarangayProfileController extends Controller
     public function search(Request $request)
     {
         $request->validate([
-            'barangay' => 'required',
             'city' => 'required',
             'province' => 'required',
         ]);
@@ -33,12 +32,6 @@ class BarangayProfileController extends Controller
             ->pluck('city_code')
             ->toArray();
 
-        $barangayIds = DB::connection('pulitikaph')
-            ->table('barangays')
-            ->where('name', 'LIKE', '%' . $request->input('barangay') . '%')
-            ->pluck('id')
-            ->toArray();
-
         // Return early if all are empty
         if (empty($barangayIds) && empty($cityIds) && empty($provinceIds)) {
             return response()->json(null);
@@ -46,10 +39,6 @@ class BarangayProfileController extends Controller
 
         // Step 2: Query only if arrays are not empty
         $query = BarangayProfile::with(['barangay', 'city', 'province']);
-
-        if (!empty($barangayIds)) {
-            $query->whereIn('barangay_id', $barangayIds);
-        }
 
         if (!empty($cityIds)) {
             $query->whereIn('city_id', $cityIds);
