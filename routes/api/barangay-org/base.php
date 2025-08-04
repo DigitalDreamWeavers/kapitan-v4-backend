@@ -4,6 +4,9 @@ use App\Http\Controllers\BarangayOrg\BarangayProfileController;
 
 Route::prefix('barangay-profiles')->group(function () {
     Route::get('/search', [BarangayProfileController::class, 'search']);
+    Route::get('/provinces', [BarangayProfileController::class, 'provinces']);
+    Route::get('/cities', [BarangayProfileController::class, 'cities']);
+    Route::get('/barangays', [BarangayProfileController::class, 'barangays']);
 });
 
 

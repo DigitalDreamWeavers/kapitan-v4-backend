@@ -11,5 +11,7 @@ Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay p
     Route::get('/trivias', [BarangayContentController::class, 'trivias']);
     Route::get('/tourists-spots', [BarangayContentController::class, 'touristsSpots']);
     Route::get('/news', [BarangayContentController::class, 'news']);
+    Route::get('/socials', [BarangayContentController::class, 'socials']);
+    Route::get('/adjacent-locations', [BarangayContentController::class, 'adjacentLocations']);
     Route::post('/', [BarangayContentController::class, 'update']);
 });

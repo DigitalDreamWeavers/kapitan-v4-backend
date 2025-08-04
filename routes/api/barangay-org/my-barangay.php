@@ -17,5 +17,7 @@ Route::prefix('my-barangay')->group(function () {
     Route::get('/tourists-spots', [MyBarangayController::class, 'touristsSpots']);
     Route::get('/news', [MyBarangayController::class, 'news']);
     Route::get('/establishments', [MyBarangayController::class, 'establishments']);
+    Route::get('/socials', [MyBarangayController::class, 'socials']);
+    Route::get('/adjacent-locations', [MyBarangayController::class, 'adjacentLocations']);
     Route::get('/', [MyBarangayController::class, 'index']);
 });

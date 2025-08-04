@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\BarangayOrg;
 
-use App\Http\Controllers\Controller;
-use App\Models\BarangayContent;
-use App\Models\BarangayOfficial;
+use Illuminate\Http\Request;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Models\BarangayContent;
 use App\Models\BarangayTemplate;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class MyBarangayController extends Controller
 {
@@ -223,5 +222,27 @@ class MyBarangayController extends Controller
                 'photo' => getDOAsset($newItem['photo']),
             ];
         }));
+    }
+
+    public function socials()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No socials found'], 404);
+        }
+
+        return response()->json($contents->socials);
+    }
+
+    public function adjacentLocations()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents) {
+            return response()->json(['message' => 'No adjacent locations found'], 404);
+        }
+
+        return response()->json($contents->adjacent_locations);
     }
 }
