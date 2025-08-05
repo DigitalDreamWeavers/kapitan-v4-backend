@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('barangay_profiles', function (Blueprint $table) {
-            $table->string('path')->nullable()->after('city_logo');
+            $table->string('path')->unique()->nullable()->after('city_logo');
         });
     }
 
