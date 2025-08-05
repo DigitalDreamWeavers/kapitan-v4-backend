@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 
 class SmsTransactionHistory extends Model
 {
+    use HasTenantScope;
     //
 
     protected $guarded = [];

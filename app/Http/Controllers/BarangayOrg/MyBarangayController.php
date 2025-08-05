@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers\BarangayOrg;
 
+use Exception;
 use Illuminate\Http\Request;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
 use App\Models\BarangayContent;
 use App\Models\BarangayTemplate;
 use App\Http\Controllers\Controller;
+use App\Notifications\BarangayOrgFeedBack;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Validation\ValidationException;
+use App\Notifications\ThankYouForFeedBackNotification;
 
 class MyBarangayController extends Controller
 {
@@ -245,4 +250,39 @@ class MyBarangayController extends Controller
 
         return response()->json($contents->adjacent_locations);
     }
+
+    public function sendFeedback(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'message' => 'required|string|max:1000',
+                'barangay' => 'required',
+            ]);
+
+            Notification::route('mail', env('MAIL_RECEIVER', 'admin@primex.ventures'))
+                ->notify(new BarangayOrgFeedBack($validated));
+
+            Notification::route('mail', $validated['email'])
+                ->notify(new ThankYouForFeedBackNotification($validated));
+
+            return response()->json([
+                'message' => 'Feedback sent successfully',
+            ]);
+
+        } catch (ValidationException $e) {
+            return response()->json([
+                'message' => 'Validation failed',
+                'errors' => $e->errors(),
+            ], 422);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'message' => 'An error occurred',
+                'errors' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
 }

@@ -14,7 +14,7 @@ class SmsTransactionHistoryController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $sms = SmsTransactionHistory::where('barangay_id', tenant('barangay_id'))->paginate(10);
+        $sms = SmsTransactionHistory::orderBy('created_at', 'desc')->paginate(10);
         return SmsTransactionHistoryResource::collection($sms);
     }
 }
