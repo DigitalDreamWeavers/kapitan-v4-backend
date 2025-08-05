@@ -1,5 +1,5 @@
 <?php
-
+// removable to must be moved to pulitikaph
 use App\Http\Controllers\BarangayContentController;
 Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay profile'])->group(function () {
     Route::get('/contents', [BarangayContentController::class, 'contents']);
