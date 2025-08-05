@@ -12,6 +12,30 @@ use App\Http\Controllers\Controller;
 
 class BarangayProfileController extends Controller
 {
+    public function index(Request $request)
+    {
+        $request->validate([
+            'path' => 'required'
+        ]);
+
+        $barangayProfile = BarangayProfile::where('path', $request->input('path'))->first();
+
+        if (!$barangayProfile) {
+            return response()->json(['message' => 'Barangay profile not found'], 404);
+        }
+
+        return response()->json([
+            'id' => $barangayProfile->id,
+            'code' => $barangayProfile->code,
+            'name' => $barangayProfile->barangay->name ?? null,
+            'address' => strtoupper(
+                "{$barangayProfile->barangay->name}, {$barangayProfile->city->name}, {$barangayProfile->province->name}"
+            ),
+            'path' => $barangayProfile->path,
+            'barangay_logo' => getDOAsset($barangayProfile->barangay_logo),
+        ]);
+    }
+
     public function search(Request $request)
     {
         $request->validate([
@@ -63,11 +87,11 @@ class BarangayProfileController extends Controller
                 'address' => strtoupper(
                     "{$profile->barangay->name}, {$profile->city->name}, {$profile->province->name}"
                 ),
+                'path' => $profile->path,
                 'barangay_logo' => getDOAsset($profile->barangay_logo),
             ];
         }));
     }
-
 
     public function provinces(Request $request)
     {
