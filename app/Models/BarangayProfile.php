@@ -11,6 +11,8 @@ use App\Models\Scopes\CurrentTenantScope;
 
 class BarangayProfile extends Model
 {
+    protected $connection = 'mysql';
+    
     protected $fillable = [
         'code',
         'province_id',

@@ -32,6 +32,11 @@ class Barangay extends Model
         return $this->belongsTo(Province::class, 'prov_code', 'prov_code');
     }
 
+    public function barangayProfile()
+    {
+        return $this->hasOne(BarangayProfile::class, 'barangay_id', 'id');
+    }
+
     public function toArray()
     {
         $arr = [
