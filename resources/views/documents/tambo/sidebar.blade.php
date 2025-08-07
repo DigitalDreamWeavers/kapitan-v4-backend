@@ -1,5 +1,5 @@
 <div style="
-  background-image: url({{ asset('assets/images/calapandayan/sidebar.jpg') }}); 
+  background-image: url({{ asset('assets/images/tambo/sidebar.png') }}); 
   background-repeat: no-repeat; background-size: cover; background-position: center; 
   background-color: #cccccc;
   padding: 5px;
@@ -7,7 +7,7 @@
   border: 1px solid black;
 ">
 
-    <div style="margin: 0; padding: 0;">
+    <div style="margin-top: 5px; padding: 0;">
         <p class="ap-sidebar-title" style="font-weight: bold; margin: 0; padding: 0;">
             BARANGAY OFFICIALS
         </p>
