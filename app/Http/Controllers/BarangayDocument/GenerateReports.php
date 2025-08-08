@@ -66,7 +66,8 @@ class GenerateReports extends Controller
             'category' => 'Document',
             'code' => $random,
             'actor' => auth()->user()?->role?->name,
-            'link' => $storedPath
+            'link' => $storedPath,
+            'barangay_profile_id' => tenant('id'),
         ]);
         return response()->json([
             'message' => 'Excel report generated successfully.',
