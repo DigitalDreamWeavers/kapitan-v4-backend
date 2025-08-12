@@ -4,10 +4,10 @@
             <tr>
                 <td width="35%">
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $profile->barangay_logo }}" height="55" width="55">
+                        <img src="{{ getDOAsset($profile->barangay_logo) }}" height="55" width="55">
                     </div>
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $profile->kabataan_logo }}" height="55" width="55">
+                        <img src="{{ getDOAsset($profile->kabataan_logo) }}" height="55" width="55">
                     </div>
                 </td>
 

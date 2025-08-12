@@ -89,7 +89,7 @@ class UpdateRequest extends FormRequest
             'approvals' => ['required', 'array'],
             'approvals.name' => ['required_if:options.with_approval,1'],
             'approvals.position' => ['required_if:options.with_approval,1'],
-            'approvals.signature' => ['required_if:options.with_approval,1', 'image', 'mimes:jpeg,png,jpg'],
+            'approvals.signature' => ['nullable', 'image', 'mimes:jpeg,png,jpg'],
 
             'left_signature' => ['nullable', 'image', 'mimes:jpeg,png,jpg'],
             'right_signature' => ['nullable', 'image', 'mimes:jpeg,png,jpg'],

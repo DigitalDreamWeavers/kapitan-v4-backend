@@ -1323,11 +1323,36 @@
     Component: Paper
    ================================================== */
 
+.ap-paper-landscape {
+  position: relative;
+  box-sizing: border-box;
+  padding: 20px 20px;
+}
+
+.ap-paper-landscape-preview {
+  width: 11.7in;
+  margin: 10px auto;
+  border: 1px solid #E5E5E5;
+}
+
+.ap-paper-landscape-footer {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.ap-new-paper {
+  page-break-before: always;
+}
+
+/* ==================================================
+    Component: Paper
+   ================================================== */
+
 .ap-paper {
   font-family: serif;
   position: relative;
   box-sizing: border-box;
-  padding: 1px 1px;
+  padding: 20px 20px;
 }
 
 .ap-paper-preview {
@@ -1490,12 +1515,12 @@
 }
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-image-large img {
-  width: 80%;
+  width: 50%;
   margin-top: 15px;
 }
 
 .ap-sidebar-officials .ap-sidebar-list .ap-list-item {
-  margin-top: 16px;
+  margin-top: 22px;
   letter-spacing: -0.4px;
 }
 
@@ -1589,12 +1614,10 @@
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
   /* for <= IE 8 */
-  width: 675px;
-  height: 675px;
-  top: 125px;
-  left: 7.5%;
-  right: 0;
-  z-index: -1;
+  width: 700px;
+  height: 700px;
+  right: 30px;
+  top: 50px;
 }
 
 .ap-content-content .ap-content-watermark-large {
@@ -1808,7 +1831,7 @@
 
 .ap-content-content .ap-content-details-signature .ap-content-approval-with-signature img {
   width: 200px;
-  height: 80px;
+  height: 100px;
   margin-top: -10px;
 }
 

@@ -66,7 +66,7 @@ class BarangayIdentificationTemplateRepository
                 'position' => $request['approvals']['position'] ?? '',
                 'signature' => $this->updateFileAndPhoto(
                     $request,
-                    $template->approvals['signature'],
+                    data_get($template, 'approvals.signature'), // safely get it if exists
                     'template/approvals/signature',
                     'approvals.signature'
                 ),
@@ -134,7 +134,9 @@ class BarangayIdentificationTemplateRepository
             'approvals' => [
                 'name' => $template->approvals['name'] ?? '',
                 'position' => $template->approvals['position'] ?? '',
-                'signature' => $template->approvals['signature'] ? getDOAsset($template->approvals['signature']) : null,
+                'signature' => !empty($template->approvals['signature'])
+                    ? getDOAsset($template->approvals['signature'])
+                    : null,
             ],
         ]);
     }

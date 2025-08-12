@@ -425,8 +425,8 @@ class Resident extends Model
             'email' => $this->email,
             'photo' => $this->photo ? getDOAsset($this->photo) : null,
             'information' => $this->information,
-            'created_by' => $this->createdBy,
-            'updated_by' => $this->updatedBy,
+            'created_by' => $this->createdBy ? $this->createdBy : null,
+            'updated_by' => $this->updatedBy ? $this->updatedBy : null,
             'created_at' => $this->created_at->toDateTimeString(),
             'updated_at' => $this->updated_at
                 ? $this->updated_at->toDateTimeString()

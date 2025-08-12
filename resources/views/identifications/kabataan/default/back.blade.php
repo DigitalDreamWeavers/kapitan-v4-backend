@@ -4,24 +4,16 @@
         <tr>
             <td width="30%">
                 <div>
-                    @php
-                        $url = env('BARANGAY_ONLINE_URL') . '/identifications/' . $identification->slug->code;
-                        $base64encode = base64_encode(\QrCode::format('png')
-                                                        // ->merge(asset('image/logo/vh-favicon.jpg'), 0.2, true)
-                                                        ->size(100)
-                                                        ->errorCorrection('H')
-                                                        ->generate($url));
-                    @endphp
-                    <img src="data:image/png;base64, {!! $base64encode !!} " width="100" height="100" style="display: block; margin-left: auto; margin-right: auto;">
+                    <img src="data:image/png;base64, {!! $qrBase64   !!} " width="100" height="100" style="display: block; margin-left: auto; margin-right: auto;">
                 </div>
 
                 <div class="ap-content-approvals">
 
-                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
+                    @if(hasOption($options, 'with_left_approval'))
                         <div>
-                            @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $identification->left_signature)
+                            @if(hasOption($options, 'with_left_approval_signature'))
                             <div class="ap-approval-with-signature">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->left_signature }}">
+                                <img src="{{ getDOAsset($identification->left_signature) }}">
                                 <p>
                                     {{$approvals->left_approval->name}}
                                 </p>
@@ -43,11 +35,11 @@
                         </div>
                     @endif
 
-                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
+                    @if(hasOption($options, 'with_right_approval'))
                         <div style="margin-top: 20px;">
-                            @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $identification->right_signature)
+                            @if(hasOption($options, 'with_right_approval_signature'))
                             <div class="ap-approval-with-signature">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $identification->right_signature }}">
+                                <img src="{{ getDOAsset($identification->right_signature) }}">
                                 <p>
                                     {{$approvals->right_approval->name}}
                                 </p>
