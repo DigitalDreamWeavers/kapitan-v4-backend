@@ -259,23 +259,32 @@ if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
         if ($path) {
-            $disk = Storage::disk('spaces'); // assumes 's3' is configured for DO Spaces
+            $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
 
             if ($disk->exists($path)) {
                 $cdn = rtrim(config('app.do_cdn'), '/');
                 $normalizedPath = ltrim($path, '/');
 
+                if (strpos($normalizedPath, 'local/') === 0) {
+                    return $cdn . '/' . $normalizedPath;
+                }
+
+                if (strpos($normalizedPath, 'storage/') !== 0) {
+                    return $cdn . '/storage/' . $normalizedPath;
+                }
+
                 return $cdn . '/' . $normalizedPath;
             }
         }
 
-        if ($fallBack == 'image') {
+        if ($fallBack === 'image') {
             return asset('assets/default_photo.png');
-        } else {
-            return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
         }
+
+        return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
     }
 }
+
 
 if (!function_exists('getFileSizeInMB')) {
     function getFileSizeInMB($request, $fieldName = 'photo')
