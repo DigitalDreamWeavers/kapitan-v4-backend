@@ -2,7 +2,7 @@
 
     <div class="ap-content-watermark">
         @if ($barangay->barangay_logo)
-            <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->barangay_logo }}">
+            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @endif
     </div>
 
@@ -264,15 +264,15 @@
                     <div class="ap-content-photo">
                         @if($document->constituent_type_id == 2)
                             @if($constituent->photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->photo}}">
+                                <img src="{{ getDOAsset($constituent->photo)}}">
                             @endif
                         @elseif($document->constituent_type_id == 3)
                             @if($constituent->owner_photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->owner_photo}}">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}">
                             @endif
                         @elseif($document->constituent_type_id == 4)
                             @if($constituent->owner_photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->owner_photo}}">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}">
                             @endif
                         @endif
                     </div>
@@ -301,7 +301,7 @@
                                 LEFT THUMB
                             </small>
                             <div class="ap-content-photo">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->left_thumbmark}}">
+                                <img src="{{ getDOAsset($constituent->left_thumbmark)}}">
                             </div>
                         </div>
                         @else
@@ -326,7 +326,7 @@
                                 RIGHT THUMB
                             </small>
                             <div class="ap-content-photo">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->right_thumbmark}}">
+                                <img src="{{ getDOAsset($constituent->right_thumbmark)}}">
                             </div>
                         </div>
                         @else
@@ -358,7 +358,7 @@
                         
                         @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $document->left_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature}}">
+                            <img src="{{ getDOAsset($document->left_signature) }}">
                             
                             <p>
                                 {{$approvals->left_approval->name}}
@@ -389,7 +389,7 @@
                         
                         @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature_substitute}}">
+                            <img src="{{ getDOAsset($document->left_signature_substitute) }}">
                             
                             <p>
                                 {{$approvals->left_approval_substitute->name}}
@@ -421,7 +421,7 @@
     
                         @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature }}">
+                            <img src="{{ getDOAsset($document->right_signature) }}">
                             <p>
                                 {{$approvals->right_approval->name}}
                             </p>
@@ -451,7 +451,7 @@
     
                         @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature_substitute }}">
+                            <img src="{{ getDOAsset($document->right_signature_substitute) }}">
                             <p>
                                 {{$approvals->right_approval_substitute->name}}
                             </p>

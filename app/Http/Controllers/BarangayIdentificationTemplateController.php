@@ -84,7 +84,9 @@ class BarangayIdentificationTemplateController extends Controller
             return $response;
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['message' => 'An error occurred while storing the template: ' . $e->getMessage()], 500);
+            return response()->json(['message' => 'An error occurred while storing the template: ' . $e->getMessage(),
+        'line' => $e->getLine(),
+    'file' => $e->getFile()], 500);
         }
     }
 

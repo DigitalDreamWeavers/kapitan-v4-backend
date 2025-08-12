@@ -8,7 +8,7 @@
     </p>
 
     @php
-        $officials = $barangay->officials()->where('registered_domain', 1)->orderBy('order_no', 'asc')->get();
+        $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
     @endphp
 
     <div class="ap-sidebar-list">
@@ -20,7 +20,7 @@
 
                     @if($official->show_certificate_photo)
                         <div class="ap-list-image-large">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $official->photo }}" alt="">
+                            <img src="{{ getDOAsset($official->photo) }}" alt="">
                         </div>
                     @endif
 
@@ -30,7 +30,7 @@
                         </p>
                         @if($official->show_certificate_position)
                             <small class="ap-list-item-subtitle">
-                                {{$official->positionOptions[$official->position_id]}}
+                                {{$official->position->name}}
                             </small>
                         @endif
                     </div>
@@ -43,7 +43,7 @@
                         </p>
                         @if($official->show_certificate_position)
                             <small class="ap-list-item-subtitle">
-                                {{$official->positionOptions[$official->position_id]}}
+                                {{$official->position->name}}
                             </small>
                         @endif
 
@@ -124,15 +124,8 @@
     </div>
 
     <div class="ap-mtop-15">
-        @php
-            $url = env('BARANGAY_ONLINE_URL') . '/documents/' . $document->slug->code;
-            $base64encode = base64_encode(\QrCode::format('png')
-                                            // ->merge(asset('image/logo/vh-favicon.jpg'), 0.2, true)
-                                            ->size(150)
-                                            ->errorCorrection('H')
-                                            ->generate($url));
-        @endphp
-        <img src="data:image/png;base64, {!! $base64encode !!} " width="150" height="150" style="display: block; margin-left: auto; margin-right: auto;">
+        <img src="data:image/png;base64,{{ $qrBase64 }}" width="150" height="150"
+            style="display: block; margin-left: auto; margin-right: auto;">
     </div>
     @endif
 </div>

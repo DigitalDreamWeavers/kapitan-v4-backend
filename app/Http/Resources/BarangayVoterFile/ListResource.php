@@ -19,7 +19,7 @@ class ListResource extends JsonResource
             'file_name' => $this->file_name,
             'file_path' => $this->file_path,
             'status' => $this->statuses[$this->status] ?? 'Unknown',
-            'created_by' => $this->createdBy->profile->fullName(),
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
         ];
     }

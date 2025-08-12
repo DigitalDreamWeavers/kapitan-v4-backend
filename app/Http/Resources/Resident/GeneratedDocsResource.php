@@ -23,7 +23,7 @@ class GeneratedDocsResource extends JsonResource
             'valid_until' => isset($this->content['expiration_date'])
                 ? Carbon::parse($this->content['expiration_date'])->format('F j, Y')
                 : null,
-            'created_by' => $this->createdBy->profile->fullName(),
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
         ];
     }

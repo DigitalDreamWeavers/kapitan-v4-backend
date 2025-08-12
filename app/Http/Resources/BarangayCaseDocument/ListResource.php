@@ -19,7 +19,7 @@ class ListResource extends JsonResource
             'title' => $this->case->title(),
             'case_level' => $this->case_level,
             'name' => $this->name,
-            'created_by' => $this->createdBy->profile->fullName(),
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
         ];
     }
