@@ -1453,12 +1453,11 @@
   /* Firefox, Chrome, Safari, Opera, IE >= 9 (preview) */
   filter: alpha(opacity=25);
   /* for <= IE 8 */
-  width: 300px;
-  height: 300px;
-  top: 100px;
-  left: 70px;
+  width: 175px;
+  height: 175px;
+  top: 25px;
+  left: 30%;
   right: 0;
-  z-index: -1;
 }
 
 .ap-front .ap-content .ap-content-table {

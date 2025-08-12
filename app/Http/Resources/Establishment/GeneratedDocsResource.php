@@ -18,7 +18,7 @@ class GeneratedDocsResource extends JsonResource
             'id' => $this->id,
             'name' => $this->constituent ? $this->constituent->name : 'Not Found',
             'owner' => $this->constituent ? $this->constituent->owner_name : 'Not Found',
-            'created_by' => $this->createdBy->profile->fullName(),
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
         ];
     }

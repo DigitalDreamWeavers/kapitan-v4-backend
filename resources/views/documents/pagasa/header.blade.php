@@ -4,7 +4,7 @@
             <tr>
                 <td width="20%">
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->barangay_logo }}" height="150" width="150">
+                        <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="150" width="150">
                     </div>
                     
                 </td>
@@ -16,7 +16,7 @@
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->city_logo }}" height="150" width="150">
+                        <img src="{{ getDOAsset($barangay->city_logo) }}" height="150" width="150">
                     </div>
                 </td>
             </tr>
@@ -25,7 +25,7 @@
 
     <div class="ap-header-border">
         @if($template->header_border)
-            <img src="{{ env('CDN_URL') . '/storage/' . $template->header_border }}">
+            <img src="{{ getDOAsset($template->header_border) }}">
         @else
             <img src="{{ asset('assets/images/default-border.png') }}">
         @endif

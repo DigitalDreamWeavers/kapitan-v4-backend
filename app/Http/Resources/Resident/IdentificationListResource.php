@@ -16,7 +16,7 @@ class IdentificationListResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'created_by' => $this->createdBy->profile->fullName(),
+            'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
             'constituent' => $this->constituent ? $this->constituent->fullName() : 'Not Found',
         ];

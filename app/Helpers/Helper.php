@@ -317,4 +317,12 @@ if (!function_exists('parseData')) {
         return $toParsed;
     }
 }
+
+if (!function_exists('hasOption')) {
+    function hasOption($data, $key)
+    {
+        return is_array($data) ? !empty($data[$key])
+            : (is_object($data) && !empty($data->$key));
+    }
+}
 ?>
