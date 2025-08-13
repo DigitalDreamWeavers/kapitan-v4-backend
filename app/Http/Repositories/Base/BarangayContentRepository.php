@@ -103,7 +103,7 @@ class BarangayContentRepository
         $barangayContent = BarangayContent::updateOrCreate(
             ['barangay_profile_id' => $barangayProfileId],
             [
-                'content' => $request['content'] ?? ($barangayContent->content ?? null),
+                'content' => $request['contents'] ?? ($barangayContent->contents ?? null),
                 'chairman_message' => $request['chairman_message'] ?? ($barangayContent->chairman_message ?? null),
                 'history_heritage' => $request['history_heritage'] ?? ($barangayContent->history_heritage ?? null),
                 'quick_facts' => $request['quick_facts'] ?? ($barangayContent->quick_facts ?? null),
