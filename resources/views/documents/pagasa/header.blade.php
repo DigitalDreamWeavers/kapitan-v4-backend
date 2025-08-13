@@ -1,13 +1,13 @@
 <div class="ap-header" style="text-align: center; padding-bottom: 1rem;">
     <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">
         <img src="{{ getDOAsset($barangay->barangay_logo) }}" alt="Barangay Logo"
-            style="width: 125px; height: 125px; object-fit: contain;" />
+            style="width: 112px; height: 112px; object-fit: contain;" />
 
         <img src="{{ asset('assets/images/bagong_pilipinas.jpg') }}" alt="Center Logo"
-            style="width: 125px; height: 125px; object-fit: contain;" />
+            style="width: 112px; height: 112px; object-fit: contain;" />
 
         <img src="{{ getDOAsset($barangay->city_logo) }}" alt="City Logo"
-            style="width: 125px; height: 125px; object-fit: contain;" />
+            style="width: 112px; height: 112px; object-fit: contain;" />
     </div>
 
     <!-- Header Text -->
