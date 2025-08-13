@@ -4,7 +4,7 @@
         BARANGAY OFFICIALS
     </p>
     <p class="ap-sidebar-subtitle">
-        {{$barangay->start_term}} - {{$barangay->end_term}}
+        2023 - 2026
     </p>
 
     @php
