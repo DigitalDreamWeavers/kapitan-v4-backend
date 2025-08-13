@@ -1,11 +1,11 @@
 <div class="ap-content-content">
-    <div class="ap-content-watermark">
+    <!-- <div class="ap-content-watermark">
         @if($barangay->barangay_logo)
             <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @else
             <img src="{{ asset('assets/app_icon.png') }}">
         @endif
-    </div>
+    </div> -->
 
     {{-- <p class="ap-content-title">
         @if(property_exists($content, 'title') && $content->title)

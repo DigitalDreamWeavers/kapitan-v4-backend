@@ -164,7 +164,8 @@ class BarangayDocumentRepository
             ->setOption('margin-bottom', '0mm')
             ->setOption('margin-top', '0mm')
             ->setOption('margin-right', '0mm')
-            ->setOption('margin-left', '0mm');
+            ->setOption('margin-left', '0mm')
+            ->setOption('background', true);
 
         $pdfOutput = $pdf->output();
 

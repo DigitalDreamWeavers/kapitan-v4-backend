@@ -6,7 +6,6 @@
   text-align: center;
   border: 1px solid black;
 ">
-
     <div style="margin-top: 5px; padding: 0;">
         <p class="ap-sidebar-title" style="font-weight: bold; margin: 0; padding: 0;">
             BARANGAY OFFICIALS

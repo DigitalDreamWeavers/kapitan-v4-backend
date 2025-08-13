@@ -23,10 +23,16 @@
         page-break-before: avoid;
         page-break-after: avoid;
     }
+
+    body {
+        background: url("{{ getDOAsset($document->profile->barangay_logo, "blank") }}") no-repeat;
+        background-size: 700px auto;
+        background-position: 80% center; /* less than 50% means move left */
+    }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
-    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif;">
+    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif; background-color: rgba(255, 255, 255, 0.8); /* white, 80% opaque */">
 
         @php
             $barangay = $document->profile;
