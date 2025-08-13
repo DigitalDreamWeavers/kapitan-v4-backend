@@ -262,9 +262,7 @@ if (!function_exists('getDOAsset')) {
 
         if (strpos($modifiedPath, 'local/') === 0) {
             $modifiedPath = $path;
-        }
-
-        if (strpos($modifiedPath, 'storage/') !== 0) {
+        } elseif (strpos($modifiedPath, 'storage/') !== 0) {
             $modifiedPath = 'storage/' . $path;
         }
 
