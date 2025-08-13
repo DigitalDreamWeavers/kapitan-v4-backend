@@ -1,27 +1,23 @@
-<div class="ap-header">
-    <table class="ap-header-table">
-        <tbody>
-            <tr>
-                <td width="20%">
-                    <div class="ap-header-logo">
-                        <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="150" width="150">
-                    </div>
-                    
-                </td>
-                <td class="ap-header-table-text" width="60%">
-                    <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                    <p class="ap-header-city">{{strtoupper($barangay->city_name)}}</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->barangay_name)}}</p>
-                    <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAY</p>
-                </td>
-                <td width="20%">
-                    <div class="ap-header-logo">
-                        <img src="{{ getDOAsset($barangay->city_logo) }}" height="150" width="150">
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+<div class="ap-header" style="text-align: center; padding-bottom: 1rem;">
+    <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">
+        <img src="{{ getDOAsset($barangay->barangay_logo) }}" alt="Barangay Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
+
+        <img src="{{ asset('assets/images/bagong_pilipinas.jpg') }}" alt="Center Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
+
+        <img src="{{ getDOAsset($barangay->city_logo) }}" alt="City Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
+    </div>
+
+    <!-- Header Text -->
+    <div style="margin-top: 0.5rem;">
+        <p class="ap-header-republic" style="font-weight: bold; font-size: 17px; margin:0;">REPUBLIC OF THE PHILIPPINES
+        </p>
+        <p class="ap-header-city" style="font-weight: bold; font-size: 17px; margin:0;">CITY OF OLONGAPO</p>
+        <p class="ap-header-barangay" style="font-weight: bold; font-size: 17px; margin:0;">BARANGAY PAG-ASA</p>
+        <p class="ap-header-office" style="font-weight: bold; font-size: 23px;">OFFICE OF THE PUNONG BARANGAY</p>
+    </div>
 
     <div class="ap-header-border">
         @if($template->header_border)
@@ -31,5 +27,3 @@
         @endif
     </div>
 </div>
-
-

@@ -46,7 +46,7 @@ class StoreRequest extends FormRequest
 
         if ($doc->inputs) {
             foreach ($inputs as $input) {
-                $validations[$input['key']] = ['required', 'string', 'max:255'];
+                $validations[$input['key']] = ['nullable', 'string', 'max:255'];
             }
         }
 

@@ -643,7 +643,7 @@
 
     <div class="ap-content-tagline">
         <p>
-            "{{$barangay->tagline}}"
+            "This certification in not valid without the official dry seal."
         </p>
     </div>
 
