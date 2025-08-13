@@ -258,20 +258,22 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
-        if ($path) {
+        $modifiedPath = $path;
+
+        if (strpos($modifiedPath, 'storage/') !== 0) {
+            $modifiedPath = 'storage/' . $path;
+        }
+
+        if (strpos($modifiedPath, 'local/') === 0) {
+            $modifiedPath = $path;
+        }
+
+        if ($modifiedPath) {
             $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
 
-            if ($disk->exists($path)) {
+            if ($disk->exists($modifiedPath)) {
                 $cdn = rtrim(config('app.do_cdn'), '/');
                 $normalizedPath = ltrim($path, '/');
-
-                if (strpos($normalizedPath, 'local/') === 0) {
-                    return $cdn . '/' . $normalizedPath;
-                }
-
-                if (strpos($normalizedPath, 'storage/') !== 0) {
-                    return $cdn . '/storage/' . $normalizedPath;
-                }
 
                 return $cdn . '/' . $normalizedPath;
             }
