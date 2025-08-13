@@ -260,12 +260,12 @@ if (!function_exists('getDOAsset')) {
     {
         $modifiedPath = $path;
 
-        if (strpos($modifiedPath, 'storage/') !== 0) {
-            $modifiedPath = 'storage/' . $path;
-        }
-
         if (strpos($modifiedPath, 'local/') === 0) {
             $modifiedPath = $path;
+        }
+
+        if (strpos($modifiedPath, 'storage/') !== 0) {
+            $modifiedPath = 'storage/' . $path;
         }
 
         if ($modifiedPath) {
