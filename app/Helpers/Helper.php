@@ -273,7 +273,7 @@ if (!function_exists('getDOAsset')) {
 
             if ($disk->exists($modifiedPath)) {
                 $cdn = rtrim(config('app.do_cdn'), '/');
-                $normalizedPath = ltrim($path, '/');
+                $normalizedPath = ltrim($modifiedPath, '/');
 
                 return $cdn . '/' . $normalizedPath;
             }
