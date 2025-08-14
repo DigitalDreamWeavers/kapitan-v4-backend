@@ -13,5 +13,7 @@ Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay p
     Route::get('/news', [BarangayContentController::class, 'news']);
     Route::get('/socials', [BarangayContentController::class, 'socials']);
     Route::get('/adjacent-locations', [BarangayContentController::class, 'adjacentLocations']);
+    Route::get('/facilities', [BarangayContentController::class, 'facilities']);
+    Route::get('/location-and-physical-features', [BarangayContentController::class, 'locationAndPhysicalFeatures']);
     Route::post('/', [BarangayContentController::class, 'update']);
 });
