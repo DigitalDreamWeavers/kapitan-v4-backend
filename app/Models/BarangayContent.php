@@ -21,6 +21,8 @@ class BarangayContent extends Model
         'news',
         'socials',
         'adjacent_locations',
+        'location_and_physical_features',
+        'facilities',
         'created_by',
         'updated_by',
         'deleted_by',
@@ -34,6 +36,23 @@ class BarangayContent extends Model
         'news' => 'json',
         'socials' => 'json',
         'adjacent_locations' => 'json',
+        'facilities' => 'json',
+    ];
+
+    public $noticeBoardCategories = [
+        1 => 'Programs & Projects',
+        2 => 'Executive Order',
+        3 => 'Ordinance',
+        4 => 'Resolution',
+        5 => 'Full Disclosure',
+        6 => 'Bid & Awards',
+    ];
+
+    public $bidStages = [
+        1 => 'Invitation to Bid',
+        2 => 'Opening of Bids',
+        3 => 'Notice of Award',
+        4 => 'Notice to Proceed',
     ];
 
     public function barangayProfile()
