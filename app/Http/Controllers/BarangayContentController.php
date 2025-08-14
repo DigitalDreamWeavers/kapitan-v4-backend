@@ -23,7 +23,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || !$contents->content) {
             return response()->json(['message' => 'No contents found'], 404);
         }
 
@@ -36,7 +36,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || !$contents->chairman_message) {
             return response()->json(['message' => 'No chairman message found'], 404);
         }
 
@@ -47,7 +47,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || !$contents->history_heritage) {
             return response()->json(['message' => 'No history found'], 404);
         }
 
@@ -58,7 +58,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->quick_facts)) {
             return response()->json(['message' => 'No quick facts found'], 404);
         }
 
@@ -69,19 +69,43 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->notice_boards)) {
             return response()->json(['message' => 'No notice boards found'], 404);
         }
 
-        return response()->json(collect($contents->notice_boards)->map(function ($board) {
-            return [
-                'date' => $board['date'],
-                'title' => $board['title'],
-                'content' => $board['content'],
-                'document' => isset($board['document']) ? getDOAsset($board['document']) : null,
-            ];
-        }));
+        return response()->json(
+            collect($contents->notice_boards)->map(function ($board) {
+                $barangayContentModel = new BarangayContent();
+
+                return [
+                    'date' => $board['date'],
+                    'title' => $board['title'],
+                    'content' => $board['content'],
+                    'document' => isset($board['document']) ? getDOAsset($board['document']) : null,
+                    'category' => $board['category'] !== null
+                        ? [
+                            'id' => $board['category'],
+                            'name' => $barangayContentModel->noticeBoardCategories[$board['category']]
+                        ] ?? null
+                        : null,
+                    'additional_details' => isset($board['additional_details'])
+                        ? collect($board['additional_details'])->map(function ($detail) use ($barangayContentModel) {
+                            return [
+                                'stage' => isset($detail['stage'])
+                                    ? [
+                                        'id' => $detail['stage'],
+                                        'name' => $barangayContentModel->noticeBoardCategories[$detail['stage']]
+                                    ] ?? null
+                                    : null,
+                                'document' => isset($detail['document']) ? getDOAsset($detail['document']) : null,
+                            ];
+                        })
+                        : null,
+                ];
+            })
+        );
     }
+
 
     public function trivia()
     {
@@ -100,7 +124,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->trivias)) {
             return response()->json(['message' => 'No trivias found'], 404);
         }
 
@@ -111,7 +135,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->tourists_spots)) {
             return response()->json(['message' => 'No tourists spots found'], 404);
         }
 
@@ -129,7 +153,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->news)) {
             return response()->json(['message' => 'No news found'], 404);
         }
 
@@ -151,7 +175,7 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->socials)) {
             return response()->json(['message' => 'No socials found'], 404);
         }
 
@@ -162,13 +186,41 @@ class BarangayContentController extends Controller
     {
         $contents = BarangayContent::first();
 
-        if (!$contents) {
+        if (!$contents || empty($contents->adjacent_locations)) {
             return response()->json(['message' => 'No adjacent locations found'], 404);
         }
 
         return response()->json($contents->adjacent_locations);
     }
 
+    public function locationAndPhysicalFeatures()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents || !$contents->location_and_physical_features) {
+            return response()->json(['message' => 'No location and physical features found'], 404);
+        }
+
+        return response()->json($contents->location_and_physical_features);
+    }
+
+    public function facilities()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents || empty($contents->facilities)) {
+            return response()->json(['message' => 'No facilities found'], 404);
+        }
+
+        return response()->json(collect($contents->facilities)->map(function ($facility) {
+            return [
+                'name' => $facility['name'],
+                'photos' => $facility['photos'] ? collect($facility['photos'])->map(function ($photo) {
+                    return getDOAsset($photo);
+                })->toArray() : [],
+            ];
+        }));
+    }
 
     public function update(UpdateRequest $request)
     {
