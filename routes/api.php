@@ -6,22 +6,10 @@ use App\Http\Controllers\AuthController;
 
 
 //Central Routes
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::get('/verify-token/{token}', [AuthController::class, 'verifyToken']);
 Route::post('/reset-password/{token}', [AuthController::class, 'resetPassword']);
-
-// Barangay Organization Routes
-Route::prefix('barangay-org')->group(function () {
-    Route::get('/', function () {
-        return response()->json(['message' => 'Barangay Organization API']);
-    });
-    include base_path('routes/api/barangay-org/base.php');
-});
 
 Route::middleware(['auth:sanctum', 'tenant.activated'])
     ->prefix('{tenant}')
