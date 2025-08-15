@@ -10,17 +10,13 @@ class Notification extends Model
         'user_id',
         'title',
         'message',
-        'data',
-        'is_read',
+        'path',
+        'read_at',
         'sent_at',
 
         'created_by',
         'updated_by',
         'deleted_by',
-    ];
-
-    protected $casts = [
-        'data' => 'json'
     ];
 
     public $types = [

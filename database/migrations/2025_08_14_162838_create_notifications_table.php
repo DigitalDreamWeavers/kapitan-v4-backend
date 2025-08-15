@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->string('title');
             $table->text('message');
             $table->tinyInteger('type')->default(1); // 1 info, 2 warning, 3 success, 4 error, 5 system
-            $table->json('data')->nullable(); // Additional data related to the notification
+            $table->string('path')->nullable(); // Path to the notification resource, if applicable
             $table->dateTime('read_at')->nullable(); // Timestamp when the notification was read
             $table->dateTime('sent_at')->nullable(); // Timestamp when the notification was sent
 

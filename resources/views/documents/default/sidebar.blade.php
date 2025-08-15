@@ -114,7 +114,7 @@
 
             @endphp
 
-            <img src="data:image/png;base64,{{ $qrBase64 }}" width="150" height="150"
+            <img src="data:image/png;base64,{{ $qrBase64 }}" width="100" height="100"
                 style="display: block; margin-left: auto; margin-right: auto;">
         </div>
     @endif
