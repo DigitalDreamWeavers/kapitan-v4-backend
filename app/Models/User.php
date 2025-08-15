@@ -98,6 +98,16 @@ class User extends Authenticatable
         return $this->hasMany(Activity::class, 'created_by');
     }
 
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class, 'user_id');
+    }
+
+    public function hasPermission($permission)
+    {
+        return $this->permissions()->contains('name', $permission);
+    }
+
     public function assignRole($roleName, $barangayProfileId = null)
     {
         $profileId = tenant('id') ?? $barangayProfileId;
