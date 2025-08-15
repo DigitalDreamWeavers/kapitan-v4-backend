@@ -27,6 +27,11 @@ class Notification extends Model
         5 => 'system',
     ];
 
+    protected $casts = [
+        'read_at' => 'datetime',
+        'sent_at' => 'datetime',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -34,19 +39,22 @@ class Notification extends Model
 
     public function scopeUnread($query)
     {
-        return $query->where('is_read', false);
+        return $query->whereNull('read_at');
+    }
+
+    public function scopeRead($query)
+    {
+        return $query->whereNotNull('read_at');
     }
 
     public function markAsRead()
     {
-        $this->is_read = true;
         $this->read_at = now();
         $this->save();
     }
 
     public function markAsUnread()
     {
-        $this->is_read = false;
         $this->read_at = null;
         $this->save();
     }

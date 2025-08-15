@@ -18,9 +18,9 @@ class ListResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'message' => $this->message,
-            'data' => $this->data,
-            'is_read' => $this->is_read,
-            'sent_at' => $this->sent_at
+            'path' => $this->path,
+            'read_at' => $this->read_at ? $this->read_at->diffForHumans() : null,
+            'sent_at' => $this->sent_at ? $this->sent_at->diffForHumans() : null,
         ];
     }
 }
