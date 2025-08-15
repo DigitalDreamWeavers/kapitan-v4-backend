@@ -131,10 +131,10 @@ class UpdateRequest extends FormRequest
             'work_experiences.*.end_date' => ['nullable', 'digits:4', 'gte:work_experiences.*.start_date'],
 
             // emergency contact
-            'emergency_contact' => ['required', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
-            'emergency_contact.name' => ['required', 'string', 'max:255'],
-            'emergency_contact.address' => ['required_with:emergency_contact.name', 'string', 'max:255'],
-            'emergency_contact.contact_no' => ['required_with:emergency_contact.name', 'string', 'max:15', new ValidPhoneNumber],
+            'emergency_contact' => ['nullable', 'array'], // { 'name', 'address', 'contact_no', 'relationship' }
+            'emergency_contact.name' => ['nullable', 'string', 'max:255'],
+            'emergency_contact.address' => ['nullable', 'string', 'max:255'],
+            'emergency_contact.contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
         ];
     }
 }
