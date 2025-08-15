@@ -47,6 +47,7 @@ class UpdateRequest extends FormRequest
             'contents' => ['nullable', 'string'],
             'chairman_message' => ['nullable', 'string'],
             'history_heritage' => ['nullable', 'string'],
+            'introduction' => ['nullable', 'string'],
 
             // quick facts
             'quick_facts' => ['nullable', 'array'],

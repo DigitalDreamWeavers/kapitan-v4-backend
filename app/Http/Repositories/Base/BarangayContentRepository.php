@@ -166,6 +166,7 @@ class BarangayContentRepository
             ['barangay_profile_id' => $barangayProfileId],
             [
                 'content' => $request['contents'] ?? ($barangayContent->content ?? null),
+                'introduction' => $request['introduction'] ?? ($barangayContent->introduction ?? null),
                 'chairman_message' => $request['chairman_message'] ?? ($barangayContent->chairman_message ?? null),
                 'history_heritage' => $request['history_heritage'] ?? ($barangayContent->history_heritage ?? null),
                 'quick_facts' => $request['quick_facts'] ?? ($barangayContent->quick_facts ?? null),

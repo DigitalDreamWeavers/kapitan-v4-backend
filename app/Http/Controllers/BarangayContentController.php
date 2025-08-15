@@ -32,6 +32,17 @@ class BarangayContentController extends Controller
         );
     }
 
+    public function introduction()
+    {
+        $contents = BarangayContent::first();
+
+        if (!$contents || !$contents->introduction) {
+            return response()->json(['message' => 'No introduction found'], 404);
+        }
+
+        return response()->json($contents->introduction);
+    }
+
     public function chairmanMessage()
     {
         $contents = BarangayContent::first();

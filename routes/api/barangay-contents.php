@@ -3,6 +3,7 @@
 use App\Http\Controllers\BarangayContentController;
 Route::prefix('barangay-contents')->middleware(['hasPermission:manage barangay profile'])->group(function () {
     Route::get('/contents', [BarangayContentController::class, 'contents']);
+    Route::get('/introduction', [BarangayContentController::class, 'introduction']);
     Route::get('/chairman-message', [BarangayContentController::class, 'chairmanMessage']);
     Route::get('/history-heritage', [BarangayContentController::class, 'historyHeritage']);
     Route::get('/quick-facts', [BarangayContentController::class, 'quickFacts']);

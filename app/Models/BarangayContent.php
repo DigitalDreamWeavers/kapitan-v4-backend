@@ -12,6 +12,7 @@ class BarangayContent extends Model
     protected $fillable = [
         'barangay_profile_id',
         'content',
+        'introduction',
         'chairman_message',
         'history_heritage',
         'quick_facts',
