@@ -335,7 +335,7 @@ class ResidentRepository
             'code' => $resident->code,
             'full_name' => $resident->fullName(),
             'age' => $resident->age(),
-            'barangay_position' => $resident->information->barangay_position ? $resident->information->barangay_position['position'] : null,
+            'barangay_position' => $resident->information->barangay_position ? parseData($resident->information->barangay_position)['position'] : null,
             'civil_status' => $resident->information->civil_status ? $residentInformationModel->civilStatuses[$resident->information->civil_status] : 'N/A',
             'contact_no' => $resident->contact_no,
             'latitude' => $resident->information->latitude,
@@ -505,9 +505,9 @@ class ResidentRepository
                     'senior_citizen_id' => $resident->information->government_ids['senior_citizen_id'] ?? null,
                 ],
                 'barangay' => [
-                    'position' => $resident->information->barangay_position['position'] ?? null,
-                    'start_date' => $resident->information->barangay_position['start_date'] ? Carbon::parse($resident->information->barangay_position['start_date'])->format('Y-m-d') : null,
-                    'end_date' => $resident->information->barangay_position['end_date'] ? Carbon::parse($resident->information->barangay_position['end_date'])->format('Y-m-d') : null,
+                    'position' => $resident->information->barangay_position ? parseData($resident->information->barangay_position)['position'] : null,
+                    'start_date' => $resident->information->barangay_position ? parseData($resident->information->barangay_position)['start_date'] ? Carbon::parse(parseData($resident->information->barangay_position)['start_date'])->format('Y-m-d') : null : null,
+                    'end_date' => $resident->information->barangay_position ? parseData($resident->information->barangay_position)['end_date'] ? Carbon::parse(parseData($resident->information->barangay_position)['end_date'])->format('Y-m-d') : null : null,
                 ],
             ],
             "emergency_contact" => [
