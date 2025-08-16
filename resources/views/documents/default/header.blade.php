@@ -1,63 +1,23 @@
-<div class="ap-header">
-    <table class="ap-header-table">
-        <tbody>
-            <tr>
-                <td width="20%">
-                    <div class="ap-header-logo">
-                        @if($barangay->barangay_logo)
-                            <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="150" width="150">
-                        @else
-                            <div style="
-                                                    width: 100px;
-                                                    height: 100px;
-                                                    background-color: #e5e5e5;
-                                                    color: #555;
-                                                    font-size: 14px;
-                                                    font-weight: bold;
-                                                    border-radius: 50%;
-                                                    display: flex;
-                                                    align-items: center;
-                                                    justify-content: center;
-                                                    text-align: center;
-                                                ">
-                                {{ $initials ?: 'NO LOGO' }}
-                            </div>
-                        @endif
-                    </div>
+<div class="ap-header" style="text-align: center; padding-bottom: 1rem;">
+    <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">
+        <img src="{{ getDOAsset($barangay->barangay_logo) }}" alt="Barangay Logo"
+            style="width: 112px; height: 112px; object-fit: contain;" />
 
-                </td>
-                <td class="ap-header-table-text" width="60%">
-                    <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                    <p class="ap-header-city">{{strtoupper($barangay->barangay->name)}}</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->city->name)}}</p>
-                    <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAY</p>
-                </td>
-                <td width="20%">
-                    <div class="ap-header-logo">
-                        @if($barangay->city_logo)
-                            <img src="{{ getDOAsset($barangay->city_logo)  }}" height="150" width="150">
-                        @else
-                            <div style="
-                                                    width: 100px;
-                                                    height: 100px;
-                                                    background-color: #e5e5e5;
-                                                    color: #555;
-                                                    font-size: 14px;
-                                                    font-weight: bold;
-                                                    border-radius: 50%;
-                                                    display: flex;
-                                                    align-items: center;
-                                                    justify-content: center;
-                                                    text-align: center;
-                                                ">
-                                {{ $initials ?: 'NO LOGO' }}
-                            </div>
-                        @endif
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        <img src="{{ asset('assets/images/bagong_pilipinas.jpg') }}" alt="Center Logo"
+            style="width: 112px; height: 112px; object-fit: contain;" />
+
+        <img src="{{ getDOAsset($barangay->city_logo) }}" alt="City Logo"
+            style="width: 112px; height: 112px; object-fit: contain;" />
+    </div>
+
+    <!-- Header Text -->
+    <div style="margin-top: 0.5rem;">
+        <p class="ap-header-republic" style="font-weight: bold; font-size: 17px; margin:0;">REPUBLIC OF THE PHILIPPINES
+        </p>
+        <p class="ap-header-city" style="font-weight: bold; font-size: 17px; margin:0;">{{ strtoupper($barangay->city->name) }}</p>
+        <p class="ap-header-barangay" style="font-weight: bold; font-size: 17px; margin:0;">BARANGAY {{ strtoupper($barangay->barangay->name) }}</p>
+        <p class="ap-header-office" style="font-weight: bold; font-size: 23px;">OFFICE OF THE PUNONG BARANGAY</p>
+    </div>
 
     <div class="ap-header-border">
         @if($template->header_border)
