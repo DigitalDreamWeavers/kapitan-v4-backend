@@ -80,6 +80,7 @@ class BarangayTemplate extends Model
     public function toArray()
     {
         $arr = [
+            'id' => $this->id,
             'code' => $this->code,
             'constituent_type' => [
                 'id' => $this->constituent_type_id,

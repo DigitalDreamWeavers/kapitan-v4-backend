@@ -104,6 +104,7 @@ class BarangayBlotter extends Model
     ];
 
     public $modes = [
+        0 => 'N/A',
         1 => 'ONSITE',
         2 => 'ONLINE',
     ];
