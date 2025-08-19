@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Repositories\PrimeAI\ChatAIRepository;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Http\Repositories\PrimeAI\ChatAIRepository;
 use App\Http\Repositories\Base\BarangayDocumentRepository;
 use App\Http\Repositories\PrimeAI\BarangayDocumentAIRepository;
 
@@ -29,7 +30,20 @@ class ChatController extends Controller
         $state = $this->chatAIRepository->getSessionState($sessionId);
 
         // Detect topic (may switch active topic)
-        $this->chatAIRepository->detectTopic($userMessage, $state);
+        if ($state['active_topic'] === 'generate_documents') {
+            $wordsToIgnore = ['certificate of'];
+
+            if (!Str::contains(strtolower($userMessage), $wordsToIgnore)) {
+                $this->chatAIRepository->detectTopic($userMessage, $state);
+            }
+        } elseif ($state['active_topic'] === 'generate_identifications') {
+            $this->chatAIRepository->detectTopic($userMessage, $state);
+        } elseif ($state['active_topic'] === 'generate_reports') {
+            $this->chatAIRepository->detectTopic($userMessage, $state);
+        } else {
+            $this->chatAIRepository->detectTopic($userMessage, $state);
+        }
+
 
         if ($this->chatAIRepository->isGreeting($userMessage)) {
             $state['active_topic'] = 'greet';

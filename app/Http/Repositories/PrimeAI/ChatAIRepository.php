@@ -115,27 +115,26 @@ class ChatAIRepository
     public function detectTopic(string $userMessage, array &$state): void
     {
         $keywords = [
-            'generate_documents' => ['document', 'certificate'],
-            'generate_identifications' => ['id', 'identification', 'card', 'badge'],
-            'generate_reports' => ['report', 'summary', 'statistics', 'analytics'],
+            'generate_documents' => ['document', 'documents', 'certificate', 'certificates', 'certification', 'certifications'],
+            'generate_identifications' => ['id', 'identification', 'identification card'],
+            'generate_reports' => ['report', 'reports'],
         ];
 
         foreach ($keywords as $topic => $words) {
             foreach ($words as $word) {
-                if (stripos($userMessage, $word) !== false) {
-                    // ✅ Reset topic if it already exists
+                if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $userMessage)) {
+
                     $state['topics'][$topic] = [
                         'step' => 'start'
                     ];
-
-                    // ✅ Make this the active topic
                     $state['active_topic'] = $topic;
 
-                    return; // stop after first match
+                    return;
                 }
             }
         }
     }
+
 
     public function getSessionState($sessionId)
     {
