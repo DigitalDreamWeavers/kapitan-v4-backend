@@ -55,20 +55,33 @@ class ChatAIRepository
     public $textsToIgnore = [
         "its",
         "it is",
+        "for",
+        "for the",
+        "for a",
+        "for an",
         "this is",
         "that is",
-        "for",
-        "about",
-        "regarding",
-        "with",
-        "on behalf of",
-        "belonging to",
-        "named",
-        "by",
-        "on",
-        "from",
-        "to",
+        "there is",
+        "there are",
+        "please",
+        "kindly",
+        "can you",
+        "could you",
+        "i need",
+        "i want",
+        "i would like",
+        "request for",
+        "make me",
+        "create",
+        "generate",
+        "give me",
+        "issue",
+        "provide",
+        "need",
+        "want",
+        "show me",
     ];
+
 
     public function isThankYou(string $message): bool
     {
@@ -120,15 +133,43 @@ class ChatAIRepository
             'generate_reports' => ['report', 'reports'],
         ];
 
+        $resetWords = [
+            'redo',
+            'restart',
+            'start again',
+            'start over',
+            'another',
+            'new',
+            'create again',
+            'do again',
+            'reset',
+            'make another',
+            'generate another',
+            'let\'s redo',
+        ];
+
+        $lowerMessage = strtolower($userMessage);
+
         foreach ($keywords as $topic => $words) {
             foreach ($words as $word) {
-                if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $userMessage)) {
+                if (preg_match('/\b' . preg_quote($word, '/') . '\b/i', $lowerMessage)) {
 
-                    $state['topics'][$topic] = [
-                        'step' => 'start'
-                    ];
+                    // Check if message contains reset keywords
+                    $wantsReset = false;
+                    foreach ($resetWords as $reset) {
+                        if (str_contains($lowerMessage, $reset)) {
+                            $wantsReset = true;
+                            break;
+                        }
+                    }
+
+                    // If switching topics or wants reset → clear topic state
+                    if ($wantsReset || $state['active_topic'] !== $topic) {
+                        $state['topics'][$topic] = []; // clear old state
+                        $state['topics'][$topic]['step'] = 'start'; // set fresh step
+                    }
+
                     $state['active_topic'] = $topic;
-
                     return;
                 }
             }
