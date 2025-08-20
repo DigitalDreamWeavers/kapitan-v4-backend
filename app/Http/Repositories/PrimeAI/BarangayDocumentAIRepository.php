@@ -7,6 +7,7 @@ use App\Models\Establishment;
 use App\Models\Resident;
 use App\Models\BarangayDocument;
 use App\Models\BarangayTemplate;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Repositories\PrimeAI\ChatAIRepository;
@@ -26,8 +27,6 @@ class BarangayDocumentAIRepository
 
     public function generateDocument($state, $sessionId)
     {
-        $content = $state['topics']['generate_documents']['document']['content']['body'];
-
         // Replace inputs
         foreach ($state['topics']['generate_documents']['document']['inputs'] as &$inputDef) {
             $label = $inputDef['label'];
@@ -44,6 +43,33 @@ class BarangayDocumentAIRepository
             $constituent = Establishment::find($state['topics']['generate_documents']['constituent']['id']);
         } else if ($state['topics']['generate_documents']['constituent_type']['id'] === 4) {
             $constituent = Building::find($state['topics']['generate_documents']['constituent']['id']);
+        }
+
+        // issuance date
+        if ($state['topics']['generate_documents']['document']['options']['with_issuance_date'] == 1) {
+            $state['topics']['generate_documents']['document']['content']['issuance_date'] = Carbon::now()->format('Y-m-d');
+        }
+
+        // expiration date
+        if ($state['topics']['generate_documents']['document']['options']['with_expiration_date'] == 1) {
+            $expirationOptions = $state['topics']['generate_documents']['document']['options']['expiration_date'];
+
+            if (!empty($expirationOptions['specific'])) {
+                $state['topics']['generate_documents']['document']['content']['expiration_date'] = Carbon::parse($expirationOptions['specific'])->format('Y-m-d');
+            } else {
+                $monthsToAdd = isset($expirationOptions['months']) ? (int) $expirationOptions['months'] : 12;
+                $state['topics']['generate_documents']['document']['content']['expiration_date'] = Carbon::now()->addMonths($monthsToAdd)->format('Y-m-d');
+            }
+        }
+
+        // barangay id
+        if ($state['topics']['generate_documents']['document']['options']['with_barangay_id'] == 1) {
+            $state['topics']['generate_documents']['document']['content']['barangay_id'] = tenant('code');
+        }
+
+        // constituent code
+        if ($state['topics']['generate_documents']['document']['options']['with_res_cert_no'] === 1) {
+            $state['topics']['generate_documents']['document']['content']['res_cert_no'] = $constituent->code;
         }
 
         $newDocument = BarangayDocument::create([
@@ -102,9 +128,9 @@ class BarangayDocumentAIRepository
         });
 
         if (empty($missing)) {
-            $state['topics']['generate_documents']['step'] = 'generate_document';
+            $state['topics']['generate_documents']['step'] = 'ask_options';
             $this->chatAIRepository->updateSessionState($sessionId, $state);
-            return $this->generateDocument($state, $sessionId);
+            return $this->askOptions($state, $sessionId);
         }
 
         $next = reset($missing);
@@ -116,15 +142,143 @@ class BarangayDocumentAIRepository
         ]);
     }
 
+    private function askOptions($state, $sessionId)
+    {
+        $options = $state['topics']['generate_documents']['document']['options'] ?? [];
+
+        if (empty($options)) {
+            $state['topics']['generate_documents']['step'] = 'generate_document';
+            $this->chatAIRepository->updateSessionState($sessionId, $state);
+
+            return $this->generateDocument($state, $sessionId);
+        }
+
+        // Define which options require extra inputs
+        $optionsNeedToAsk = [
+            'with_or_no' => ['or_no'],
+            'with_ctc_no' => ['ctc_no', 'ctc_date']
+        ];
+
+        foreach ($options as $optKey => $optValue) {
+            // only check boolean-ish values
+            if (!is_numeric($optValue)) {
+                continue;
+            }
+
+            // if option is enabled and needs to ask
+            if ($optValue == 1 && isset($optionsNeedToAsk[$optKey])) {
+                $missing = [];
+                foreach ($optionsNeedToAsk[$optKey] as $requiredField) {
+                    if (empty($state['topics']['generate_documents']['document']['content'][$requiredField] ?? null)) {
+                        $missing[] = $requiredField;
+                    }
+                }
+
+                if (!empty($missing)) {
+                    // Switch to ask_option_inputs mode
+                    $state['topics']['generate_documents']['step'] = 'ask_option_inputs';
+                    $state['topics']['generate_documents']['current_option'] = $optKey;
+                    $state['topics']['generate_documents']['missing_inputs'] = $missing;
+
+                    // Prime the FIRST input to ask
+                    $nextInput = array_shift($missing);
+                    $state['topics']['generate_documents']['missing_inputs'] = $missing;
+                    $state['topics']['generate_documents']['last_input'] = $nextInput;
+
+                    $this->chatAIRepository->updateSessionState($sessionId, $state);
+
+                    return response()->json([
+                        'reply' => "Please provide the value for **{$nextInput}**."
+                    ]);
+                }
+            }
+        }
+
+        // If no options need inputs, proceed
+        $state['topics']['generate_documents']['step'] = 'generate_document';
+        $this->chatAIRepository->updateSessionState($sessionId, $state);
+        return $this->generateDocument($state, $sessionId);
+    }
+
+    private function askForOptionsInput($state, $sessionId, $userMessage)
+    {
+        $missingInputs = $state['topics']['generate_documents']['missing_inputs'] ?? [];
+
+        // Save last provided input
+        $lastAsked = $state['topics']['generate_documents']['last_input'] ?? null;
+        if ($lastAsked && !empty($userMessage)) {
+            if ($lastAsked === 'ctc_date') {
+                try {
+                    // Try to parse the date
+                    $parsedDate = Carbon::parse($userMessage)->format('Y-m-d');
+                    $state['topics']['generate_documents']['document']['content'][$lastAsked] = $parsedDate;
+                } catch (\Exception $e) {
+                    // Parsing failed → ask again
+                    return response()->json([
+                        'reply' => "⚠️ Invalid date format. Please enter a valid date (e.g., `2025-08-06`, `Aug 6, 2025`, `August 6, 2025`)."
+                    ]);
+                }
+            } else {
+                // Default: store as plain string
+                $state['topics']['generate_documents']['document']['content'][$lastAsked] = $userMessage;
+            }
+        }
+
+        if (empty($missingInputs)) {
+            // Done → back to ask_options (in case another option also needs inputs)
+            $state['topics']['generate_documents']['step'] = 'ask_options';
+            unset($state['topics']['generate_documents']['last_input']);
+
+            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            return $this->handleDocumentTopic($userMessage, $state, $sessionId);
+        }
+
+        // Continue with the next missing input
+        $nextInput = array_shift($missingInputs);
+        $state['topics']['generate_documents']['missing_inputs'] = $missingInputs;
+        $state['topics']['generate_documents']['last_input'] = $nextInput;
+
+        $this->chatAIRepository->updateSessionState($sessionId, $state);
+
+        $rawInput = $state['topics']['generate_documents']['last_input'];
+
+        $formattedInput = str_replace('_', ' ', $rawInput);
+        $formattedInput = ucwords($formattedInput);
+
+        return response()->json([
+            'reply' => "Please provide the value for **{$formattedInput}**."
+        ]);
+    }
+
+
     public function parseInputsFromMessage($message, $inputs)
     {
         $data = [];
+
         foreach ($inputs as $input) {
-            $label = strtolower($input['label']);
-            if (preg_match("/{$label}[: ]+([^\n]+)/i", strtolower($message), $matches)) {
-                $data[$input['label']] = trim($matches[1]);
+            $textsToIgnore = [
+                "{$input['label']} is",
+                "{$input['label']} is a",
+                "{$input['label']} is an",
+                "{$input['label']} is the",
+                "{$input['label']} is for",
+                "{$input['label']} is for the",
+                "{$input['label']} is for a",
+                "{$input['label']} is for an",
+            ];
+
+            // 🔹 Remove ignored texts (case-insensitive)
+            $cleanedMessage = $message;
+            foreach ($textsToIgnore as $ignore) {
+                $pattern = '/\b' . preg_quote(strtolower($ignore), '/') . '\b/i';
+                $cleanedMessage = preg_replace($pattern, '', strtolower($cleanedMessage));
             }
+
+            // 🔹 Normalize spaces and trim
+            $cleanedMessage = preg_replace('/\s+/', ' ', $cleanedMessage);
+            $data[$input['label']] = trim($cleanedMessage);
         }
+
         return $data;
     }
 
@@ -148,13 +302,12 @@ class BarangayDocumentAIRepository
     }
 
 
-    protected function handleConstituentSelection($constituents, $type, &$state, $sessionId)
+    protected function handleConstituentSelection($constituent, $type, &$state, $sessionId)
     {
-        $c = $constituents->first();
-        $name = $this->formatConstituentName($c, $type);
+        $name = $this->formatConstituentName($constituent, $type);
 
         $state['topics']['generate_documents']['constituent'] = [
-            'id' => $c->id,
+            'id' => $constituent->id,
             'name' => $name
         ];
         $state['topics']['generate_documents']['inputs'] = [];
@@ -200,8 +353,18 @@ class BarangayDocumentAIRepository
                         $state['topics']['generate_documents']['step'] = 'ask_document';
                         $this->chatAIRepository->updateSessionState($sessionId, $state);
 
+                        $templates = BarangayTemplate::where('constituent_type_id', $id)->get();
+
+                        if ($templates->isEmpty()) {
+                            return response()->json([
+                                'reply' => "I couldn't find any documents for {$state['topics']['generate_documents']['constituent_type']['name']}. Please check with your admin."
+                            ]);
+                        }
+
+                        $names = $templates->pluck('name')->implode(', ');
+
                         return response()->json([
-                            'reply' => "Great! What document do you want to generate for this {$state['topics']['generate_documents']['constituent_type']['name']}?"
+                            'reply' => "Great! What document do you want to generate for this {$state['topics']['generate_documents']['constituent_type']['name']}? Here are the available documents: {$names}."
                         ]);
                     }
                 }
@@ -210,37 +373,26 @@ class BarangayDocumentAIRepository
 
         // Step 2: Document lookup
         if ($step === 'ask_document') {
-            // if (empty($state['topics']['generate_documents']['document'])) {
-            //     $templates = BarangayTemplate::where('constituent_type_id', $state['topics']['generate_documents']['constituent_type']['id'])
-            //         ->get();
+            $cleanInput = strtolower(trim(preg_replace('/\s+/', ' ', $this->chatAIRepository->cleanInput($userMessage))));
 
-            //     if ($templates->isEmpty()) {
-            //         return response()->json([
-            //             'reply' => "I couldn't find any documents for {$state['topics']['generate_documents']['constituent_type']['name']}. Please check with your admin."
-            //         ]);
-            //     }
-
-            //     if ($templates->count() === 1) {
-            //         $state['topics']['generate_documents']['document'] = $templates->first()->toArray();
-            //         $state['topics']['generate_documents']['step'] = 'ask_constituent';
-            //         $this->chatAIRepository->updateSessionState($sessionId, $state);
-
-            //         return response()->json([
-            //             'reply' => "I found 1 available template: **{$templates->first()->name}**. Who is this for? ({$state['topics']['generate_documents']['constituent_type']['name']})"
-            //         ]);
-            //     }
-
-            //     $templateNames = $templates->pluck('name')->implode(', ');
-
-            //     return response()->json([
-            //         'reply' => "Here are the available documents for {$state['topics']['generate_documents']['constituent_type']['name']}: {$templateNames}. Please specify which one you want."
-            //     ]);
-            // }
-
-            $templates = BarangayTemplate::
-                where('name', 'like', "%{$userMessage}%")
+            // Step 1: Exact match ignoring case and extra spaces
+            $templates = BarangayTemplate::all()
                 ->where('constituent_type_id', $state['topics']['generate_documents']['constituent_type']['id'])
-                ->get();
+                ->filter(function ($t) use ($cleanInput) {
+                    $normalized = strtolower(trim(preg_replace('/\s+/', ' ', $t->name)));
+                    return $normalized === $cleanInput;
+                });
+
+
+            // Step 2: Fallback to partial match (space-insensitive)
+            if ($templates->isEmpty()) {
+                $templates = BarangayTemplate::whereRaw(
+                    "LOWER(REGEXP_REPLACE(name, '\\s+', ' ')) LIKE ?",
+                    ["%{$cleanInput}%"]
+                )
+                    ->where('constituent_type_id', $state['topics']['generate_documents']['constituent_type']['id'])
+                    ->get();
+            }
 
             if ($templates->count() === 1) {
                 $document = $templates->first();
@@ -260,6 +412,7 @@ class BarangayDocumentAIRepository
             return response()->json([
                 'reply' => "I couldn't find a matching document. Please provide a valid document name."
             ]);
+
         }
 
         // Step 3: Constituent lookup
@@ -276,7 +429,7 @@ class BarangayDocumentAIRepository
                     $this->chatAIRepository->updateSessionState($sessionId, $state);
 
                     return response()->json([
-                        'reply' => "To whom is this document addressed? Please provide the full name of the resident."
+                        'reply' => "To whom is this document addressed? Please provide the full name of the resident. (First name Middle name Last name)"
                     ]);
                 }
 
@@ -297,16 +450,21 @@ class BarangayDocumentAIRepository
                     if ($constituents->count() === 1) {
                         $constituent = $constituents->first();
                         return $this->handleConstituentSelection($constituent, 'resident', $state, $sessionId);
-                    } elseif($constituents->count() > 1) {
-                        // ✅ Display full name, skip middle if null
+                    } elseif ($constituents->count() > 1) {
                         $names = $constituents
+                            ->take(10) // only take first 10
                             ->map(fn($c) => trim("{$c->first_name} " . ($c->middle_name ? "{$c->middle_name} " : '') . "{$c->last_name}"))
                             ->implode(', ');
+
+                        if ($constituents->count() > 10) {
+                            $names .= ', ...';
+                        }
 
                         return response()->json([
                             'reply' => "I found multiple residents with the name: {$names}. Please be more specific."
                         ]);
                     }
+
                 }
 
             }
@@ -340,7 +498,7 @@ class BarangayDocumentAIRepository
                         $this->chatAIRepository->updateSessionState($sessionId, $state);
 
                         $reply = "Got it. I found the establishment owned by **{$state['topics']['generate_documents']['establishment_owner']}**. Please specify the name of the establishment.";
-                    } elseif($establishments->count() > 1) {
+                    } elseif ($establishments->count() > 1) {
                         $names = $establishments->pluck('owner_name')->unique()->implode(', ');
                         $reply = "I found multiple establishments owned by: {$names}. Please be more specific.";
                     }
@@ -365,7 +523,7 @@ class BarangayDocumentAIRepository
                     if ($establishments->count() === 1) {
                         $constituent = $establishments->first();
                         return $this->handleConstituentSelection($constituent, 'establishment', $state, $sessionId);
-                    } elseif($establishments->count() > 1) {
+                    } elseif ($establishments->count() > 1) {
                         $names = $establishments->pluck('name')->unique()->implode(', ');
                         $reply = "I found multiple establishments with the name: {$names}. Please be more specific.";
                     }
@@ -414,7 +572,7 @@ class BarangayDocumentAIRepository
                             $this->chatAIRepository->updateSessionState($sessionId, $state);
 
                             $reply = "Got it. I found the buildings owned by **{$state['topics']['generate_documents']['building_owner']}**. Please specify the size of the lot for this owner.";
-                        } elseif($buildings->count() > 1) {
+                        } elseif ($buildings->count() > 1) {
                             $names = $buildings->pluck('size')->implode(', ');
                             $reply = "Got it. Please specify the size of the lot for owner **{$state['topics']['generate_documents']['building_owner']}**. Here are the buildings I found: " . $names;
                         }
@@ -422,7 +580,7 @@ class BarangayDocumentAIRepository
                         return response()->json([
                             'reply' => $reply
                         ]);
-                    } elseif($buildingOwners->count() > 1) {
+                    } elseif ($buildingOwners->count() > 1) {
                         // Deduplicate names
                         $names = $buildingOwners->pluck('owner_name')->unique()->implode(', ');
                         return response()->json([
@@ -471,7 +629,7 @@ class BarangayDocumentAIRepository
 
                         if ($buildings->count() === 1) {
                             $reply = "Got it. I found the building owned by **{$state['topics']['generate_documents']['building_owner']}** with size **{$state['topics']['generate_documents']['building_size']}**. Please provide the classification of the building.";
-                        } elseif($buildings->count() > 1) {
+                        } elseif ($buildings->count() > 1) {
                             $names = $buildings->pluck('size')->unique()->implode(', ');
                             $reply = "Got it. I found multiple buildings with size: {$names}. Please be more specific.";
                         }
@@ -480,7 +638,7 @@ class BarangayDocumentAIRepository
                             'reply' => "Got it. Please provide the classification of the building."
                         ]);
 
-                    } elseif($buildingSizes->count() > 1) {
+                    } elseif ($buildingSizes->count() > 1) {
                         $names = $buildingSizes->pluck('size')->unique()->implode(', ');
                         return response()->json([
                             'reply' => "I found multiple buildings with size: {$names}. Please be more specific."
@@ -560,12 +718,37 @@ class BarangayDocumentAIRepository
                 $parsed
             );
 
+            $state['topics']['generate_documents']['document']['content'] = array_merge(
+                $state['topics']['generate_documents']['document']['content'] ?? [],
+                [
+                    "or_no" => "",
+                    "barangay_id" => "",
+                    "issuance_date" => "",
+                    "expiration_date" => "",
+                    "res_cert_no" => "",
+                    "ctc_no" => "",
+                    "ctc_date" => ""
+                ]
+            );
+
             $this->chatAIRepository->updateSessionState($sessionId, $state);
 
             return $this->askForInputs($state, $sessionId);
         }
 
-        // Step 5: Generate document
+        // Step 5: Options
+        if ($step === 'ask_options') {
+            return $this->askOptions($state, $sessionId);
+        }
+
+
+        // step 6: Ask option inputs
+        if ($step === 'ask_option_inputs') {
+            return $this->askForOptionsInput($state, $sessionId, $userMessage);
+        }
+
+
+        // Step 7: Generate document
         if ($step === 'generate_document') {
             return $this->generateDocument($state, $sessionId);
         }
