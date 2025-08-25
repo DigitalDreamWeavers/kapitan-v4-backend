@@ -331,7 +331,7 @@ class BarangayDocumentAIRepository
             $this->chatAIRepository->updateSessionState($sessionId, $state);
 
             return response()->json([
-                'reply' => "👋 Hello! who will be the constituent for the docuemnt? (e.g., Resident, Establishment, Building)"
+                'reply' => "👋 Hello! who will be the constituent for the document? (e.g., Resident, Establishment, Building)"
             ]);
         }
 
