@@ -11,7 +11,7 @@ class ChatAIRepository
 
     public function __construct()
     {
-        $this->client = OpenAI::client(env('OPENAI_API_KEY'));
+        $this->client = OpenAI::client(env('OPENAI_API_KEY', ''));
     }
 
     public function handleChatAITopic($userMessage)
