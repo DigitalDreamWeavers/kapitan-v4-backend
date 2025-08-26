@@ -10,31 +10,23 @@ use App\Models\BarangayTemplate;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Repositories\PrimeAI\ChatAIRepository;
+use App\Http\Repositories\PrimeAI\PrimeAIRepository;
 use App\Http\Repositories\Base\BarangayDocumentRepository;
 use Str;
 
 class BarangayDocumentAIRepository
 {
     private $barangayDocumentRepository;
-    private $chatAIRepository;
+    private $primeAIRepository;
 
     public function __construct()
     {
         $this->barangayDocumentRepository = new BarangayDocumentRepository();
-        $this->chatAIRepository = new ChatAIRepository();
+        $this->primeAIRepository = new PrimeAIRepository();
     }
 
     public function generateDocument($state, $sessionId)
     {
-        // Replace inputs
-        foreach ($state['topics']['generate_documents']['document']['inputs'] as &$inputDef) {
-            $label = $inputDef['label'];
-            if (isset($state['topics']['generate_documents']['inputs'][$label])) {
-                $inputDef['value'] = $state['topics']['generate_documents']['inputs'][$label];
-            }
-        }
-
         $template = tenant()->templates()->find($state['topics']['generate_documents']['document']['id']);
 
         if ($state['topics']['generate_documents']['constituent_type']['id'] === 2) {
@@ -109,6 +101,15 @@ class BarangayDocumentAIRepository
 
         $pdfData = json_decode($pdfFile->content(), true);
 
+        // reset the state
+        $state['topics']['generate_documents'] = [
+            'step' => 'start'
+        ];
+
+        $state['active_topic'] = null;
+
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
+
         return response()->json([
             'reply' => "✅ Document generated: " . (
                 isset($pdfData['path']) && $pdfData['path']
@@ -118,29 +119,67 @@ class BarangayDocumentAIRepository
         ]);
     }
 
-    private function askForInputs($state, $sessionId)
+    private function askForInputs($state, $sessionId, $userMessage = null)
     {
         $documentInputs = $state['topics']['generate_documents']['document']['inputs'] ?? [];
-        $provided = parseData($state['topics']['generate_documents']['inputs']) ?? [];
 
-        $missing = array_filter($documentInputs, function ($input) use ($provided) {
-            return empty($provided[$input['label']]);
-        });
+        if (!isset($state['topics']['generate_documents']['missing_inputs'])) {
+            $missingInputs = [];
+            foreach ($documentInputs as $input) {
+                if (empty($input['value'])) {
+                    $missingInputs[] = $input['key'];
+                }
+            }
+            $state['topics']['generate_documents']['missing_inputs'] = $missingInputs;
+        }
 
-        if (empty($missing)) {
+        $missingInputs = $state['topics']['generate_documents']['missing_inputs'] ?? [];
+        $lastAsked = $state['topics']['generate_documents']['last_input'] ?? null;
+
+        $inputAnswer = $userMessage ? $this->primeAIRepository->cleanInput($userMessage) : null;
+
+        if ($lastAsked && !empty($inputAnswer)) {
+            foreach ($state['topics']['generate_documents']['document']['inputs'] as &$input) {
+                if ($input['key'] === $lastAsked) {
+                    $input['value'] = $inputAnswer;
+                    break;
+                }
+            }
+            unset($input);
+
+            $missingInputs = [];
+            foreach ($state['topics']['generate_documents']['document']['inputs'] as $input) {
+                if (empty($input['value'])) {
+                    $missingInputs[] = $input['key'];
+                }
+            }
+            $state['topics']['generate_documents']['missing_inputs'] = $missingInputs;
+        }
+
+        if (empty($missingInputs)) {
             $state['topics']['generate_documents']['step'] = 'ask_options';
-            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            unset($state['topics']['generate_documents']['last_input']);
+            unset($state['topics']['generate_documents']['missing_inputs']);
+
+            $this->primeAIRepository->updateSessionState($sessionId, $state);
             return $this->askOptions($state, $sessionId);
         }
 
-        $next = reset($missing);
-        $state['topics']['generate_documents']['step'] = 'ask_inputs';
-        $this->chatAIRepository->updateSessionState($sessionId, $state);
+        $nextInput = array_shift($missingInputs);
+        $state['topics']['generate_documents']['missing_inputs'] = $missingInputs;
+        $state['topics']['generate_documents']['last_input'] = $nextInput;
+
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
+
+        $formattedInput = str_replace('_', ' ', $nextInput);
+        $formattedInput = str_replace('input ', '', $formattedInput);
+        $formattedInput = ucwords($formattedInput);
 
         return response()->json([
-            'reply' => "Please provide: {$next['label']}"
+            'reply' => "Please provide: {$formattedInput}"
         ]);
     }
+
 
     private function askOptions($state, $sessionId)
     {
@@ -148,7 +187,7 @@ class BarangayDocumentAIRepository
 
         if (empty($options)) {
             $state['topics']['generate_documents']['step'] = 'generate_document';
-            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            $this->primeAIRepository->updateSessionState($sessionId, $state);
 
             return $this->generateDocument($state, $sessionId);
         }
@@ -185,7 +224,7 @@ class BarangayDocumentAIRepository
                     $state['topics']['generate_documents']['missing_inputs'] = $missing;
                     $state['topics']['generate_documents']['last_input'] = $nextInput;
 
-                    $this->chatAIRepository->updateSessionState($sessionId, $state);
+                    $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                     return response()->json([
                         'reply' => "Please provide the value for **{$nextInput}**."
@@ -196,7 +235,7 @@ class BarangayDocumentAIRepository
 
         // If no options need inputs, proceed
         $state['topics']['generate_documents']['step'] = 'generate_document';
-        $this->chatAIRepository->updateSessionState($sessionId, $state);
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
         return $this->generateDocument($state, $sessionId);
     }
 
@@ -229,7 +268,7 @@ class BarangayDocumentAIRepository
             $state['topics']['generate_documents']['step'] = 'ask_options';
             unset($state['topics']['generate_documents']['last_input']);
 
-            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            $this->primeAIRepository->updateSessionState($sessionId, $state);
             return $this->handleDocumentTopic($userMessage, $state, $sessionId);
         }
 
@@ -238,7 +277,7 @@ class BarangayDocumentAIRepository
         $state['topics']['generate_documents']['missing_inputs'] = $missingInputs;
         $state['topics']['generate_documents']['last_input'] = $nextInput;
 
-        $this->chatAIRepository->updateSessionState($sessionId, $state);
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
         $rawInput = $state['topics']['generate_documents']['last_input'];
 
@@ -314,10 +353,9 @@ class BarangayDocumentAIRepository
         $state['topics']['generate_documents']['step'] = 'ask_inputs';
         unset($state['topics']['generate_documents']['substep']);
 
-        $this->chatAIRepository->updateSessionState($sessionId, $state);
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
         return $this->askForInputs($state, $sessionId);
-
     }
 
 
@@ -328,10 +366,10 @@ class BarangayDocumentAIRepository
         // Step 0: Greeting / Start
         if ($step === 'start') {
             $state['topics']['generate_documents']['step'] = 'ask_constituent_type';
-            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            $this->primeAIRepository->updateSessionState($sessionId, $state);
 
             return response()->json([
-                'reply' => "👋 Hello! who will be the constituent for the docuemnt? (e.g., Resident, Establishment, Building)"
+                'reply' => "👋 Hello! who will be the constituent for the document? (e.g., Resident, Establishment, Building)"
             ]);
         }
 
@@ -351,7 +389,7 @@ class BarangayDocumentAIRepository
                             'name' => ucfirst($name)
                         ];
                         $state['topics']['generate_documents']['step'] = 'ask_document';
-                        $this->chatAIRepository->updateSessionState($sessionId, $state);
+                        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                         $templates = BarangayTemplate::where('constituent_type_id', $id)->get();
 
@@ -373,7 +411,7 @@ class BarangayDocumentAIRepository
 
         // Step 2: Document lookup
         if ($step === 'ask_document') {
-            $cleanInput = strtolower(trim(preg_replace('/\s+/', ' ', $this->chatAIRepository->cleanInput($userMessage))));
+            $cleanInput = strtolower(trim(preg_replace('/\s+/', ' ', $this->primeAIRepository->cleanInput($userMessage))));
 
             // Step 1: Exact match ignoring case and extra spaces
             $templates = BarangayTemplate::all()
@@ -399,7 +437,7 @@ class BarangayDocumentAIRepository
                 $state['topics']['generate_documents']['document'] = $document->toArray();
                 $state['topics']['generate_documents']['step'] = 'ask_constituent';
 
-                $this->chatAIRepository->updateSessionState($sessionId, $state);
+                $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                 return $this->handleDocumentTopic($userMessage, $state, $sessionId);
             } elseif ($templates->count() > 1) {
@@ -426,7 +464,7 @@ class BarangayDocumentAIRepository
                 if ($substep == 'ask_owner') {
                     $state['topics']['generate_documents']['substep'] = 'filter_by_name';
 
-                    $this->chatAIRepository->updateSessionState($sessionId, $state);
+                    $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                     return response()->json([
                         'reply' => "To whom is this document addressed? Please provide the full name of the resident. (First name Middle name Last name)"
@@ -434,7 +472,7 @@ class BarangayDocumentAIRepository
                 }
 
                 if ($substep == 'filter_by_name') {
-                    $search = $this->chatAIRepository->cleanInput($userMessage);
+                    $search = $this->primeAIRepository->cleanInput($userMessage);
 
                     $constituents = Resident::whereRaw(
                         "CONCAT(first_name, ' ', COALESCE(middle_name, ''), ' ', last_name) LIKE ?",
@@ -476,7 +514,7 @@ class BarangayDocumentAIRepository
                 if ($substep === 'ask_owner') {
                     // First time: ask for owner name
                     $state['topics']['generate_documents']['substep'] = 'filter_by_owner';
-                    $this->chatAIRepository->updateSessionState($sessionId, $state);
+                    $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                     return response()->json([
                         'reply' => "Who is the owner of the establishment?"
@@ -485,7 +523,7 @@ class BarangayDocumentAIRepository
 
                 if ($substep === 'filter_by_owner') {
 
-                    $establishments = Establishment::where('owner_name', 'LIKE', "%{$this->chatAIRepository->cleanInput($userMessage)}%")->get();
+                    $establishments = Establishment::where('owner_name', 'LIKE', "%{$this->primeAIRepository->cleanInput($userMessage)}%")->get();
 
                     if ($establishments->isEmpty()) {
                         $reply = "I couldn't find any establishments owned by **{$userMessage}**. Please provide a valid owner name.";
@@ -495,7 +533,7 @@ class BarangayDocumentAIRepository
                         // Normalize to the actual DB name
                         $state['topics']['generate_documents']['establishment_owner'] = $establishments->first()->owner_name;
                         $state['topics']['generate_documents']['substep'] = 'filter_by_name';
-                        $this->chatAIRepository->updateSessionState($sessionId, $state);
+                        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                         $reply = "Got it. I found the establishment owned by **{$state['topics']['generate_documents']['establishment_owner']}**. Please specify the name of the establishment.";
                     } elseif ($establishments->count() > 1) {
@@ -513,7 +551,7 @@ class BarangayDocumentAIRepository
 
                     $establishments = Establishment::
                         where('owner_name', 'LIKE', "%{$state['topics']['generate_documents']['establishment_owner']}%")
-                        ->where('name', 'LIKE', "%{$this->chatAIRepository->cleanInput($userMessage)}%")
+                        ->where('name', 'LIKE', "%{$this->primeAIRepository->cleanInput($userMessage)}%")
                         ->get();
 
                     if ($establishments->isEmpty()) {
@@ -541,7 +579,7 @@ class BarangayDocumentAIRepository
                 if ($substep === 'ask_owner') {
                     $state['topics']['generate_documents']['substep'] = 'filter_by_owner';
 
-                    $this->chatAIRepository->updateSessionState($sessionId, $state);
+                    $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                     return response()->json([
                         'reply' => "Who is the owner of the building?"
@@ -549,7 +587,7 @@ class BarangayDocumentAIRepository
                 }
 
                 if ($substep === 'filter_by_owner') {
-                    $ownerInput = $this->chatAIRepository->cleanInput($userMessage);
+                    $ownerInput = $this->primeAIRepository->cleanInput($userMessage);
 
                     $state['topics']['generate_documents']['building_owner'] = $ownerInput;
 
@@ -569,7 +607,7 @@ class BarangayDocumentAIRepository
 
                         if ($buildings->count() === 1) {
                             $state['topics']['generate_documents']['substep'] = 'filter_by_size';
-                            $this->chatAIRepository->updateSessionState($sessionId, $state);
+                            $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                             $reply = "Got it. I found the buildings owned by **{$state['topics']['generate_documents']['building_owner']}**. Please specify the size of the lot for this owner.";
                         } elseif ($buildings->count() > 1) {
@@ -593,7 +631,7 @@ class BarangayDocumentAIRepository
                 if ($substep === 'filter_by_size') {
                     $state['topics']['generate_documents']['substep'] = 'filter_by_classification';
 
-                    $size = $this->chatAIRepository->cleanInput($userMessage);
+                    $size = $this->primeAIRepository->cleanInput($userMessage);
 
                     $size = preg_replace('/\s+/', ' ', trim($size));
 
@@ -621,7 +659,7 @@ class BarangayDocumentAIRepository
                         $state['topics']['generate_documents']['building_size'] = $buildingSizes->first()->size;
                         $state['topics']['generate_documents']['substep'] = 'filter_by_classification';
 
-                        $this->chatAIRepository->updateSessionState($sessionId, $state);
+                        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
                         $buildings = Building::where('owner_name', 'LIKE', "%{$state['topics']['generate_documents']['building_owner']}%")
                             ->where('size', 'LIKE', "%{$state['topics']['generate_documents']['building_size']}%")
@@ -659,7 +697,7 @@ class BarangayDocumentAIRepository
                     $owner = $state['topics']['generate_documents']['building_owner'];
                     $size = $state['topics']['generate_documents']['building_size'];
 
-                    $classificationName = strtolower($this->chatAIRepository->cleanInput($userMessage));
+                    $classificationName = strtolower($this->primeAIRepository->cleanInput($userMessage));
                     $classificationId = null;
 
                     foreach ($classifications as $id => $names) {
@@ -713,10 +751,12 @@ class BarangayDocumentAIRepository
             $docInputs = $state['topics']['generate_documents']['document']['inputs'] ?? [];
             $parsed = $this->parseInputsFromMessage($userMessage, $docInputs);
 
-            $state['topics']['generate_documents']['inputs'] = array_merge(
-                $state['topics']['generate_documents']['inputs'],
-                $parsed
-            );
+            foreach ($state['topics']['generate_documents']['document']['inputs'] as &$input) {
+                if (isset($parsed[$input['key']])) {
+                    $input['value'] = $parsed[$input['key']];
+                }
+            }
+            unset($input);
 
             $state['topics']['generate_documents']['document']['content'] = array_merge(
                 $state['topics']['generate_documents']['document']['content'] ?? [],
@@ -731,10 +771,11 @@ class BarangayDocumentAIRepository
                 ]
             );
 
-            $this->chatAIRepository->updateSessionState($sessionId, $state);
+            $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-            return $this->askForInputs($state, $sessionId);
+            return $this->askForInputs($state, $sessionId, $userMessage);
         }
+
 
         // Step 5: Options
         if ($step === 'ask_options') {
@@ -752,6 +793,15 @@ class BarangayDocumentAIRepository
         if ($step === 'generate_document') {
             return $this->generateDocument($state, $sessionId);
         }
+
+        // reset the state
+        $state['topics']['generate_identifications'] = [
+            'step' => 'start'
+        ];
+
+        $state['active_topic'] = null;
+
+        $this->primeAIRepository->updateSessionState($sessionId, $state);
 
         return response()->json([
             'reply' => "⚠️ I'm not sure where we are in the document flow. Let's start again."
