@@ -2,18 +2,21 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\FileStorage;
-use App\Http\Repositories\Base\BarangayOfficialRepository;
-use App\Http\Repositories\Base\BarangayProfileRepository;
+use App\PrimeXDrive;
+use Exception;
+use Illuminate\Http\Request;
+use App\Models\BarangayProfile;
+use App\Models\BarangayOfficial;
+use App\Models\BarangayPosition;
+use Illuminate\Support\Facades\DB;
 use App\Http\Requests\BarangayOfficial\StoreRequest;
 use App\Http\Requests\BarangayOfficial\UpdateRequest;
 use App\Http\Resources\BarangayOfficial\ListResource;
-use App\Models\BarangayOfficial;
-use App\Models\BarangayPosition;
-use App\Models\BarangayProfile;
-use App\PrimeXDrive;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Http\Repositories\Base\BarangayProfileRepository;
+use App\Http\Repositories\Base\BarangayOfficialRepository;
+use Illuminate\Validation\ValidationException;
 
 class BarangayOfficialController extends Controller
 {
@@ -52,24 +55,77 @@ class BarangayOfficialController extends Controller
 
     public function store(StoreRequest $request)
     {
-        $request->validated();
+        DB::beginTransaction();
+        try {
+            $request->validated();
 
-        return $this->barangayProfileRepository->store($request);
+            $response = $this->barangayProfileRepository->store($request);
+            DB::commit();
+            return $response;
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to add barangay official',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     public function update(UpdateRequest $request, $tenant, $id)
     {
-        $barangayOfficial = BarangayOfficial::find($id);
+        DB::beginTransaction();
+        try {
+            $barangayOfficial = BarangayOfficial::find($id);
 
-        if (!$barangayOfficial) {
+            if (!$barangayOfficial) {
+                return response()->json([
+                    'message' => 'Barangay official not found',
+                ], 404);
+            }
+
+            $request->validated();
+
+            $response = $this->barangayProfileRepository->update($request, $barangayOfficial);
+
+            DB::commit();
+
+            return $response;
+        } catch (Exception $e) {
+            DB::rollBack();
             return response()->json([
-                'message' => 'Barangay official not found',
-            ], 404);
+                'message' => 'Failed to update barangay official',
+                'error' => $e->getMessage()
+            ], 500);
         }
+    }
 
-        $request->validated();
+    public function arrangeOfficials(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validate([
+                'officials' => 'required|array',
+                'officials.*.id' => 'required|exists:barangay_officials,id',
+            ]);
 
-        return $this->barangayProfileRepository->update($request, $barangayOfficial);
+            $response = $this->barangayProfileRepository->arrangeOfficials($request);
+
+            DB::commit();
+
+            return $response;
+        } catch(ValidationException $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => $e->getMessage(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Failed to arrange barangay officials',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     public function show($tenant, $id)
@@ -88,28 +144,37 @@ class BarangayOfficialController extends Controller
 
     public function destroy($tenant, $id)
     {
-        $barangayOfficial = BarangayOfficial::find($id);
+        DB::beginTransaction();
+        try {
+            $barangayOfficial = BarangayOfficial::find($id);
 
-        if (!$barangayOfficial) {
+            if (!$barangayOfficial) {
+                return response()->json([
+                    'message' => 'Barangay official not found',
+                ], 404);
+            }
+
+            if ($barangayOfficial->photo) {
+                $this->deletePDriveFile($barangayOfficial->photo);
+                $this->deleteFileAndPhoto($barangayOfficial->photo);
+            }
+
+            if ($barangayOfficial->signature) {
+                $this->deletePDriveFile($barangayOfficial->signature);
+                $this->deleteFileAndPhoto($barangayOfficial->signature);
+            }
+
+            $barangayOfficial->delete();
+
+            DB::commit();
+
             return response()->json([
-                'message' => 'Barangay official not found',
-            ], 404);
+                'message' => 'Barangay official deleted successfully',
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'message' => 'Failed to delete barangay official',
+            ]);
         }
-
-        if ($barangayOfficial->photo) {
-            $this->deletePDriveFile($barangayOfficial->photo);
-            $this->deleteFileAndPhoto($barangayOfficial->photo);
-        }
-
-        if ($barangayOfficial->signature) {
-            $this->deletePDriveFile($barangayOfficial->signature);
-            $this->deleteFileAndPhoto($barangayOfficial->signature);
-        }
-
-        $barangayOfficial->delete();
-
-        return response()->json([
-            'message' => 'Barangay official deleted successfully',
-        ]);
     }
 }

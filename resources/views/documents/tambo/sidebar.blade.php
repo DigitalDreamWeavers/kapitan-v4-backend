@@ -11,12 +11,12 @@
             BARANGAY OFFICIALS
         </p>
         <p class="ap-sidebar-subtitle" style="font-weight: bold; margin: 0; padding: 0;">
-            2023 - 2026
+            {{$barangay->start_term}} - {{$barangay->end_term}}
         </p>
     </div>
 
     @php
-        $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
+        $officials = $barangay->currentOfficials()->orderBy('order_no', 'asc')->get();
       @endphp
 
     <div class="ap-sidebar-list">
@@ -26,27 +26,27 @@
                 $initials = collect(explode(' ', $officialName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
               @endphp
 
-          @if($official->show_certificate)
-              <div class="ap-list-item" style="padding: 5px 8px;">
-                  <p class="ap-list-item-title item-first" style="
-                      font-weight: bolder;
-                      margin-bottom: 0;
-                      white-space: nowrap;
-                      overflow: hidden;
-                      text-overflow: ellipsis;
-                      width: 100%;
-                  ">
-                      {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
-                  </p>
+            @if($official->show_certificate)
+                <div class="ap-list-item" style="padding: 5px 8px;">
+                    <p class="ap-list-item-title item-first" style="
+                              font-weight: bolder;
+                              margin-bottom: 0;
+                              white-space: nowrap;
+                              overflow: hidden;
+                              text-overflow: ellipsis;
+                              width: 100%;
+                          ">
+                        {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                    </p>
 
                     @if($official->show_certificate_position)
                         <small class="ap-list-item-subtitle" style="
-                                      margin-top: 0;
-                                      display: block;
-                                      white-space: nowrap;
-                                      overflow: hidden;
-                                      text-overflow: ellipsis;
-                                  ">
+                                                  margin-top: 0;
+                                                  display: block;
+                                                  white-space: nowrap;
+                                                  overflow: hidden;
+                                                  text-overflow: ellipsis;
+                                              ">
                             {{ $official->position->name }}
                         </small>
                     @endif
