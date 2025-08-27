@@ -18,7 +18,13 @@ class BarangayOfficialRepository
     {
         $barangayProfile = BarangayProfile::first();
 
-        $official = $barangayProfile->officials()->orderBy('order_no', 'desc')->first();
+        $official = $barangayProfile
+            ->officials()
+            ->where('start_term', $request['start_term'])
+            ->where('end_term', $request['end_term'])
+            ->orderBy('order_no', 'desc')
+            ->first();
+
         $orderNo = 1;
 
         if ($official)
@@ -28,8 +34,8 @@ class BarangayOfficialRepository
             'code' => self::generateCode($barangayProfile),
             'position_id' => $request['position'],
             'order_no' => $orderNo,
-            'name' => $request['name'],
-            'prefix' => $request['prefix'],
+            'name' => strtoupper($request['name']),
+            'prefix' => strtoupper($request['prefix']),
             'barangay_profile_id' => $barangayProfile->id,
             'committees' => $request['committees'] ? count($request['committees'])
                 ? implode('~', $request['committees'])
@@ -95,7 +101,6 @@ class BarangayOfficialRepository
             );
         }
 
-
         return response()->json([
             'message' => 'Barangay official created successfully',
             'data' => $newBarangayOfficial->load(['position']),
@@ -110,8 +115,8 @@ class BarangayOfficialRepository
 
         $barangayOfficial->update([
             'position_id' => $request['position'],
-            'name' => $request['name'],
-            'prefix' => $request['prefix'],
+            'name' => strtoupper($request['name']),
+            'prefix' => strtolower($request['prefix']),
             'committees' => $request['committees'] ? count($request['committees'])
                 ? implode('~', $request['committees'])
                 : null : null,
@@ -194,5 +199,22 @@ class BarangayOfficialRepository
         $psgcCode = $barangay->barangay->psgc_code;
 
         return 'BRGY' . $psgcCode . '-OFF-' . leadingZeros($count + 1);
+    }
+
+    public function arrangeOfficials($request)
+    {
+        $officials = $request->get('officials', []);
+
+        foreach ($officials as $index => $official) {
+            $barangayOfficial = tenant()->currentOfficials()->findOrFail($official['id']);
+            if ($barangayOfficial) {
+                $barangayOfficial->order_no = $index + 1;
+                $barangayOfficial->save();
+            }
+        }
+
+        return response()->json([
+            'message' => 'Barangay officials arranged successfully',
+        ]);
     }
 }
