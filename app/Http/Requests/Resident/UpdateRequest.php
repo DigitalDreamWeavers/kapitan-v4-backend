@@ -45,7 +45,7 @@ class UpdateRequest extends FormRequest
             'gender' => ['required', 'integer', 'in:1,2'],
             'date_of_birth' => ['required', 'date', 'before:today', new ExistingResident($this, $this->route('id'))],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
-            'contact_no' => ['required', 'string', 'max:15', new ValidPhoneNumber],
+            'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
             'email' => ['nullable', 'string', 'email', 'max:255'],
             'is_voter' => ['nullable', 'boolean'],
             'house_number' => ['nullable', 'string', 'max:50'],
