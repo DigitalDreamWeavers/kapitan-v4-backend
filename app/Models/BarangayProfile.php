@@ -24,6 +24,8 @@ class BarangayProfile extends Model
         'barangay_logo',
         'city_logo',
         'path',
+        'start_term',
+        'end_term',
         'server_capacity',
         'photo_consumption',
         'record_consumption',
@@ -219,6 +221,13 @@ class BarangayProfile extends Model
     public function caseOfficers()
     {
         return $this->hasMany(BarangayCaseOfficer::class, 'barangay_profile_id');
+    }
+
+    public function currentOfficials()
+    {
+        return $this->hasMany(BarangayOfficial::class, 'barangay_profile_id')
+            ->where('start_term', $this->start_term)
+            ->where('end_term', $this->end_term);
     }
 
     public function toArray()

@@ -7,8 +7,8 @@ Route::prefix('barangay-officials')
     ->group(function () {
         Route::get('/', [BarangayOfficialController::class, 'index']);
         Route::post('/', [BarangayOfficialController::class, 'store']);
+        Route::post('/arrange', [BarangayOfficialController::class, 'arrangeOfficials']);
         Route::post('/{id}', [BarangayOfficialController::class, 'update']);
         Route::get('/{id}', [BarangayOfficialController::class, 'show']);
         Route::delete('/{id}', [BarangayOfficialController::class, 'destroy']);
-        Route::put('/arrange', [BarangayOfficialController::class, 'arrangeOfficials']);
     });

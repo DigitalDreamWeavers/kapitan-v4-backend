@@ -4,11 +4,11 @@
         BARANGAY OFFICIALS
     </p>
     <p class="ap-sidebar-subtitle">
-        2023 - 2026
+        {{$barangay->start_term}} - {{$barangay->end_term}}
     </p>
 
     @php
-        $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
+        $officials = $barangay->currentOfficials()->orderBy('order_no', 'asc')->get();
     @endphp
 
     <div class="ap-sidebar-list">

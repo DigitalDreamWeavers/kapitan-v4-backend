@@ -28,6 +28,8 @@ class UpdateRequest extends FormRequest
             'tagline' => ['nullable', 'string', 'max:255'],
             'barangay_logo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'city_logo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'start_term' => ['nullable', 'digits:4', 'integer'],
+            'end_term' => ['nullable', 'digits:4', 'integer', 'gte:start_term']
         ];
     }
 }

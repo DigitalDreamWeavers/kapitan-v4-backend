@@ -42,6 +42,8 @@ class MyBarangayController extends Controller
                 'address' => $request->address ? $request->address : tenant()->address,
                 'contact_no' => $request->contact_no ? $request->contact_no : tenant()->contact_no,
                 'tagline' => $request->tagline ? $request->tagline : tenant()->tagline,
+                'start_term' => $request->start_term ? $request->start_term : tenant()->start_term,
+                'end_term' => $request->end_term ? $request->end_term : tenant()->end_term,
                 'barangay_logo' => $request->hasFile('barangay_logo') ? $this->updateFileAndPhoto(
                     $request,
                     tenant()->barangay_logo,
@@ -134,7 +136,7 @@ class MyBarangayController extends Controller
 
     public function getOfficials()
     {
-        $officials = tenant()->officials;
+        $officials = tenant()->currentOfficials()->get();
 
         return response()->json(
             $officials->map(function ($official) {

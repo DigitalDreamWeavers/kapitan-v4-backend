@@ -74,6 +74,12 @@ class BarangayOfficial extends Model
         return $this->belongsTo(BarangayPosition::class, 'position_id');
     }
 
+    public function currentOfficials()
+    {
+        return $this->where('start_term', tenant()->start_term)
+            ->where('end_term', tenant()->end_term);
+    }
+
     public function toArray()
     {
         $arr = [

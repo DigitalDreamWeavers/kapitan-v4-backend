@@ -4,11 +4,11 @@
         BARANGAY OFFICIALS
     </p>
     <p class="ap-sidebar-subtitle">
-        2023 - 2026
+        {{$barangay->start_term}} - {{$barangay->end_term}}
     </p>
 
     @php
-        $officials = $barangay->officials()->orderBy('order_no', 'asc')->get();
+        $officials = $barangay->currentOfficials()->orderBy('order_no', 'asc')->get();
     @endphp
 
     <div class="ap-sidebar-list">
@@ -55,20 +55,20 @@
                             @endphp
                             @foreach($committees as $committee)
 
-                            <div class="ap-list-item-label">
-                                {{$committee}}
-                            </div>
-                            
+                                <div class="ap-list-item-label">
+                                    {{$committee}}
+                                </div>
+
                             @endforeach
                         @endif
-                        
+
                     </div>
 
                 @endif
 
             @endif
         @endforeach
-        
+
     </div>
 </div>
 
@@ -76,56 +76,56 @@
     <div class="ap-mtop-15">
         <table class="ap-document-table" width="100%">
             @if(property_exists($options, 'with_issuance_date') && $options->with_issuance_date)
-            <tr>
-                <td width="40%">
-                    <small class="ap-label">
-                        DATE ISSUED:
-                    </small>
-                </td>
-                <td width="60%">
-                    <div class="ap-text">
-                        @if(property_exists($content, 'issuance_date') && $content->issuance_date)
-                            <small>
-                                {{strtoupper( (new \Carbon\Carbon($content->issuance_date))->format('F d, Y') )}}
-                            </small>
-                        @endif
-                    </div>
-                </td>
-            </tr>
+                <tr>
+                    <td width="40%">
+                        <small class="ap-label">
+                            DATE ISSUED:
+                        </small>
+                    </td>
+                    <td width="60%">
+                        <div class="ap-text">
+                            @if(property_exists($content, 'issuance_date') && $content->issuance_date)
+                                <small>
+                                    {{strtoupper((new \Carbon\Carbon($content->issuance_date))->format('F d, Y'))}}
+                                </small>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
             @endif
 
             @if(property_exists($options, 'with_expiration_date') && $options->with_expiration_date)
-            <tr>
-                <td width="40%">
-                    <small class="ap-label">
-                        VALID UNTIL:
-                    </small>
-                </td>
-                <td width="60%">
-                    <div class="ap-text">
-                        @if(property_exists($content, 'expiration_date') && $content->expiration_date)
-                            <small>
-                                {{strtoupper( (new \Carbon\Carbon($content->expiration_date))->format('F d, Y') )}}
-                            </small>
-                        @endif
-                    </div>
-                </td>
-            </tr>
+                <tr>
+                    <td width="40%">
+                        <small class="ap-label">
+                            VALID UNTIL:
+                        </small>
+                    </td>
+                    <td width="60%">
+                        <div class="ap-text">
+                            @if(property_exists($content, 'expiration_date') && $content->expiration_date)
+                                <small>
+                                    {{strtoupper((new \Carbon\Carbon($content->expiration_date))->format('F d, Y'))}}
+                                </small>
+                            @endif
+                        </div>
+                    </td>
+                </tr>
             @endif
         </table>
-    
+
     </div>
 
     @if(property_exists($options, 'with_qr_code') && $options->with_qr_code)
-    <div class="ap-seal">
-        <small>
-            SCAN TO VERIFY
-        </small>
-    </div>
+        <div class="ap-seal">
+            <small>
+                SCAN TO VERIFY
+            </small>
+        </div>
 
-    <div class="ap-mtop-15">
-        <img src="data:image/png;base64,{{ $qrBase64 }}" width="150" height="150"
-            style="display: block; margin-left: auto; margin-right: auto;">
-    </div>
+        <div class="ap-mtop-15">
+            <img src="data:image/png;base64,{{ $qrBase64 }}" width="150" height="150"
+                style="display: block; margin-left: auto; margin-right: auto;">
+        </div>
     @endif
 </div>
