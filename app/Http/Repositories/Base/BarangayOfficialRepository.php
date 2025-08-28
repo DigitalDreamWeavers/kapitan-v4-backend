@@ -116,7 +116,7 @@ class BarangayOfficialRepository
         $barangayOfficial->update([
             'position_id' => $request['position'],
             'name' => strtoupper($request['name']),
-            'prefix' => strtolower($request['prefix']),
+            'prefix' => strtoupper($request['prefix']),
             'committees' => $request['committees'] ? count($request['committees'])
                 ? implode('~', $request['committees'])
                 : null : null,
