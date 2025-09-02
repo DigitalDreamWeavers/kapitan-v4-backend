@@ -39,6 +39,8 @@ Route::middleware(['hasPermission:manage barangay residents'])->group(function (
         Route::get('/{id}/relatives', [ResidentController::class, 'relatives']);
         Route::get('/{id}/documents', [ResidentController::class, 'documents']);
         Route::get('/{id}/cases', [ResidentController::class, 'cases']);
+        Route::post('/{id}/confirm-case/{caseId}', [ResidentController::class, 'confirmCase']);
+        Route::post('/{id}/mismatch-case/{caseId}', [ResidentController::class, 'mismatchCase']);
         Route::get('/locations', [ResidentController::class, 'locations']);
         Route::get('/{id}/edit', [ResidentController::class, 'edit']);
         Route::post('/check', [ResidentController::class, 'checkExistingResident']);

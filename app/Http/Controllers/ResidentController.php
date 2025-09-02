@@ -427,4 +427,58 @@ class ResidentController extends Controller
     {
         return $this->residentRepository->removeRelative($id, $relativeId);
     }
+
+    public function confirmCase(Request $request, $tenant, $id, $caseId)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validate([
+                'case' => ['required', 'array'],
+            ]);
+
+            $response = $this->residentRepository->confirmCase($request, $id, $caseId);
+
+            DB::commit();
+
+            return $response;
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Validation error: ' . $e->getMessage(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Error occurred while linking case: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function mismatchCase(Request $request, $tenant, $id, $caseId)
+    {
+        DB::beginTransaction();
+        try {
+            $request->validate([
+                'case' => ['required', 'array'],
+            ]);
+
+            $response = $this->residentRepository->mismatchCase($request, $id, $caseId);
+
+            DB::commit();
+
+            return $response;
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Validation error: ' . $e->getMessage(),
+                'errors' => $e->errors(),
+            ], 422);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'message' => 'Error occurred while mismatching case: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 }

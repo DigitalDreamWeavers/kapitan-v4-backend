@@ -119,6 +119,11 @@ class BarangayCase extends Model
         return $this->morphMany(BarangayAttachment::class, 'module');
     }
 
+    public function residentCases()
+    {
+        return $this->morphMany(ResidentCase::class, 'barangay_case');
+    }
+
     public function activities()
     {
         return $this->morphMany(Activity::class, 'module');
