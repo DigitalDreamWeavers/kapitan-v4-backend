@@ -6,9 +6,13 @@ use Carbon\Carbon;
 use App\FileStorage;
 use App\PrimeXDrive;
 use App\Models\Resident;
+use App\Models\BarangayCase;
+use App\Models\ResidentCase;
 use App\Models\BarangayPurok;
 use App\Models\BarangayStreet;
+use App\Models\BarangayBlotter;
 use App\Models\ResidentRelative;
+use App\Models\Scopes\TenantScope;
 use App\Models\ResidentInformation;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Http\Resources\BarangayDocument\ListResource;
@@ -704,6 +708,85 @@ class ResidentRepository
         );
 
         return response()->json($paged);
+    }
+
+    function identifyRecordType(array $data): string
+    {
+        if (isset($data['blotter_no']) || isset($data['blotter_title'])) {
+            return 'blotter';
+        }
+
+        if (isset($data['case_no']) || isset($data['case_title'])) {
+            return 'case';
+        }
+
+        return 'unknown';
+    }
+
+    public function confirmCase($request, $id, $caseId)
+    {
+        $caseType = $this->identifyRecordType($request['case']);
+
+        if ($caseId != $request['case']['id']) {
+            return response()->json([
+                'message' => 'Case ID mismatch'
+            ], 422);
+        }
+
+        if ($caseType === 'blotter') {
+            $case = BarangayBlotter::withoutGlobalScope(TenantScope::class)->findOrFail($caseId);
+        } else if ($caseType === 'case') {
+            $case = BarangayCase::withoutGlobalScope(TenantScope::class)->findOrFail($caseId);
+        } else {
+            return response()->json([
+                'message' => 'Invalid case type'
+            ], 400);
+        }
+
+        $newResidentCase = ResidentCase::create([
+            'resident_id' => $id,
+            'barangay_case_id' => $case->id,
+            'barangay_case_type' => get_class($case),
+            'is_confirmed' => true,
+        ]);
+
+        return response()->json([
+            'message' => 'Resident linked to case successfully',
+            'resident_case' => $newResidentCase,
+        ], 201);
+    }
+
+    public function mismatchCase($request, $id, $caseId)
+    {
+        $caseType = $this->identifyRecordType($request['case']);
+
+        if ($caseId != $request['case']['id']) {
+            return response()->json([
+                'message' => 'Case ID mismatch'
+            ], 422);
+        }
+
+        if ($caseType === 'blotter') {
+            $case = BarangayBlotter::withoutGlobalScope(TenantScope::class)->findOrFail($caseId);
+        } else if ($caseType === 'case') {
+            $case = BarangayCase::withoutGlobalScope(TenantScope::class)->findOrFail($caseId);
+        } else {
+            return response()->json([
+                'message' => 'Invalid case type'
+            ], 400);
+        }
+
+        $newResidentCase = ResidentCase::create([
+            'resident_id' => $id,
+            'barangay_case_id' => $case->id,
+            'barangay_case_type' => get_class($case),
+            'is_confirmed' => false,
+        ]);
+
+        return response()->json([
+            'message' => 'Resident mismatched to case successfully',
+            'resident_case' => $newResidentCase,
+        ], 201);
     }
 }
 

@@ -14,10 +14,6 @@ return new class extends Migration
         Schema::dropIfExists('sms_transactions');
         Schema::dropIfExists('sms_credits');
         Schema::dropIfExists('barangay_tourists_spots');
-        Schema::dropIfExists('invoices');
-        Schema::dropIfExists('invoice_attachments');
-        Schema::dropIfExists('invoice_inclusions');
-        Schema::dropIfExists('invoice_payments');
         Schema::dropIfExists('barangay_sms_transactions');
     }
 
