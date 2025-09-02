@@ -82,6 +82,12 @@ class Resident extends Model
         2 => 'KABATAAN.PH'
     ];
 
+    public $linkCaseStatuses = [
+        0 => 'PENDING',
+        1 => 'CONFIRMED',
+        2 => 'MISMATCH'
+    ];
+
     public $reportFieldOptions = [
         'date_of_birth' => [
             'name' => 'DATE OF BIRTH',
@@ -270,16 +276,70 @@ class Resident extends Model
 
     public function cases()
     {
-        // Apply orderBy on the queries before fetching
-        $luponCases = $this->luponCases()->orderBy('created_at', 'desc')->get();
-        $blotterCases = $this->blotterCases()->orderBy('created_at', 'desc')->get();
+        $confirmed = ResidentCase::where('resident_id', $this->id)->get()
+            ->map(function ($case) {
+                return [
+                    'id' => $case->barangay_case_id,
+                    'type' => $case->barangay_case_type,
+                    'is_confirmed' => $case->is_confirmed,
+                ];
+            })
+            ->toArray();
 
-        // Merge and re-sort, since orderBy only applies within each group
-        return $luponCases
+        $luponCases = $this->luponCases()
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($case) use ($confirmed) {
+                $linkStatus = 0;
+
+                $match = collect($confirmed)->first(function ($c) use ($case) {
+                    return $c['id'] == $case->id && $c['type'] == BarangayCase::class;
+                });
+
+                if ($match) {
+                    $linkStatus = $match['is_confirmed'] == 1 ? 1 : 2;
+                }
+
+                return [
+                    ...$case->toArray(),
+                    'link_status' => [
+                        'id' => $linkStatus,
+                        'name' => $this->linkCaseStatuses[$linkStatus]
+                    ],
+                ];
+            });
+
+        $blotterCases = $this->blotterCases()
+            ->where('is_approved', true)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($case) use ($confirmed) {
+                $linkStatus = 0;
+
+                $match = collect($confirmed)->first(function ($c) use ($case) {
+                    return $c['id'] == $case->id && $c['type'] == BarangayBlotter::class;
+                });
+
+                if ($match) {
+                    $linkStatus = $match['is_confirmed'] == 1 ? 1 : 2;
+                }
+
+                return [
+                    ...$case->toArray(),
+                    'link_status' => [
+                        'id' => $linkStatus,
+                        'name' => $this->linkCaseStatuses[$linkStatus]
+                    ],
+                ];
+            });
+
+        return collect()
+            ->merge($luponCases)
             ->merge($blotterCases)
             ->sortByDesc('created_at')
-            ->values(); // optional: re-indexes the collection
+            ->values();
     }
+
 
     public function luponCases()
     {
@@ -346,8 +406,10 @@ class Resident extends Model
             ->where('barangay_id', '!=', $this->barangay_id)
             ->get();
     }
-
-
+    public function confirmedCases()
+    {
+        return $this->hasMany(ResidentCase::class, 'resident_id');
+    }
     public function fullName($format = 'L, F S M')
     {
         switch ($format):

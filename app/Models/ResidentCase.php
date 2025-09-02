@@ -6,6 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class ResidentCase extends Model
 {
+    protected $fillable = [
+        'resident_id',
+        'barangay_case_id',
+        'barangay_case_type',
+        'is_confirmed',
+        'created_by',
+        'updated_by',
+        'deleted_by'
+    ];
+
+    protected $casts = [
+        'is_confirmed' => 'boolean',
+    ];
+
     public $searchFields = [];
 
     public $filterFields = [
@@ -20,11 +34,6 @@ class ResidentCase extends Model
         'created' => ':created_at',
     ];
 
-    public $caseRoles = [
-        1 => 'COMPLAINANT',
-        2 => 'RESPONDENT'
-    ];
-
     public function resident()
     {
         return $this->belongsTo(Resident::class);
@@ -32,55 +41,20 @@ class ResidentCase extends Model
 
     public function case()
     {
-        return $this->belongsTo(BarangayCase::class, 'barangay_case_id');
+        return $this->morphTo('barangay_case');
     }
 
     public function toArray()
     {
-        $arr = [
-            'role' => [
-                'id' => $this->role,
-                'name' => $this->caseRoles[$this->role]
-            ],
-            'is_confirmed' => $this->is_confirmed,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString()
-        ];
-
-        if (request()->has('resident-cases-related')):
-            $arr['id'] = $this->id;
-            $arr['case'] = $this->case
-                ? $this->case->toArrayResidentCasesRelated()
-                : null;
-        endif;
-
-        if (request()->has('residents-profile-related')):
-            $arr['case'] = $this->case
-                ? $this->case->toArrayResidentCasesRelated()
-                : null;
-        endif;
-
-        return $arr;
-    }
-
-    public function toArrayResidentCasesRelated()
-    {
         return [
             'id' => $this->id,
-            'role' => [
-                'id' => $this->role,
-                'name' => $this->caseRoles[$this->role]
-            ],
             'is_confirmed' => $this->is_confirmed,
-            'created_at' => $this->created_at->toDateTimeString(),
-            'updated_at' => $this->updated_at
-                ? $this->updated_at->toDateTimeString()
-                : $this->created_at->toDateTimeString(),
-            'case' => $this->case
-                ? $this->case->toArrayResidentCasesRelated()
-                : null
+            'barangay_case_id' => $this->barangay_case_id,
+            'barangay_case_type' => $this->barangay_case_type,
+            'resident' => $this->resident,
+            'case' => $this->case,
+            'created_at' => $this->created_at ? $this->created_at->diffForHumans() : null,
+            'updated_at' => $this->updated_at ? $this->updated_at->diffForHumans() : null,
         ];
     }
 }

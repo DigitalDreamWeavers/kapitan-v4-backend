@@ -137,6 +137,11 @@ class BarangayBlotter extends Model
         return $title;
     }
 
+    public function residentCases()
+    {
+        return $this->morphMany(ResidentCase::class, 'barangay_case');
+    }
+
     public function title()
     {
         return sprintf(
