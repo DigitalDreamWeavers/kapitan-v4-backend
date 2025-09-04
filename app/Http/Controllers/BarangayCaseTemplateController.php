@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Repositories\Base\BarangayCaseTemplateRepository;
 use App\Http\Requests\BarangayCaseTemplate\StoreRequest;
+use App\Http\Requests\BarangayCaseTemplate\UpdateRequest;
 use App\Http\Resources\BarangayCaseTemplate\ListResource;
 use App\Models\BarangayCaseTemplate;
 use DB;
@@ -49,7 +50,7 @@ class BarangayCaseTemplateController extends Controller
         }
     }
 
-    public function update(StoreRequest $request, $tenant, $id)
+    public function update(UpdateRequest $request, $tenant, $id)
     {
         DB::beginTransaction();
         try {
