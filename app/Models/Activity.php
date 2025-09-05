@@ -45,7 +45,7 @@ class Activity extends Model
                 'name' => $this->actionOptions[$this->action]
             ],
             'data' => $this->data
-                ? json_decode($this->data)
+                ? parseData($this->data)
                 : [],
             'audit_by' => $this->auditor(),
             'audit_at' => $this->created_at->toDateTimeString(),
