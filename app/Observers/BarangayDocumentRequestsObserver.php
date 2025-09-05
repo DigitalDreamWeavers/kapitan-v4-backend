@@ -13,11 +13,10 @@ trait BarangayDocumentRequestsObserver
                 'description' => ' created a document request',
                 'action' => 1,
                 'data' => [
-                    'barangay_document_id
-                    ' => $model->barangay_document_id,
-                    'resident_id' => $model->resident_id,
-                    'purpose' => $model->purpose,
-                    'is_approved' => $model->is_approved ? 'Approved' : 'Pending',
+                    'barangay_document_id' => $model->barangay_document_id,
+                    'constituent_data' => $model->constituent_data,
+                    'document_data' => $model->document_data,
+                    'status' => $model->statusTypes[$model->status],
                     'created_at' => $model->created_at->toDateTimeString(),
                 ],
             ]);
@@ -37,14 +36,7 @@ trait BarangayDocumentRequestsObserver
             $model->barangayProfile->activities()->create([
                 'description' => ' deleted a document request',
                 'action' => 3,
-                'data' => [
-                    'barangay_document_id
-                    ' => $model->barangay_document_id,
-                    'resident_id' => $model->resident_id,
-                    'purpose' => $model->purpose,
-                    'is_approved' => $model->is_approved ? 'Approved' : 'Pending',
-                    'created_at' => $model->created_at->toDateTimeString(),
-                ],
+                'data' => $model->getOriginal(),
             ]);
         });
     }

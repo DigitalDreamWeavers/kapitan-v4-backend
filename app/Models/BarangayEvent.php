@@ -24,7 +24,6 @@ class BarangayEvent extends Model
         'updated_by',
         'deleted_by',
     ];
-
     public function profile()
     {
         return $this->belongsTo(BarangayProfile::class, 'barangay_profile_id');

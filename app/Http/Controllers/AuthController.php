@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\ResetToken;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use Illuminate\Auth\Events\Login;
 use App\Http\Controllers\Controller;
 use App\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Hash;
@@ -24,6 +25,8 @@ class AuthController extends Controller
         if (!$user || !Hash::check($request->password, (string) $user->password)) {
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
+
+        event(new Login('sanctum', $user, false));
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
