@@ -9,6 +9,8 @@ class Activity extends Model
 {
     use SoftDeletes;
     protected $fillable = [
+        'module_type',
+        'module_id',
         'description',
         'action',
         'data',

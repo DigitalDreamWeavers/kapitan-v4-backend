@@ -3,6 +3,7 @@
 namespace App\Http\Requests\BarangayIdentificationTemplate;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Factory as ValidationFactory;
 
 class StoreRequest extends FormRequest
 {
@@ -21,6 +22,27 @@ class StoreRequest extends FormRequest
             'view' => json_decode($this->input('view'), true),
         ]);
     }
+
+    public function __construct(ValidationFactory $validationFactory)
+    {
+        $validationFactory->extend('unique_name', function ($attribute, $value, $parameters, $validator) {
+            $data = $validator->getData();
+
+            $barangay = tenant();
+
+            $checking = $barangay->identificationTemplates()->where('name', $data['name'])->when(
+                $this->route('id'),
+                function ($query) {
+                    return $query->where('id', '!=', $this->route('id'));
+                }
+            )->first();
+
+            if ($checking)
+                return false;
+
+            return true;
+        });
+    }
     /**
      * Get the validation rules that apply to the request.
      *
@@ -30,7 +52,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'constituent_type_id' => ['required', 'in:1,2,3'],
-            'name' => ['required', 'string', 'max:255', 'unique:barangay_identification_templates,name'],
+            'name' => ['required', 'string', 'max:255', 'unique_name'],
             'description' => ['nullable', 'string'],
 
             'view' => ['required', 'array'],

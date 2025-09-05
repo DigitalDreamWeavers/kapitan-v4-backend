@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\HasTenantScope;
+use App\Observers\BarangayContentObserver as Observer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class BarangayContent extends Model
 {
-    use HasTenantScope, SoftDeletes;
+    use HasTenantScope, SoftDeletes, Observer;
     protected $fillable = [
         'barangay_profile_id',
         'content',
@@ -59,6 +60,11 @@ class BarangayContent extends Model
     public function barangayProfile()
     {
         return $this->belongsTo(BarangayProfile::class, 'barangay_profile_id');
+    }
+
+    public function activities()
+    {
+        return $this->morphMany(Activity::class, 'module');
     }
 
     public function createdBy()
