@@ -5,7 +5,6 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Models\Profile;
 use Laravel\Sanctum\HasApiTokens;
-use App\Models\Tenant\BarangayProfile;
 use Illuminate\Notifications\Notifiable;
 use App\Observers\UserObserver as Observer;
 use Illuminate\Database\Eloquent\SoftDeletes;
