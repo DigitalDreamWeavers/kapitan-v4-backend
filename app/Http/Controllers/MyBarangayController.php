@@ -136,7 +136,7 @@ class MyBarangayController extends Controller
 
     public function getOfficials()
     {
-        $officials = tenant()->currentOfficials()->get();
+        $officials = tenant()->currentOfficials()->orderBy('order_no', 'asc')->get();
 
         return response()->json(
             $officials->map(function ($official) {
