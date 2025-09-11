@@ -11,7 +11,10 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = auth()->user()->notifications()->orderBy('created_at', 'desc')->cursorPaginate(10);
+        $notifications = auth()->user()
+            ->notifications()
+            ->orderBy('created_at', 'asc')
+            ->cursorPaginate(10);
 
         return ListResource::collection($notifications);
     }

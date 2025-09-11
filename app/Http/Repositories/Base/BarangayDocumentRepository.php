@@ -147,10 +147,18 @@ class BarangayDocumentRepository
 
         $content = parseData($document->content);
         $bodyHtml = $content['body'];
-        $wordCount = str_word_count(strip_tags($bodyHtml));
 
-        // Use your provided content as the threshold (~190 words)
-        $zoom = $wordCount > 190 ? 0.7 : 0.85;
+        // Count explicit <br> tags
+        $brCount = substr_count(strtolower($bodyHtml), '<br');
+
+        // Count block-level tags that force new lines
+        $blockTags = ['<p', '<h1', '<h2', '<h3', '<h4', '<h5', '<h6'];
+        foreach ($blockTags as $tag) {
+            $brCount += substr_count(strtolower($bodyHtml), $tag);
+        }
+
+        // Adjust zoom based on total breaks/blocks
+        $zoom = $brCount > 17 ? 0.7 : 0.85;
 
         $pdf = \PDF::loadView(
             "documents.{$file}.index",
