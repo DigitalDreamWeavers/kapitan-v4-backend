@@ -11,9 +11,12 @@ use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 
-class NewNotificationUpdate
+class NewNotificationUpdate implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    public $connection = 'sync';
+    public $queue = 'notifications';
 
     /**
      * Create a new event instance.
@@ -35,7 +38,7 @@ class NewNotificationUpdate
     {
         foreach ($this->userIds as $userId) {
             // Create a private channel for each user ID
-            $channels[] = new PrivateChannel('notification-update-' . $userId);
+            $channels[] = new Channel('notification-update-' . $userId);
         }
 
         // Return the array of channels
