@@ -43,6 +43,7 @@ class NotificationService
                     'type' => $type,
                     'path' => $path,
                     'sent_at' => $now,
+                    'created_at' => $now
                 ];
             }, $userIds->toArray());
 
