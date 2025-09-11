@@ -11,7 +11,10 @@ class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = auth()->user()->notifications()->cursorPaginate(10);
+        $notifications = auth()->user()
+            ->notifications()
+            ->orderBy('created_at', 'asc')
+            ->cursorPaginate(10);
 
         return ListResource::collection($notifications);
     }
@@ -38,17 +41,17 @@ class NotificationController extends Controller
             ->unread()
             ->count();
 
-        return response()->json(['unread_count' => $notificationsCount]);
+        return response()->json($notificationsCount);
     }
 
-     public function getReadCount()
+    public function getReadCount()
     {
         $notificationsCount = auth()->user()
             ->notifications()
             ->read()
             ->count();
 
-        return response()->json(['unread_count' => $notificationsCount]);
+        return response()->json($notificationsCount);
     }
 
     public function destroy($tenant, $id)
@@ -68,6 +71,48 @@ class NotificationController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
             return response()->json(['message' => 'Failed to delete notification', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function clearNotifications()
+    {
+        DB::beginTransaction();
+        try {
+            $notifications = auth()->user()->notifications();
+
+            $notifications->delete();
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'Notifications cleared successfully'
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => 'Error clearing notifications: ' . $e->getMessage()
+            ]);
+        }
+    }
+
+    public function markAllAsRead()
+    {
+        DB::beginTransaction();
+        try {
+            $notifications = auth()->user()->notifications()->whereNull('read_at');
+
+            $notifications->update([
+                'read_at' => now()
+            ]);
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'All Notifications marked as read'
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'error' => 'Error marking all notifications as read: ' . $e->getMessage()
+            ]);
         }
     }
 }
