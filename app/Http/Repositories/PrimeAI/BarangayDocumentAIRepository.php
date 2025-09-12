@@ -110,13 +110,11 @@ class BarangayDocumentAIRepository
 
         $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-        return response()->json([
-            'reply' => "✅ Document generated: " . (
-                isset($pdfData['path']) && $pdfData['path']
-                ? "<a href=\"{$pdfData['path']}\" target=\"_blank\" class=\"text-blue-600 underline\">Click here</a>"
-                : 'No path found'
-            )
-        ]);
+        return "✅ Document generated: " . (
+            isset($pdfData['path']) && $pdfData['path']
+            ? "<a href=\"{$pdfData['path']}\" target=\"_blank\" class=\"text-blue-600 underline\">Click here</a>"
+            : 'No path found'
+        );
     }
 
     private function askForInputs($state, $sessionId, $userMessage = null)
@@ -175,9 +173,7 @@ class BarangayDocumentAIRepository
         $formattedInput = str_replace('input ', '', $formattedInput);
         $formattedInput = ucwords($formattedInput);
 
-        return response()->json([
-            'reply' => "Please provide: {$formattedInput}"
-        ]);
+        return "Please provide: {$formattedInput}";
     }
 
 
@@ -226,9 +222,7 @@ class BarangayDocumentAIRepository
 
                     $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                    return response()->json([
-                        'reply' => "Please provide the value for **{$nextInput}**."
-                    ]);
+                    return "Please provide the value for **{$nextInput}**.";
                 }
             }
         }
@@ -253,9 +247,7 @@ class BarangayDocumentAIRepository
                     $state['topics']['generate_documents']['document']['content'][$lastAsked] = $parsedDate;
                 } catch (\Exception $e) {
                     // Parsing failed → ask again
-                    return response()->json([
-                        'reply' => "⚠️ Invalid date format. Please enter a valid date (e.g., `2025-08-06`, `Aug 6, 2025`, `August 6, 2025`)."
-                    ]);
+                    return "⚠️ Invalid date format. Please enter a valid date (e.g., `2025-08-06`, `Aug 6, 2025`, `August 6, 2025`).";
                 }
             } else {
                 // Default: store as plain string
@@ -284,9 +276,7 @@ class BarangayDocumentAIRepository
         $formattedInput = str_replace('_', ' ', $rawInput);
         $formattedInput = ucwords($formattedInput);
 
-        return response()->json([
-            'reply' => "Please provide the value for **{$formattedInput}**."
-        ]);
+        return "Please provide the value for **{$formattedInput}**.";
     }
 
 
@@ -368,9 +358,7 @@ class BarangayDocumentAIRepository
             $state['topics']['generate_documents']['step'] = 'ask_constituent_type';
             $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-            return response()->json([
-                'reply' => "👋 Hello! who will be the constituent for the document? (e.g., Resident, Establishment, Building)"
-            ]);
+            return "👋 Hello! who will be the constituent for the document? (e.g., Resident, Establishment, Building)";
         }
 
         // Step 1: Constituent lookup
@@ -394,16 +382,12 @@ class BarangayDocumentAIRepository
                         $templates = BarangayTemplate::where('constituent_type_id', $id)->get();
 
                         if ($templates->isEmpty()) {
-                            return response()->json([
-                                'reply' => "I couldn't find any documents for {$state['topics']['generate_documents']['constituent_type']['name']}. Please check with your admin."
-                            ]);
+                            return "I couldn't find any documents for {$state['topics']['generate_documents']['constituent_type']['name']}. Please check with your admin.";
                         }
 
                         $names = $templates->pluck('name')->implode(', ');
 
-                        return response()->json([
-                            'reply' => "Great! What document do you want to generate for this {$state['topics']['generate_documents']['constituent_type']['name']}? Here are the available documents: {$names}."
-                        ]);
+                        return "Great! What document do you want to generate for this {$state['topics']['generate_documents']['constituent_type']['name']}? Here are the available documents: {$names}.";
                     }
                 }
             }
@@ -442,14 +426,10 @@ class BarangayDocumentAIRepository
                 return $this->handleDocumentTopic($userMessage, $state, $sessionId);
             } elseif ($templates->count() > 1) {
                 $names = $templates->pluck('name')->implode(', ');
-                return response()->json([
-                    'reply' => "I found multiple templates: {$names}. Please be more specific."
-                ]);
+                return "I found multiple templates: {$names}. Please be more specific.";
             }
 
-            return response()->json([
-                'reply' => "I couldn't find a matching document. Please provide a valid document name."
-            ]);
+            return "I couldn't find a matching document. Please provide a valid document name.";
 
         }
 
@@ -466,9 +446,7 @@ class BarangayDocumentAIRepository
 
                     $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                    return response()->json([
-                        'reply' => "To whom is this document addressed? Please provide the full name of the resident. (First name Middle name Last name)"
-                    ]);
+                    return "To whom is this document addressed? Please provide the full name of the resident. (First name Middle name Last name)";
                 }
 
                 if ($substep == 'filter_by_name') {
@@ -480,9 +458,7 @@ class BarangayDocumentAIRepository
                     )->get();
 
                     if ($constituents->isEmpty()) {
-                        return response()->json([
-                            'reply' => "I couldn't find any residents with the name **{$userMessage}**. Please provide a valid name."
-                        ]);
+                        return "I couldn't find any residents with the name **{$userMessage}**. Please provide a valid name.";
                     }
 
                     if ($constituents->count() === 1) {
@@ -498,9 +474,7 @@ class BarangayDocumentAIRepository
                             $names .= ', ...';
                         }
 
-                        return response()->json([
-                            'reply' => "I found multiple residents with the name: {$names}. Please be more specific."
-                        ]);
+                        return "I found multiple residents with the name: {$names}. Please be more specific.";
                     }
 
                 }
@@ -516,9 +490,7 @@ class BarangayDocumentAIRepository
                     $state['topics']['generate_documents']['substep'] = 'filter_by_owner';
                     $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                    return response()->json([
-                        'reply' => "Who is the owner of the establishment?"
-                    ]);
+                    return "Who is the owner of the establishment?";
                 }
 
                 if ($substep === 'filter_by_owner') {
@@ -529,22 +501,30 @@ class BarangayDocumentAIRepository
                         $reply = "I couldn't find any establishments owned by **{$userMessage}**. Please provide a valid owner name.";
                     }
 
-                    if ($establishments->count() === 1) {
+                    if ($establishments->unique('owner_name')->count() === 1) {
                         // Normalize to the actual DB name
                         $state['topics']['generate_documents']['establishment_owner'] = $establishments->first()->owner_name;
                         $state['topics']['generate_documents']['substep'] = 'filter_by_name';
                         $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                        $reply = "Got it. I found the establishment owned by **{$state['topics']['generate_documents']['establishment_owner']}**. Please specify the name of the establishment.";
+                        $establishmentsOwned = Establishment::where('owner_name', 'LIKE', "%{$state['topics']['generate_documents']['establishment_owner']}%")
+                            ->get();
+
+                        if ($establishmentsOwned->count() === 1) {
+                            $constituent = $establishments->first();
+                            return $this->handleConstituentSelection($constituent, 'establishment', $state, $sessionId);
+                        } else {
+                            $names = $establishmentsOwned->pluck('name')->implode(', ');
+                            $reply = "Got it. I found the multiple establishments owned by **{$state['topics']['generate_documents']['establishment_owner']}**. Please specify the name of the establishment. Here are the establishments found: " . $names;
+                        }
+
                     } elseif ($establishments->count() > 1) {
                         $names = $establishments->pluck('owner_name')->unique()->implode(', ');
-                        $reply = "I found multiple establishments owned by: {$names}. Please be more specific.";
+                        $reply = "I found multiple establishment owner. Please be more specific. Here are the owner names found: {$names}";
                     }
 
                     // Now ask for establishment name under that owner
-                    return response()->json([
-                        'reply' => $reply
-                    ]);
+                    return $reply;
                 }
 
                 if ($substep === 'filter_by_name') {
@@ -562,13 +542,37 @@ class BarangayDocumentAIRepository
                         $constituent = $establishments->first();
                         return $this->handleConstituentSelection($constituent, 'establishment', $state, $sessionId);
                     } elseif ($establishments->count() > 1) {
-                        $names = $establishments->pluck('name')->unique()->implode(', ');
-                        $reply = "I found multiple establishments with the name: {$names}. Please be more specific.";
+                        $state['topics']['generate_documents']['establishment_name'] = $establishments->first()->name;
+                        $state['topics']['generate_documents']['substep'] = 'filter_by_address';
+                        $this->primeAIRepository->updateSessionState($sessionId, $state);
+
+                        $addresses = $establishments->pluck('address')->unique()->implode(', ');
+                        $reply = "I found multiple establishments owned by {$state['topics']['generate_documents']['establishment_owner']} with the name: {$state['topics']['generate_documents']['establishment_name']}. Please provide address. Here are the found addresses: " . $addresses;
                     }
 
-                    return response()->json([
-                        'reply' => $reply
-                    ]);
+                    return $reply;
+                }
+
+                if ($substep == 'filter_by_address') {
+                    $establishments = Establishment::
+                        where('owner_name', 'LIKE', "%{$state['topics']['generate_documents']['establishment_owner']}%")
+                        ->where('name', 'LIKE', "%{$state['topics']['generate_documents']['establishment_name']}%")
+                        ->where('address', 'LIKE', "%{$userMessage}%")
+                        ->get();
+
+                    if ($establishments->isEmpty()) {
+                        $reply = "I couldn't find any establishments owned by **{$state['topics']['generate_documents']['establishment_owner']}** with the address **{$userMessage}**. Please provide a valid address.";
+                    }
+
+                    if ($establishments->count() === 1) {
+                        $constituent = $establishments->first();
+                        return $this->handleConstituentSelection($constituent, 'establishment', $state, $sessionId);
+                    } elseif ($establishments->count() > 1) {
+                        $addresses = $establishments->pluck('address')->unique()->implode(', ');
+                        $reply = "I found multiple establishments owned by {$state['topics']['generate_documents']['establishment_owner']} with the address: {$addresses}. Please be more specific.";
+                    }
+
+                    return $reply;
                 }
             }
 
@@ -581,9 +585,7 @@ class BarangayDocumentAIRepository
 
                     $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                    return response()->json([
-                        'reply' => "Who is the owner of the building?"
-                    ]);
+                    return "Who is the owner of the building?";
                 }
 
                 if ($substep === 'filter_by_owner') {
@@ -594,12 +596,10 @@ class BarangayDocumentAIRepository
                     $buildingOwners = Building::where('owner_name', 'LIKE', "%{$ownerInput}%")->get();
 
                     if ($buildingOwners->isEmpty()) {
-                        return response()->json([
-                            'reply' => "I couldn't find any buildings owned by **{$ownerInput}**. Please provide a valid owner name."
-                        ]);
+                        return "I couldn't find any buildings owned by **{$ownerInput}**. Please provide a valid owner name.";
                     }
 
-                    if ($buildingOwners->count() === 1) {
+                    if ($buildingOwners->unique('owner_name')->count() === 1) {
                         // Normalize to the actual DB name
                         $state['topics']['generate_documents']['building_owner'] = $buildingOwners->first()->owner_name;
 
@@ -609,21 +609,26 @@ class BarangayDocumentAIRepository
                             $state['topics']['generate_documents']['substep'] = 'filter_by_size';
                             $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                            $reply = "Got it. I found the buildings owned by **{$state['topics']['generate_documents']['building_owner']}**. Please specify the size of the lot for this owner.";
+                            $buildingsOwned = Building::where('owner_name', 'LIKE', "%{$state['topics']['generate_documents']['building_owner']}%")
+                                ->get();
+
+                            if ($buildingsOwned->count() === 1) {
+                                $constituent = $buildings->first();
+                                return $this->handleConstituentSelection($constituent, 'building', $state, $sessionId);
+                            } else {
+                                $sizes = $buildingsOwned->pluck('size')->unique()->implode(', ');
+                                $reply = "Got it. I found the multiple buildings owned by **{$state['topics']['generate_documents']['building_owner']}**. Please specify the size of the building. Here are the sizes found: " . $sizes;
+                            }
                         } elseif ($buildings->count() > 1) {
-                            $names = $buildings->pluck('size')->implode(', ');
-                            $reply = "Got it. Please specify the size of the lot for owner **{$state['topics']['generate_documents']['building_owner']}**. Here are the buildings I found: " . $names;
+                            $names = $buildings->pluck('owner_name')->implode(', ');
+                            $reply = "Found multiple owners please specify. Here are the owners I found: " . $names;
                         }
 
-                        return response()->json([
-                            'reply' => $reply
-                        ]);
+                        return $reply;
                     } elseif ($buildingOwners->count() > 1) {
                         // Deduplicate names
                         $names = $buildingOwners->pluck('owner_name')->unique()->implode(', ');
-                        return response()->json([
-                            'reply' => "I found multiple buildings owned by: {$names}. Please be more specific."
-                        ]);
+                        return "I found multiple buildings owned by: {$names}. Please be more specific.";
                     }
                 }
 
@@ -649,9 +654,7 @@ class BarangayDocumentAIRepository
                         ->get();
 
                     if ($buildingSizes->isEmpty()) {
-                        return response()->json([
-                            'reply' => "I couldn't find any buildings with size **{$size}** owned by **{$state['topics']['generate_documents']['building_owner']}**. Please provide a valid size. (e.g. 12 sqm or 12)"
-                        ]);
+                        return "I couldn't find any buildings with size **{$size}** owned by **{$state['topics']['generate_documents']['building_owner']}**. Please provide a valid size. (e.g. 12 sqm or 12)";
                     }
 
                     if ($buildingSizes->count() === 1) {
@@ -666,21 +669,18 @@ class BarangayDocumentAIRepository
                             ->get();
 
                         if ($buildings->count() === 1) {
-                            $reply = "Got it. I found the building owned by **{$state['topics']['generate_documents']['building_owner']}** with size **{$state['topics']['generate_documents']['building_size']}**. Please provide the classification of the building.";
+                            $constituent = $buildings->first();
+                            return $this->handleConstituentSelection($constituent, 'building', $state, $sessionId);
                         } elseif ($buildings->count() > 1) {
-                            $names = $buildings->pluck('size')->unique()->implode(', ');
-                            $reply = "Got it. I found multiple buildings with size: {$names}. Please be more specific.";
+                            $sizes = $buildings->pluck('size')->unique()->implode(', ');
+                            $reply = "I found multiple buildings with the size: {$userMessage}. Please be more specific. Here are the sizes I found: " . $sizes;
                         }
 
-                        return response()->json([
-                            'reply' => "Got it. Please provide the classification of the building."
-                        ]);
+                        return "Got it. Please provide the classification of the building.";
 
                     } elseif ($buildingSizes->count() > 1) {
                         $names = $buildingSizes->pluck('size')->unique()->implode(', ');
-                        return response()->json([
-                            'reply' => "I found multiple buildings with size: {$names}. Please be more specific."
-                        ]);
+                        return "I found multiple buildings with size: {$names}. Please be more specific.";
                     }
                 }
 
@@ -709,11 +709,8 @@ class BarangayDocumentAIRepository
                         }
                     }
 
-
                     if ($classificationId === false) {
-                        return response()->json([
-                            'reply' => "I couldn't recognize the classification **{$classificationName}**. Please provide a valid one."
-                        ]);
+                        return "I couldn't recognize the classification **{$classificationName}**. Please provide a valid one.";
                     }
 
                     $buildings = $buildingModel->where('owner_name', 'LIKE', "%{$owner}%")
@@ -722,9 +719,7 @@ class BarangayDocumentAIRepository
                         ->get();
 
                     if ($buildings->isEmpty()) {
-                        return response()->json([
-                            'reply' => "I couldn't find any buildings with size **{$size}** owned by **{$owner}** under classification **{$classificationName}**."
-                        ]);
+                        return "I couldn't find any buildings with size **{$size}** owned by **{$owner}** under classification **{$classificationName}**.";
                     }
 
                     if ($buildings->count() === 1) {
@@ -737,9 +732,7 @@ class BarangayDocumentAIRepository
                             return $buildingModel->classifications[$id] ?? "Unknown ({$id})";
                         })->implode(', ');
 
-                        return response()->json([
-                            'reply' => "I found multiple buildings with classification: {$classificationNames}. Please be more specific."
-                        ]);
+                        return "I found multiple buildings with classification: {$classificationNames}. Please be more specific.";
                     }
                 }
 
@@ -803,8 +796,6 @@ class BarangayDocumentAIRepository
 
         $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-        return response()->json([
-            'reply' => "⚠️ I'm not sure where we are in the document flow. Let's start again."
-        ]);
+        return "⚠️ I'm not sure where we are in the document flow. Let's start again.";
     }
 }
