@@ -68,13 +68,11 @@ class BarangayIdentificationAIRepository
 
         $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-        return response()->json([
-            'reply' => "✅ Identification card generated: " . (
-                isset($pdfData['path']) && $pdfData['path']
-                ? "<a href=\"{$pdfData['path']}\" target=\"_blank\" class=\"text-blue-600 underline\">Click here</a>"
-                : 'No path found'
-            )
-        ]);
+        return "✅ Identification card generated: " . (
+            isset($pdfData['path']) && $pdfData['path']
+            ? "<a href=\"{$pdfData['path']}\" target=\"_blank\" class=\"text-blue-600 underline\">Click here</a>"
+            : 'No path found'
+        );
     }
 
     protected function formatConstituentName($c, string $type): string
@@ -117,9 +115,7 @@ class BarangayIdentificationAIRepository
             $state['topics']['generate_identifications']['step'] = 'ask_constituent_type';
             $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-            return response()->json([
-                'reply' => "👋 Hello! who will be the constituent for the identification? (e.g., Resident, Personnel)"
-            ]);
+            return "👋 Hello! who will be the constituent for the identification? (e.g., Resident, Personnel)";
         }
 
         if ($step === 'ask_constituent_type') {
@@ -141,16 +137,12 @@ class BarangayIdentificationAIRepository
                         $templates = BarangayIdentificationTemplate::where('constituent_type_id', $id)->get();
 
                         if ($templates->isEmpty()) {
-                            return response()->json([
-                                'reply' => "I couldn't find any identification templates for {$state['topics']['generate_identifications']['constituent_type']['name']}. Please check with your admin."
-                            ]);
+                            return "I couldn't find any identification templates for {$state['topics']['generate_identifications']['constituent_type']['name']}. Please check with your admin.";
                         }
 
                         $names = $templates->pluck('name')->implode(', ');
 
-                        return response()->json([
-                            'reply' => "Great! What identification template do you want to generate for this {$state['topics']['generate_identifications']['constituent_type']['name']}? Here are the available documents: {$names}."
-                        ]);
+                        return "Great! What identification template do you want to generate for this {$state['topics']['generate_identifications']['constituent_type']['name']}? Here are the available documents: {$names}.";
                     }
                 }
             }
@@ -188,14 +180,10 @@ class BarangayIdentificationAIRepository
                 return $this->handleIdentificationTopic($userMessage, $state, $sessionId);
             } elseif ($templates->count() > 1) {
                 $names = $templates->pluck('name')->implode(', ');
-                return response()->json([
-                    'reply' => "I found multiple templates: {$names}. Please be more specific."
-                ]);
+                return "I found multiple templates: {$names}. Please be more specific.";
             }
 
-            return response()->json([
-                'reply' => "I couldn't find a matching template. Please provide a valid identification template name."
-            ]);
+            return "I couldn't find a matching template. Please provide a valid identification template name.";
         }
 
         if ($step === 'ask_constituent') {
@@ -208,13 +196,11 @@ class BarangayIdentificationAIRepository
 
                 $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-                return response()->json([
-                    'reply' => "To whom is this identification addressed? " .
-                        ($typeId == 1
-                            ? "Please provide the full name of the resident. (First name Middle name Last name)"
-                            : "Please provide the full name of the personnel"
-                        )
-                ]);
+                return "To whom is this identification addressed? " .
+                    ($typeId == 1
+                        ? "Please provide the full name of the resident. (First name Middle name Last name)"
+                        : "Please provide the full name of the personnel"
+                    );
 
             }
 
@@ -234,9 +220,7 @@ class BarangayIdentificationAIRepository
                 }
 
                 if ($constituents->isEmpty()) {
-                    return response()->json([
-                        'reply' => "I couldn't find any " . ($typeId == 1 ? "residents" : "personnels") . " with the name **{$userMessage}**. Please provide a valid name."
-                    ]);
+                    return "I couldn't find any " . ($typeId == 1 ? "residents" : "personnels") . " with the name **{$userMessage}**. Please provide a valid name.";
                 }
 
                 if ($constituents->count() === 1) {
@@ -256,9 +240,7 @@ class BarangayIdentificationAIRepository
                         $names .= ', ...';
                     }
 
-                    return response()->json([
-                        'reply' => "I found multiple residents with the name: {$names}. Please be more specific."
-                    ]);
+                    return "I found multiple residents with the name: {$names}. Please be more specific.";
                 }
 
             }
@@ -277,8 +259,6 @@ class BarangayIdentificationAIRepository
 
         $this->primeAIRepository->updateSessionState($sessionId, $state);
 
-        return response()->json([
-            'reply' => "⚠️ I'm not sure where we are in the identification flow. Let's start again."
-        ]);
+        return "⚠️ I'm not sure where we are in the identification flow. Let's start again.";
     }
 }
