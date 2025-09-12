@@ -125,6 +125,11 @@ class Building extends Model
         return $this->morphMany(Activity::class, 'module');
     }
 
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
     public function toArray()
     {
         $arr = [

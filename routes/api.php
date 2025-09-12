@@ -55,5 +55,5 @@ Route::middleware(['auth:sanctum', 'tenant.activated'])
         include base_path('routes/api/barangay-personnels.php');
         include base_path('routes/api/barangay-voter-files.php');
         include base_path('routes/api/notifications.php');
-        include base_path('routes/api/chats.php');
+        include base_path('routes/api/chat-ai.php');
     });
