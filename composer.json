@@ -22,6 +22,7 @@
         "maatwebsite/excel": "^3.1",
         "openai-php/client": "^0.15.0",
         "pusher/pusher-php-server": "^7.2",
+        "smalot/pdfparser": "^2.12",
         "webklex/php-imap": "^6.2"
     },
     "require-dev": {

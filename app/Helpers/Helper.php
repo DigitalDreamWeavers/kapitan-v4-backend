@@ -285,6 +285,55 @@ if (!function_exists('getDOAsset')) {
     }
 }
 
+// if (!function_exists('getDOAsset')) {
+//     function getDOAsset($path, $fallBack = 'image')
+//     {
+//         $modifiedPath = $path;
+
+//         if (strpos($modifiedPath, 'local/') === 0) {
+//             $modifiedPath = $path;
+//         } elseif (strpos($modifiedPath, 'storage/') !== 0) {
+//             $modifiedPath = 'storage/' . $path;
+//         }
+
+//         if ($modifiedPath) {
+//             $disk = Storage::disk('spaces');
+
+//             if ($disk->exists($modifiedPath)) {
+//                 // ✅ Get AWS S3 client properly in Laravel 9+
+//                 $client = $disk->getClient();
+
+//                 // Build presigned request
+//                 $command = $client->getCommand('GetObject', [
+//                     'Bucket' => config('filesystems.disks.spaces.bucket'),
+//                     'Key' => $modifiedPath,
+//                 ]);
+
+//                 $request = $client->createPresignedRequest($command, '+5 minutes');
+//                 $signedUrl = (string) $request->getUri();
+
+//                 // OPTIONAL: swap Spaces origin with CDN domain
+//                 $cdn = rtrim(config('app.do_enpoint'), '/');
+//                 if ($cdn) {
+//                     $signedUrl = preg_replace(
+//                         '#^https?://[^/]+/' . config('filesystems.disks.spaces.bucket') . '#',
+//                         $cdn,
+//                         $signedUrl
+//                     );
+//                 }
+
+//                 return $signedUrl;
+//             }
+//         }
+
+//         if ($fallBack === 'image') {
+//             return asset('assets/default_photo.png');
+//         }
+
+//         return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+//     }
+// }
+
 
 if (!function_exists('getFileSizeInMB')) {
     function getFileSizeInMB($request, $fieldName = 'photo')
@@ -332,6 +381,13 @@ if (!function_exists('hasOption')) {
     {
         return is_array($data) ? !empty($data[$key])
             : (is_object($data) && !empty($data->$key));
+    }
+}
+
+if (!function_exists('safeUtf8')) {
+    function safeUtf8($string)
+    {
+        return mb_convert_encoding($string, 'UTF-8', 'UTF-8');
     }
 }
 ?>
