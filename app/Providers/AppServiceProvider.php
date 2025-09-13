@@ -12,7 +12,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        app()->singleton(
+            \App\Contracts\BarangayMailBoxContract::class,
+            \App\Services\BarangayMailBox::class
+        );
     }
 
     /**

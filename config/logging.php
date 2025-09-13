@@ -128,11 +128,25 @@ return [
         ],
 
         'login_logs' => [
-            'driver' => 'single', 
+            'driver' => 'single',
             'path' => storage_path('logs/login_logs.log'),
             'level' => 'info',
             'permission' => 0644,
-        ]
+        ],
+
+        'mailbox_logs' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mailbox_logs.log'),
+            'level' => 'info',
+            'permission' => 0644,
+        ],
+
+        'mail_out_logs' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mail_out_logs.log'),
+            'level' => 'info',
+            'permission' => 0644,
+        ],
     ],
 
 ];
