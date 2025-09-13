@@ -49,6 +49,12 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        'barangay_smtp' => [
+            'transport' => 'smtp',
+            'host' => env('BARNAGAY_MAIL_HOST', 'smtp.hostinger.com'),
+            'port' => env('BARNAGAY_MAIL_PORT', 465),
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

@@ -12,12 +12,14 @@ use App\Models\Scopes\CurrentTenantScope;
 class BarangayProfile extends Model
 {
     protected $connection = 'mysql';
-    
+
     protected $fillable = [
         'code',
         'province_id',
         'city_id',
         'barangay_id',
+        'email',
+        'imap_key',
         'address',
         'contact_no',
         'tagline',
