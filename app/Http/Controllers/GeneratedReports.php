@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\DocumentReport\ListResource;
 use App\Models\DocumentReport;
 
 class GeneratedReports extends Controller
@@ -11,6 +12,6 @@ class GeneratedReports extends Controller
 
         $reports = DocumentReport::paginate(10);
 
-        return response()->json($reports);
+        return ListResource::collection($reports);
     }
 }
