@@ -17,7 +17,7 @@ class ListResource extends JsonResource
         return [
             'id' => $this->id,
             'actor' => $this->actor,
-            'link' => $this->link,
+            'link' => $this->link ? getDOAsset($this->link) : null,
             'created_at' => $this->created_at ? $this->created_at->diffForHumans() : 'N/A' 
         ];
     }
