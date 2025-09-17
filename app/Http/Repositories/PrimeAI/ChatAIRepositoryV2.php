@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories\PrimeAI;
 
+use App\Services\AiService;
 use OpenAI;
 use Exception;
 use App\Models\Building;
@@ -20,15 +21,18 @@ class ChatAIRepositoryV2
 {
     protected $client;
     protected $pdfCache;
+    private $aiService;
 
     public function __construct()
     {
         $this->client = OpenAI::client(env('OPENAI_API_KEY', ''));
+        $this->aiService = new AiService();
     }
 
     public function handleChatAITopic(string $userMessage)
     {
         try {
+            $this->aiService->send($userMessage);
             // Build context first (always include system + pdf + metadata)
             $context = $this->buildContext($userMessage);
 
