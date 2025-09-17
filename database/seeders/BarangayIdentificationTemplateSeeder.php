@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Http\Repositories\Base\BarangayIdentificationTemplateRepository;
 use App\Models\BarangayProfile;
+use App\Models\Scopes\TenantScope;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,7 +15,7 @@ class BarangayIdentificationTemplateSeeder extends Seeder
      */
     public function run(): void
     {
-        $barangayProfiles = BarangayProfile::withoutGlobalScopes()
+        $barangayProfiles = BarangayProfile::withoutGlobalScope(TenantScope::class)
             ->get();
 
         foreach ($barangayProfiles as $profile) {

@@ -17,7 +17,7 @@ class ChatAIController extends Controller
     private $barangayDocumentAIRepository;
     private $chatAIRepository;
     private $primeAIRepository;
-
+    private $aiService;
     public function __construct()
     {
         $this->barangayDocumentAIRepository = new BarangayDocumentAIRepository();
@@ -35,8 +35,6 @@ class ChatAIController extends Controller
             $userMessage = trim($request->input('message'));
 
             $state = $this->primeAIRepository->getSessionState($sessionId);
-
-            $this->updateCredits();
 
             if ($state['active_topic'] === 'generate_documents') {
                 $wordsToIgnore = ['certificate of'];
@@ -136,17 +134,6 @@ class ChatAIController extends Controller
                 'ai_credits' => tenant('ai_credits')
             ], 500);
         }
-    }
-
-    private function updateCredits()
-    {
-        if (tenant('ai_credits') < 2) {
-            throw new Exception('Error Insufficient AI credits');
-        }
-
-        tenant()->update([
-            'ai_credits' => tenant('ai_credits') - 2
-        ]);
     }
 }
 

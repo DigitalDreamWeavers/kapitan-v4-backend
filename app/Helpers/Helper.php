@@ -258,30 +258,30 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
-        $modifiedPath = $path;
+        // $modifiedPath = $path;
 
-        if (strpos($modifiedPath, 'local/') === 0) {
-            $modifiedPath = $path;
-        } elseif (strpos($modifiedPath, 'storage/') !== 0) {
-            $modifiedPath = 'storage/' . $path;
-        }
+        // if (strpos($modifiedPath, 'local/') === 0) {
+        //     $modifiedPath = $path;
+        // } elseif (strpos($modifiedPath, 'storage/') !== 0) {
+        //     $modifiedPath = 'storage/' . $path;
+        // }
 
-        if ($modifiedPath) {
-            $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
+        // if ($modifiedPath) {
+        //     $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
 
-            if ($disk->exists($modifiedPath)) {
-                $cdn = rtrim(config('app.do_cdn'), '/');
-                $normalizedPath = ltrim($modifiedPath, '/');
+        //     if ($disk->exists($modifiedPath)) {
+        //         $cdn = rtrim(config('app.do_cdn'), '/');
+        //         $normalizedPath = ltrim($modifiedPath, '/');
 
-                return $cdn . '/' . $normalizedPath;
-            }
-        }
+        //         return $cdn . '/' . $normalizedPath;
+        //     }
+        // }
 
-        if ($fallBack === 'image') {
+        // if ($fallBack === 'image') {
             return asset('assets/default_photo.png');
-        }
+        // }
 
-        return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        // return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
     }
 }
 

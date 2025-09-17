@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\HasTenantScope;
 use App\Models\City;
 use App\Models\Activity;
 use App\Models\Barangay;
@@ -11,6 +12,7 @@ use App\Models\Scopes\CurrentTenantScope;
 
 class BarangayProfile extends Model
 {
+    use HasTenantScope;
     protected $connection = 'mysql';
 
     protected $fillable = [
@@ -46,11 +48,6 @@ class BarangayProfile extends Model
         'updated_by',
         'deleted_by',
     ];
-
-    protected static function booted()
-    {
-        static::addGlobalScope(new CurrentTenantScope);
-    }
 
     public function province()
     {
@@ -230,6 +227,16 @@ class BarangayProfile extends Model
         return $this->hasMany(BarangayOfficial::class, 'barangay_profile_id')
             ->where('start_term', $this->start_term)
             ->where('end_term', $this->end_term);
+    }
+
+    public function systemSetting()
+    {
+        return $this->hasOne(BarangaySystemSetting::class, 'barangay_profile_id');
+    }
+
+    public function aiTransactions()
+    {
+        return $this->hasMany(BarangayAiTransaction::class, 'barangay_profile_id');
     }
 
     public function toArray()
