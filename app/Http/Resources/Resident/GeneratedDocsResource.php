@@ -2,12 +2,9 @@
 
 namespace App\Http\Resources\Resident;
 
-use App\Models\BarangayTemplate;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use App\Models\BarangayDocument;
 use Illuminate\Http\Resources\Json\JsonResource;
-
 class GeneratedDocsResource extends JsonResource
 {
     /**

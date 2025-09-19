@@ -8,7 +8,6 @@ use App\Models\Activity;
 use App\Models\Barangay;
 use App\Models\Province;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Scopes\CurrentTenantScope;
 
 class BarangayProfile extends Model
 {
@@ -255,6 +254,7 @@ class BarangayProfile extends Model
             'barangay_logo' => getDOAsset($this->barangay_logo),
             'city_logo' => getDOAsset($this->city_logo),
             'path' => $this->path,
+            'email' => $this->email,
             'server_capacity' => $this->server_capacity,
             'photo_consumption' => $this->photo_consumption,
             'record_consumption' => $this->record_consumption,
