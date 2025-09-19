@@ -3,7 +3,7 @@
 use App\Http\Controllers\BarangayOfficialController;
 
 Route::prefix('barangay-officials')
-    ->middleware(['tenant.activated', 'hasPermission:manage barangay officials'])
+    ->middleware(['hasPermission:manage barangay officials'])
     ->group(function () {
         Route::get('/', [BarangayOfficialController::class, 'index']);
         Route::post('/', [BarangayOfficialController::class, 'store']);
