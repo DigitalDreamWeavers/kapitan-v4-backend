@@ -32,7 +32,7 @@ class AssignPermissionToRole extends Command
         $tenants = BarangayProfile::all();
 
         foreach ($tenants as $tenant) {
-            $this->info("➡ Processing tenant: {$tenant->name} ({$tenant->code})");
+            $this->info("➡ Processing tenant: ({$tenant->code})");
 
             // Create or find permission
             $permission = $tenant->permissions()->firstOrCreate(['name' => $permissionName]);
