@@ -3,7 +3,7 @@
 use App\Http\Controllers\MailBoxController;
 
 Route::prefix('barangay-mailbox')
-    ->middleware(['tenant.activated'])
+    ->middleware('hasPermission:manage barangay emails')
     ->group(
         function () {
             Route::post('/initialized', [MailBoxController::class, 'initialized']);
