@@ -4,9 +4,7 @@ namespace App\Http\Resources\Resident;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use App\Models\BarangayDocument;
 use Illuminate\Http\Resources\Json\JsonResource;
-
 class GeneratedDocsResource extends JsonResource
 {
     /**
@@ -23,6 +21,8 @@ class GeneratedDocsResource extends JsonResource
             'valid_until' => isset($this->content['expiration_date'])
                 ? Carbon::parse($this->content['expiration_date'])->format('F j, Y')
                 : null,
+            'type' => $this->template?->name,
+
             'created_by' => $this->createdBy ? $this->createdBy->profile->fullName() : 'System',
             'created_at' => $this->created_at->diffForHumans(),
         ];
