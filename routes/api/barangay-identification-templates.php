@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\BarangayIdentificationTemplateController;
 
-Route::prefix('barangay-identification-templates')->middleware('hasPermission:manage barangay residents')->group(function () {
+Route::prefix('barangay-identification-templates')->middleware('hasPermission:manage barangay identification templates')->group(function () {
     Route::get('/available-templates', [BarangayIdentificationTemplateController::class, 'getAvailableTemplates']);
     Route::get('/', [BarangayIdentificationTemplateController::class, 'index']);
     Route::post('/', [BarangayIdentificationTemplateController::class, 'store']);
