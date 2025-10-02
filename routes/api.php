@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
@@ -14,6 +13,7 @@ Route::post('/reset-password/{token}', [AuthController::class, 'resetPassword'])
 Route::middleware(['auth:sanctum', 'tenant.activated'])
     ->prefix('{tenant}')
     ->group(function () {
+        include base_path('routes/api/tickets.php');
         include base_path('routes/api/generated-reports.php');
         include base_path('routes/api/barangay-profiles.php');
         include base_path('routes/api/barangay-officials.php');
