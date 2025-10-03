@@ -22,9 +22,7 @@ class TicketController extends Controller
 
         $user_profile = Profile::where('user_id', $user_id)->firstOrFail();
 
-        $barangay_profile = BarangayProfile::where('id', $user_profile->barangay_profile_id)->firstOrFail();
-
-        return $barangay_profile->id;
+        return $user_profile->barangay_profile_id;
 
     }
 
