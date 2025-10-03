@@ -50,7 +50,10 @@ class TicketService
                 'Accept' => 'application/json'
             ]);
 
-            $created = $response->post($this->url . $tenant_id . $this->tickets, (array) $data);
+            $created = $response->post(
+                $this->url . '/' . $tenant_id . '/' . $this->tickets,
+                $data->toArray()
+            );
 
             if ($created->failed()) {
                 throw new HttpException($created->status(), $created->body());
