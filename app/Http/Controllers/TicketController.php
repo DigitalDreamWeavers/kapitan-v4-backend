@@ -53,15 +53,16 @@ class TicketController extends Controller
         return response()->json($response, Response::HTTP_OK);
     }
 
-    public function addComment(Request $request, )
+    public function addComment(Request $request)
     {
-        $tenant_id = $this->getBarangayId($request);
+
+        $tenantId = $this->getBarangayId($request);
 
         $ticketId = $request->route('id');
 
-        $response = $this->ticketService->addComment($request, $tenant_id, $ticketId);
+        $response = $this->ticketService->addComment($request, $tenantId, $ticketId);
 
-        return response()->json($response, Response::HTTP_OK);
+        return response()->json($response, Response::HTTP_CREATED);
     }
 
 }
