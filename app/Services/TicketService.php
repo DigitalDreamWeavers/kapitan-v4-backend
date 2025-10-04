@@ -51,7 +51,7 @@ class TicketService
             ]);
 
             $created = $response->post(
-                $this->url . '/' . $tenant_id . '/' . $this->tickets,
+                "{$this->url}/{$tenant_id}/{$this->tickets}",
                 $data->toArray()
             );
 
@@ -60,6 +60,32 @@ class TicketService
             }
 
             return $created->json();
+
+        } catch (\Exception $e) {
+            throw new HttpException(500, $e->getMessage(), $e);
+        }
+    }
+
+    public function addComment($comment, $tenant_id, $id)
+    {
+        try {
+
+            $response = Http::withHeaders([
+                'x-api-key' => $this->apiKey,
+                'x-api-secret' => $this->secretKey,
+                'Accept' => 'application/json'
+            ]);
+
+            $addedComment = $response->post(
+                "{$this->url}/{$tenant_id}/{$this->tickets}/{$id}/comments",
+                $comment->toArray()
+            );
+
+            if ($addedComment->failed()) {
+                throw new HttpException($addedComment->status(), $addedComment->body());
+            }
+
+            return $addedComment->json();
 
         } catch (\Exception $e) {
             throw new HttpException(500, $e->getMessage(), $e);
