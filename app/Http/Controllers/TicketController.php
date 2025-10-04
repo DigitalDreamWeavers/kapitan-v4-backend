@@ -29,9 +29,7 @@ class TicketController extends Controller
     public function index(Request $request)
     {
         $tenant_id = $this->getBarangayId($request);
-        return response()->json([
-            'data' => $this->ticketService->getAllTickets($tenant_id)
-        ], Response::HTTP_OK);
+        return response()->json($this->ticketService->getAllTickets($tenant_id), Response::HTTP_OK);
     }
 
     public function store(StoreRequest $request)
@@ -44,11 +42,24 @@ class TicketController extends Controller
         return response()->json($response, Response::HTTP_CREATED);
     }
 
-    public function show(Request $request, $id)
+    public function show(Request $request)
     {
         $tenant_id = $this->getBarangayId($request);
 
-        $response = $this->ticketService->showTicket($tenant_id, $id);
+        $ticketId = $request->route('id');
+
+        $response = $this->ticketService->showTicket($tenant_id, $ticketId);
+
+        return response()->json($response, Response::HTTP_OK);
+    }
+
+    public function addComment(Request $request, )
+    {
+        $tenant_id = $this->getBarangayId($request);
+
+        $ticketId = $request->route('id');
+
+        $response = $this->ticketService->addComment($request, $tenant_id, $ticketId);
 
         return response()->json($response, Response::HTTP_OK);
     }
