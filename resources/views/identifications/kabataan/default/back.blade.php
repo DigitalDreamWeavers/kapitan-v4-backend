@@ -34,30 +34,6 @@
                             @endif
 
                         </div>
-                    @else
-                        <div>
-                            @if($approvals->signature)
-                                <div class="ap-approval-with-signature">
-                                    <img src="{{ getDOAsset($approvals->signature) }}">
-                                    <p>
-                                        {{$approvals->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->position}}
-                                    </small>
-                                </div>
-                            @else
-                                <div class="ap-approval-without-signature">
-                                    <p>
-                                        {{$approvals->name}}
-                                    </p>
-                                    <small>
-                                        {{$approvals->position}}
-                                    </small>
-                                </div>
-                            @endif
-
-                        </div>
                     @endif
                 </div>
             </td>
