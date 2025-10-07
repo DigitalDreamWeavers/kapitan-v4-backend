@@ -25,7 +25,7 @@
                     <div class="ap-content-details">
 
                         <div class="ap-watermark">
-                            <img src="{{ asset('assets/images/kabataan-id/sk-logo.png') }}">
+                            <img style="width: 150px; height: 150px" src="{{ asset('assets/images/kabataan-id/sk-logo.png') }}">
                         </div>
 
                         <div class="ap-name">

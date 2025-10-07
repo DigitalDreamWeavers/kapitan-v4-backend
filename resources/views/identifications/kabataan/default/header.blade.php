@@ -13,12 +13,10 @@
 
                 <td width="65%">
                     <p class="ap-header-republic">SANGGUNIANG KABATAAN</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay_name)}}</p>
-                    <p class="ap-header-city">{{strtoupper($profile->city_name)}}</p>
+                    <p class="ap-header-barangay">BARANGAY {{ strtoupper($profile->barangay_name) }}</p>
+                    <p class="ap-header-city">{{ strtoupper($profile->city_name) }}</p>
                 </td>
             </tr>
         </tbody>
     </table>
 </div>
-
-

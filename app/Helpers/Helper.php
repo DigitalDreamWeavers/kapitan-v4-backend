@@ -384,6 +384,14 @@ if (!function_exists('hasOption')) {
     }
 }
 
+if (!function_exists('hasArrayKey')) {
+    function hasArrayKey($data, $key)
+    {
+        return is_array($data) ? !empty($data[$key])
+            : (is_object($data) && !empty($data->$key));
+    }
+}
+
 if (!function_exists('safeUtf8')) {
     function safeUtf8($string)
     {
