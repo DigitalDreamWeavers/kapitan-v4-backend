@@ -100,7 +100,7 @@
         <table width="100%">
             <tr>
                 <td>
-                    @if($options['with_approval'])
+                    @if(is_array($options) && hasArrayKey($options, 'with_approval') && $options['with_approval'])
                         <div class="ap-approval" style="text-align: right; padding-right: 2rem;">
                             @if(!empty($approvals['signature']))
                                 <img src="{{ getDOAsset($approvals['signature'], 'blank') }}" alt="Signature"
@@ -110,9 +110,20 @@
                             <p style="font-weight: bold; margin: 0; font-size: 10px;">{{ $approvals['name'] }}</p>
                             <small style="font-size: 7px;">{{ $approvals['position'] }}</small>
                         </div>
+                    @elseif(is_object($options) && property_exists($options, 'with_approval') && $options->with_approval)
+                                    <div class="ap-approval" style="text-align: right; padding-right: 2rem;">
+                                        @if(!empty($approvals->signature))
+                                            <img src="{{ getDOAsset($approvals->signature, 'blank') }}" alt="Signature"
+                                                style="width: 80px; height: 30px; object-fit: contain; display: inline-block;">
+                                        @endif
+
+                                        <p style="font-weight: bold; margin: 0; font-size: 10px;">{{ $approvals->name }}</p>
+                                        <small style="font-size: 7px;">{{ $approvals->position }}</small>
+                                    </div>
+                        </table>
                     @endif
-                </td>
-            </tr>
+        </td>
+        </tr>
         </table>
     </div>
 

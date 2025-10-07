@@ -267,25 +267,25 @@
                 </div>
             </td>
             <td width="50%">
-                @if(hasOption($options, 'with_right_approval'))
+                @if(hasOption($options, 'with_approval'))
                     <div>
-                        @if(hasOption($options, 'with_right_approval_signature'))
+                        @if($approvals['signature'])
                             <div class="ap-with-signature">
-                                <img src="{{ getDOAsset($identification->right_signature) }}">
+                                <img src="{{ getDOAsset($approvals['signature']) }}">
                                 <p>
-                                    {{$approvals->right_approval->name}}
+                                    {{$approvals['name']}}
                                 </p>
                                 <small>
-                                    {{$approvals->right_approval->position}}
+                                    {{$approvals['position']}}
                                 </small>
                             </div>
                         @else
                             <div class="ap-without-signature">
                                 <p>
-                                    {{$approvals->right_approval->name}}
+                                    {{$approvals['name']}}
                                 </p>
                                 <small>
-                                    {{$approvals->right_approval->position}}
+                                    {{$approvals['position']}}
                                 </small>
                             </div>
                         @endif
