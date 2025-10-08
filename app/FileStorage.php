@@ -71,6 +71,9 @@ trait FileStorage
     {
         $diskPath = config('filesystems.disks.spaces.directory_env');
         $disk = 'spaces';
+        if (env('APP_ENV') === 'local') {
+            $disk = 'public';
+        }
 
         $fullPath = "{$diskPath}/{$barangay}/{$path}";
         $contents = !$isBase64 ? fopen($file, 'r') : $file;
@@ -195,8 +198,12 @@ trait FileStorage
 
     public function deleteFileAndPhoto($path)
     {
+        $disk = 'public';
+        
+        if(app()->environment('production')) {
+            $disk = 'spaces';
+        }
 
-        $disk = 'spaces';
         if ($path == null || $path == '')
             return false;
         if (!Storage::disk($disk)->exists($path))
