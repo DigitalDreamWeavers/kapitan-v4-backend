@@ -258,40 +258,44 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
-        // If path is empty or null
+        $fallbackImage = asset('assets/default_photo.png');
+        $fallbackData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+
+        // Return fallback immediately if no path
         if (empty($path)) {
-            return $fallBack === 'image'
-                ? asset('assets/default_photo.png')
-                : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+            return $fallBack === 'image' ? $fallbackImage : $fallbackData;
         }
 
-        $modifiedPath = $path;
-
-        // Normalize prefixing
-        if (strpos($modifiedPath, 'local/') === 0 || strpos($modifiedPath, 'staging/') === 0) {
-            // leave as is
-        } elseif (strpos($modifiedPath, 'storage/') !== 0) {
-            $modifiedPath = 'storage/' . ltrim($modifiedPath, '/');
-        }
-
-        $cdn = rtrim(config('app.do_cdn'), '/');
-        $normalizedPath = ltrim($modifiedPath, '/');
+        // Normalize path
+        $normalizedPath = ltrim($path, '/');
+        $normalizedPath = str_starts_with($normalizedPath, 'storage/')
+            ? $normalizedPath
+            : "storage/{$normalizedPath}";
 
         try {
-            $disk = Storage::disk('spaces');
+            if (app()->environment('production')) {
+                // --- PRODUCTION (use DigitalOcean Spaces) ---
+                $disk = Storage::disk('spaces');
+                $cdn = rtrim(config('app.do_cdn'), '/');
 
-            if ($disk->exists($modifiedPath)) {
-                return $cdn . '/' . $normalizedPath;
+                if ($disk->exists($normalizedPath)) {
+                    return "{$cdn}/{$normalizedPath}";
+                }
+            } else {
+                // --- LOCAL/STAGING (use local storage) ---
+                $url = env('APP_URL') . '/' . $normalizedPath;
+                $localPath = public_path($normalizedPath);
+
+                if (file_exists($localPath)) {
+                    return $url;
+                }
             }
         } catch (\Throwable $e) {
-            // Optionally log if you want to monitor failures
-            // Log::warning('DOAsset check failed: ' . $e->getMessage());
+            // Optionally: Log::warning('getDOAsset failed: ' . $e->getMessage());
         }
 
         // Fallback
-        return $fallBack === 'image'
-            ? asset('assets/default_photo.png')
-            : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        return $fallBack === 'image' ? $fallbackImage : $fallbackData;
     }
 }
 

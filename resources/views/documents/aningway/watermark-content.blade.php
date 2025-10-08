@@ -1,7 +1,6 @@
 <div class="ap-content-content">
-
     <div class="ap-content-watermark-large">
-        <img src="{{ asset('assets/images/aningway/watermark.jpg') }}">
+            <img src="{{ asset('assets/images/aningway/watermark.jpg') }}">
     </div>
 
     {{-- <p class="ap-content-title">
@@ -65,7 +64,7 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_place_of_birth}}',
-                    strtoupper($constituent->place_of_birth),
+                    strtoupper($constituent->information->place_of_birth),
                     $modifiedContentBody
                 );
 
@@ -80,11 +79,11 @@
                     strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE'),
                     $modifiedContentBody
                 );
-                
+
                 $modifiedContentBody = str_replace(
                     '{{resident_civil_status}}',
-                    $constituent->civil_status
-                        ? strtoupper($constituent->civilStatuses[$constituent->civil_status])
+                    $constituent->information->civil_status
+                        ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status])
                         : '',
                     $modifiedContentBody
                 );
@@ -110,6 +109,18 @@
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_possessive_lower_case}}',
                     $constituent->gender == 1 ? 'his':'her',
+                    $modifiedContentBody
+                );
+
+                $modifiedContentBody = str_replace(
+                    '{{resident_gender_possessive_pronoun_title_case}}',
+                    $constituent->gender == 1 ? 'Him':'Her',
+                    $modifiedContentBody
+                );
+
+                $modifiedContentBody = str_replace(
+                    '{{resident_gender_possessive_pronoun_lower_case}}',
+                    $constituent->gender == 1 ? 'him':'her',
                     $modifiedContentBody
                 );
 
@@ -161,25 +172,25 @@
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_north}}',
-                    strtoupper($constituent->north),
+                    strtoupper($constituent->landmark_north),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_south}}',
-                    strtoupper($constituent->south),
+                    strtoupper($constituent->landmark_south),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_east}}',
-                    strtoupper($constituent->east),
+                    strtoupper($constituent->landmark_east),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_west}}',
-                    strtoupper($constituent->west),
+                    strtoupper($constituent->landmark_west),
                     $modifiedContentBody
                 );
 
@@ -213,7 +224,7 @@
                 foreach($inputs as $input):
 
                 $modifiedContentBody = str_replace(
-                    '{{' . $input->key . '}}',
+                    formatPlaceholder($input->key),
                     $input->value,
                     $modifiedContentBody
                 );
@@ -227,7 +238,7 @@
                 foreach($tables as $table):
 
                     $modifiedContentBody = str_replace(
-                        '{{' . $table->key . '}}',
+                        '{{' . $table["key"] . '}}',
                         formDocumentTable($table),
                         $modifiedContentBody
                     );
@@ -250,15 +261,69 @@
                     <div class="ap-content-photo">
                         @if($document->constituent_type_id == 2)
                             @if($constituent->photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->photo}}">
+                                <img src="{{ getDOAsset($constituent->photo)}}">
+                            @else 
+                            <div 
+                                style="
+                                    width: 80px;
+                                    height: 80px;
+                                    background-color: #e5e5e5;
+                                    color: #555;
+                                    font-size: 14px;
+                                    font-weight: bold;
+                                    border-radius: 50%;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    text-align: center;
+                                "
+                            >
+                                {{ $initials ?: 'NO LOGO' }}
+                            </div>
                             @endif
                         @elseif($document->constituent_type_id == 3)
                             @if($constituent->owner_photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->owner_photo}}">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}">
+                            @else
+                                 <div 
+                                    style="
+                                        width: 80px;
+                                        height: 80px;
+                                        background-color: #e5e5e5;
+                                        color: #555;
+                                        font-size: 14px;
+                                        font-weight: bold;
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        text-align: center;
+                                    "
+                                >
+                                    {{ $initials ?: 'NO LOGO' }}
+                                </div>
                             @endif
                         @elseif($document->constituent_type_id == 4)
                             @if($constituent->owner_photo)
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->owner_photo}}">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}">
+                            @else 
+                                 <div 
+                                    style="
+                                        width: 80px;
+                                        height: 80px;
+                                        background-color: #e5e5e5;
+                                        color: #555;
+                                        font-size: 14px;
+                                        font-weight: bold;
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        text-align: center;
+                                    "
+                                >
+                                    {{ $initials ?: 'NO LOGO' }}
+                                </div>
                             @endif
                         @endif
                     </div>
@@ -287,7 +352,7 @@
                                 LEFT THUMB
                             </small>
                             <div class="ap-content-photo">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->left_thumbmark}}">
+                                <img src="{{ getDOAsset($constituent->left_thumbmark)}}">
                             </div>
                         </div>
                         @else
@@ -312,7 +377,7 @@
                                 RIGHT THUMB
                             </small>
                             <div class="ap-content-photo">
-                                <img src="{{ env('CDN_URL', '') . '/storage/' . $constituent->right_thumbmark}}">
+                                <img src="{{ getDOAsset($constituent->right_thumbmark) }}">
                             </div>
                         </div>
                         @else
@@ -344,7 +409,28 @@
                         
                         @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $document->left_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature}}">
+                         
+                                @if($document->left_signature)
+                                    <img src="{{ getDOAsset($document->left_signature, "blank")}}">
+                                @else 
+                                    <div 
+                                    style="
+                                        width: 80px;
+                                        height: 80px;
+                                        background-color: #e5e5e5;
+                                        color: #555;
+                                        font-size: 14px;
+                                        font-weight: bold;
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        text-align: center;
+                                    "
+                                >
+                                    {{ $initials ?: 'NO LOGO' }}
+                                </div>
+                                @endif
                             
                             <p>
                                 {{$approvals->left_approval->name}}
@@ -375,8 +461,27 @@
                         
                         @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature_substitute}}">
-                            
+                        @if($document->left_signature_substitute)
+                        <img src="{{ getDOAsset($document->left_signature_substitute, "blank") }}">
+                         @else 
+                         <div 
+                                    style="
+                                        width: 80px;
+                                        height: 80px;
+                                        background-color: #e5e5e5;
+                                        color: #555;
+                                        font-size: 14px;
+                                        font-weight: bold;
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        text-align: center;
+                                    "
+                                >
+                                    {{ $initials ?: 'NO LOGO' }}
+                                </div>
+                                @endif  
                             <p>
                                 {{$approvals->left_approval_substitute->name}}
                             </p>
@@ -407,7 +512,7 @@
     
                         @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature }}">
+                            <img src="{{ getDOAsset($document->right_signature, "blank")  }}">
                             <p>
                                 {{$approvals->right_approval->name}}
                             </p>
@@ -437,7 +542,27 @@
     
                         @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
-                            <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature_substitute }}">
+                            @if($document->right_signature_substitute)
+                            <img src="{{ getDOAsset($document->right_signature_substitute, "blank")  }}">
+                            @else
+                            <div 
+                                    style="
+                                        width: 80px;
+                                        height: 80px;
+                                        background-color: #e5e5e5;
+                                        color: #555;
+                                        font-size: 14px;
+                                        font-weight: bold;
+                                        border-radius: 50%;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        text-align: center;
+                                    "
+                                >
+                                    {{ $initials ?: 'NO LOGO' }}
+                                </div>
+                                @endif
                             <p>
                                 {{$approvals->right_approval_substitute->name}}
                             </p>
@@ -522,7 +647,7 @@
                                 </td>
                             </tr>
                             @endif
-
+                
                             @if(property_exists($options, 'with_or_amount') && $options->with_or_amount)
                             <tr>
                                 <td width="40%">
@@ -627,10 +752,10 @@
         
     </div>
 
-    <div class="ap-content-tagline">
+    <!-- <div class="ap-content-tagline">
         <p>
             "{{$barangay->tagline}}"
         </p>
-    </div>
+    </div> -->
 
 </div>

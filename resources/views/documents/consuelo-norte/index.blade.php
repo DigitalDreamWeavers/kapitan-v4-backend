@@ -10,6 +10,13 @@
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 
 </head>
+<style>
+    body {
+        background: url("{{ getDOAsset($document->profile->barangay_logo, "blank") }}") no-repeat;
+        background-size: 700px auto;
+        background-position: 80% center; /* less than 50% means move left */
+    }
+</style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
     <div class="ap-paper">
@@ -20,27 +27,27 @@
             $template = $document->template;
 
             $view = $document->view
-                ? json_decode($document->view)
+                ? parseData($document->view)
                 : null;
             $content = $document->content
-                ? json_decode($document->content)
+                ? parseData($document->content)
                 : null;
             $options = $document->options
-                ? json_decode($document->options)
+                ? parseData($document->options)
                 : null;
             $inputs = $document->inputs
-                ? json_decode($document->inputs)
+                ? parseData($document->inputs)
                 : [];
             $tables = $document->tables
-                ? json_decode($document->tables)
+                ? parseData($document->tables)
                 : [];
             $approvals = $document->approvals
-                ? json_decode($document->approvals)
+                ? parseData($document->approvals)
                 : null;
         @endphp
 
-        @if($view->header)
-            @include("documents.{$view->header}", [
+        @if($view['header'])
+            @include("documents.{$view['header']}", [
                 'barangay' => $barangay,
                 'template' => $template,
             ])
@@ -56,8 +63,8 @@
                 <tr>
                     <td width="25%">
 
-                        @if($view->sidebar)
-                            @include("documents.{$view->sidebar}", [
+                        @if($view['sidebar'])
+                            @include("documents.{$view['sidebar']}", [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -84,8 +91,8 @@
 
                     <td width="75%">
 
-                        @if($view->content)
-                            @include("documents.{$view->content}", [
+                        @if($view['content'])
+                            @include("documents.{$view['content']}", [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -114,8 +121,8 @@
             </tbody>
         </table>
 
-        @if($view->footer)
-            @include("documents.{$view->footer}", [
+        @if($view['footer'])
+            @include("documents.{$view['footer']}", [
                 'barangay' => $barangay,
             ])
         @else

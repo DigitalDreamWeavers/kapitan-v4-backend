@@ -4,7 +4,7 @@
             <tr>
                 <td width="20%">
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->barangay_logo }}" height="120" width="120">
+                        <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="120" width="120">
                     </div>
                     
                 </td>
@@ -17,7 +17,7 @@
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">
-                        <img src="{{ env('CDN_URL', '') . '/storage/' . $barangay->city_logo }}" height="120" width="120">
+                        <img src="{{ getDOAsset($barangay->city_logo) }}" height="120" width="120">
                     </div>
                 </td>
             </tr>
