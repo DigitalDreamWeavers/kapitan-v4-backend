@@ -258,30 +258,40 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
+        // If path is empty or null
+        if (empty($path)) {
+            return $fallBack === 'image'
+                ? asset('assets/default_photo.png')
+                : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        }
+
         $modifiedPath = $path;
 
+        // Normalize prefixing
         if (strpos($modifiedPath, 'local/') === 0 || strpos($modifiedPath, 'staging/') === 0) {
-            $modifiedPath = $path;
+            // leave as is
         } elseif (strpos($modifiedPath, 'storage/') !== 0) {
-            $modifiedPath = 'storage/' . $path;
+            $modifiedPath = 'storage/' . ltrim($modifiedPath, '/');
         }
 
-        if ($modifiedPath) {
-            $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
+        $cdn = rtrim(config('app.do_cdn'), '/');
+        $normalizedPath = ltrim($modifiedPath, '/');
+
+        try {
+            $disk = Storage::disk('spaces');
 
             if ($disk->exists($modifiedPath)) {
-                $cdn = rtrim(config('app.do_cdn'), '/');
-                $normalizedPath = ltrim($modifiedPath, '/');
-
                 return $cdn . '/' . $normalizedPath;
             }
+        } catch (\Throwable $e) {
+            // Optionally log if you want to monitor failures
+            // Log::warning('DOAsset check failed: ' . $e->getMessage());
         }
 
-        if ($fallBack === 'image') {
-            return asset('assets/default_photo.png');
-        }
-
-        return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        // Fallback
+        return $fallBack === 'image'
+            ? asset('assets/default_photo.png')
+            : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
     }
 }
 
