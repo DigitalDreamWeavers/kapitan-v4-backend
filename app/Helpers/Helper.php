@@ -258,44 +258,30 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
-        $fallbackImage = asset('assets/default_photo.png');
-        $fallbackData = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        $modifiedPath = $path;
 
-        // Return fallback immediately if no path
-        if (empty($path)) {
-            return $fallBack === 'image' ? $fallbackImage : $fallbackData;
+        if (strpos($modifiedPath, 'local/') === 0 || strpos($modifiedPath, 'staging/') === 0) {
+            $modifiedPath = $path;
+        } elseif (strpos($modifiedPath, 'storage/') !== 0) {
+            $modifiedPath = 'storage/' . $path;
         }
 
-        // Normalize path
-        $normalizedPath = ltrim($path, '/');
-        $normalizedPath = str_starts_with($normalizedPath, 'storage/')
-            ? $normalizedPath
-            : "storage/{$normalizedPath}";
+        if ($modifiedPath) {
+            $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
 
-        try {
-            if (app()->environment('production')) {
-                // --- PRODUCTION (use DigitalOcean Spaces) ---
-                $disk = Storage::disk('spaces');
+            if ($disk->exists($modifiedPath)) {
                 $cdn = rtrim(config('app.do_cdn'), '/');
+                $normalizedPath = ltrim($modifiedPath, '/');
 
-                if ($disk->exists($normalizedPath)) {
-                    return "{$cdn}/{$normalizedPath}";
-                }
-            } else {
-                // --- LOCAL/STAGING (use local storage) ---
-                $url = env('APP_URL') . '/' . $normalizedPath;
-                $localPath = public_path($normalizedPath);
-
-                if (file_exists($localPath)) {
-                    return $url;
-                }
+                return $cdn . '/' . $normalizedPath;
             }
-        } catch (\Throwable $e) {
-            // Optionally: Log::warning('getDOAsset failed: ' . $e->getMessage());
         }
 
-        // Fallback
-        return $fallBack === 'image' ? $fallbackImage : $fallbackData;
+        if ($fallBack === 'image') {
+            return asset('assets/default_photo.png');
+        }
+
+        return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
     }
 }
 
