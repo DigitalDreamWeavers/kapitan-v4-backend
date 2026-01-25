@@ -1,10 +1,10 @@
 <div style="
-  background-image: url({{ asset('assets/images/tambo/sidebar.png') }}); 
-  background-repeat: no-repeat; background-size: cover; background-position: center; 
-  background-color: #cccccc;
+  /* background-image: url({{ asset('assets/images/tambo/sidebar.png') }});  */
+  /* background-repeat: no-repeat; background-size: cover; background-position: center;  */
+  /* background-color: #cccccc; */
   padding: 5px;
   text-align: center;
-  border: 1px solid black;
+  /* border: 1px solid black; */
 ">
     <div style="margin-top: 5px; padding: 0;">
         <p class="ap-sidebar-title" style="font-weight: bold; margin: 0; padding: 0;">

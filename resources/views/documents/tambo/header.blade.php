@@ -20,7 +20,7 @@
     </div>
 
     <!-- Border Divider -->
-    <div class="ap-header-border" style="margin-top: 1rem;">
+    <!-- <div class="ap-header-border" style="margin-top: 1rem;">
         <img src="{{ asset('assets/images/default-border.png') }}" alt="Default Border" style="width: 100%; height: 60px;" />
-    </div>
+    </div> -->
 </div>
