@@ -33,6 +33,8 @@ class StoreRequest extends FormRequest
             'middle_name' => ['nullable', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'registrant_photo' => ['required', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
+            'valid_id_photo' => ['required', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'role' => ['required', 'string', new RoleExists],
         ];
     }

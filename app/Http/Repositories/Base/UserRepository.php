@@ -27,9 +27,12 @@ class UserRepository
             'middle_name' => $request['middle_name'] ? strtoupper($request['middle_name']) : '',
             'last_name' => strtoupper($request['last_name']),
             'photo' => $this->saveFileAndPhoto('account/photo', $request),
+            'registrant_photo' => $this->saveFileAndPhoto('account/registrant-photo', $request, 'registrant_photo'),
+            'valid_id_photo' => $this->saveFileAndPhoto('account/valid-id-photo', $request, 'valid_id_photo'),
             'barangay_profile_id' => tenant('id'),
         ]);
 
+        // Upload photo to PrimeX Drive
         if ($request->hasFile('photo')) {
             $this->uploadPDriveFile(
                 [
@@ -39,6 +42,34 @@ class UserRepository
                     'size' => getFileSizeInMB($request, 'photo'),
                     'current_path' => $profile,
                     'mime_type' => $request->file('photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        // Upload registrant photo to PrimeX Drive
+        if ($request->hasFile('registrant_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'account-registrant-photos',
+                    'path' => $profile->registrant_photo,
+                    'name' => $profile->fullName() . '-registrant-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'registrant_photo'),
+                    'current_path' => $profile,
+                    'mime_type' => $request->file('registrant_photo')->getClientMimeType(),
+                ]
+            );
+        }
+
+        // Upload valid ID photo to PrimeX Drive
+        if ($request->hasFile('valid_id_photo')) {
+            $this->uploadPDriveFile(
+                [
+                    'folder' => 'account-valid-id-photos',
+                    'path' => $profile->valid_id_photo,
+                    'name' => $profile->fullName() . '-valid-id-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'valid_id_photo'),
+                    'current_path' => $profile,
+                    'mime_type' => $request->file('valid_id_photo')->getClientMimeType(),
                 ]
             );
         }

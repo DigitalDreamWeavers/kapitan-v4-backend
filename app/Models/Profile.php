@@ -16,6 +16,8 @@ class Profile extends Model
         'middle_name',
         'last_name',
         'photo',
+        'registrant_photo',
+        'valid_id_photo',
         'barangay_profile_id',
         'created_by',
         'updated_by',
