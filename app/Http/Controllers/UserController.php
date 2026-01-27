@@ -91,7 +91,9 @@ class UserController extends Controller
             'middle_name' => $user->profile->middle_name,
             'last_name' => $user->profile->last_name,
             'mobile_no' => $user->profile->mobile_no,
-            'email' => $user->email
+            'email' => $user->email,
+            'registrant_photo' => $user->profile->registrant_photo ? getDOAsset($user->profile->registrant_photo) : null,
+            'valid_id_photo' => $user->profile->valid_id_photo ? getDOAsset($user->profile->valid_id_photo) : null,
         ]);
     }
 

@@ -3,7 +3,7 @@
   /* background-repeat: no-repeat; background-size: cover; background-position: center;  */
   /* background-color: #cccccc; */
   padding: 5px;
-  text-align: center;
+  text-align: left;
   /* border: 1px solid black; */
 ">
     <div style="margin-top: 5px; padding: 0;">

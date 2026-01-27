@@ -24,6 +24,7 @@ class ListResource extends JsonResource
             'template' => $this->template->name ?? 'N/A',
             'status' => $barangayDocumentRequestModel->statusTypes[$this->status],
             'requested_at' => $this->created_at->diffForHumans(),
+            'created_at' => $this->created_at,
         ];
     }
 }
