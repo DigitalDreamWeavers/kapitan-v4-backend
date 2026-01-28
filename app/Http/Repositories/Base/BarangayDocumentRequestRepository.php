@@ -120,11 +120,11 @@ class BarangayDocumentRequestRepository
             'status' => 2,
         ]);
 
-        $docRequest->delete();
+        $reason = $request->reason ?? 'I regret to inform you that your document request has been rejected. Please contact the barangay office for further assistance.';
 
         $this->txtBoxSmsService->send(
             $docRequest->constituent_data['contact_no'] ?? $docRequest->constituent_data['owner_contact_no'],
-            'I regret to inform you that your document request has been rejected. Please contact the barangay office for further assistance.',
+            $reason,
             'primex',
             'barangay'
         );

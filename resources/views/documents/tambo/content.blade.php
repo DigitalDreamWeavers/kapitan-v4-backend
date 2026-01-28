@@ -1,4 +1,6 @@
-<div class="ap-content-content">
+<!-------- /resources/views/documents/tambo/content.blade.php ---------->
+
+<div class="ap-content-content" style="font-family: 'Times New Roman', Times, serif; color: #000;">
     <!-- <div class="ap-content-watermark">
         @if($barangay->barangay_logo)
             <img src="{{ getDOAsset($barangay->barangay_logo) }}">
@@ -254,98 +256,101 @@
         @endphp
         
         @if($template->constituent_type_id == 2)
-        <div style="margin-top: 30px; padding: 0 15px;">
+        <div style="margin-top: 0x; padding: 0 40px;">
             <!-- Header Section: No. and Date (Top Right) -->
-            <div style="margin-bottom: 20px;">
+            <div style="margin-bottom: 25px;">
                 <table width="100%" style="border-collapse: collapse;">
                     <tr>
-                        <td width="60%"></td>
-                        <td width="40%" style="font-size: 11px;">
-                            <div style="margin-bottom: 8px;">
+                        <td width="55%"></td>
+                        <td width="45%" style="font-size: 12px; font-family: 'Times New Roman', Times, serif;">
+                            <div style="margin-bottom: 10px;">
                                 <span style="font-weight: bold;">No:</span>
-                                <span style="border-bottom: 1px solid #000; display: inline-block; width: 70%; margin-left: 5px;"></span>
+                                <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 72%; margin-left: 8px;"></span>
                             </div>
                             <div>
                                 <span style="font-weight: bold;">Date:</span>
-                                <span style="border-bottom: 1px solid #000; display: inline-block; width: 65%; margin-left: 5px;"></span>
+                                <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 68%; margin-left: 8px;"></span>
                             </div>
                         </td>
                     </tr>
                 </table>
             </div>
 
-            <!-- Title: CLEARANCE (Bigger and Bold) -->
-            <div style="text-align: center; margin-bottom: 25px; margin-top: 30px; text-decoration: underline;">
-                <h1 style="font-size: 28px; font-weight: bold; margin: 0; letter-spacing: 10px;">CLEARANCE</h1>
+            <!-- Title: CLEARANCE -->
+            <div style="text-align: center; margin-bottom: 35px; margin-top: 40px;">
+                <h1 style="font-size: 32px; font-weight: bold; margin: 0; letter-spacing: 14px; padding: 0; font-family: 'Archivo Black', sans-serif;
+                           font-weight: 400; font-style: normal; text-decoration: underline;    ">CLEARANCE</h1>
             </div>
 
-            <!-- TO WHOM IT MAY CONCERN (Not Bold, Different Font Style) -->
-            <div style="margin-bottom: 25px; font-size: 12px;">
-                <p style="margin: 0; font-style: italic; font-family: Georgia, serif; text-align: left;">To whom it may concern:</p>
+            <!-- TO WHOM IT MAY CONCERN -->
+            <div style="margin-bottom: 18px;  margin-top: 40px; font-size: 13px; font-family: 'Times New Roman', Times, serif;">
+                <p style="margin: 0; font-style: italic; text-align: left; line-height: 1.5;">To whom it may concern:</p>
             </div>
+
             <!-- Certification Text -->
-            <div style="margin-bottom: 25px; font-size: 11px; line-height: 1.6; text-align: justify;">
+            <div style="margin-bottom: 30px; font-size: 13px; line-height: 1.8; text-align: justify; font-family: 'Times New Roman', Times, serif; text-indent: 40px;">
                 <p style="margin: 0;">This is to certify that the person whose name, signature and thumbmarks appear below has requested a clearance from this barangay and the results is/are stated below.</p>
             </div>
+
             <!-- Form Fields -->
-            <table width="100%" style="border-collapse: collapse; font-size: 11px;">
-                <!-- Row 1: NAME and ALIAS/ES and BIRTHPLACE -->
+            <table width="100%" style="border-collapse: collapse; font-size: 12px; font-family: 'Times New Roman', Times, serif; margin-top: 25px;">
+                <!-- Row 1: NAME, ALIAS/ES, BIRTHPLACE -->
                 <tr>
-                    <td width="33%" style="padding-right: 10px; padding-bottom: 12px;">
-                        <span style="font-weight: bold;">NAME: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 60%;">{{ $constituent->fullName() }}</span>
+                    <td width="38%" style="padding-right: 15px; padding-bottom: 16px;">
+                        <span style="font-weight: bold;">NAME:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 66%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->fullName() }}</span>
                     </td>
-                    <td width="33%" style="padding-right: 10px; padding-bottom: 12px;">
-                        <span style="font-weight: bold;">ALIAS/ES: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 50%;"></span>
+                    <td width="28%" style="padding-right: 15px; padding-bottom: 16px;">
+                        <span style="font-weight: bold;">ALIAS/ES:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 48%; margin-left: 5px; padding-bottom: 2px;"></span>
                     </td>
-                    <td width="33%" style="padding-bottom: 12px;">
-                        <span style="font-weight: bold;">BIRTHPLACE: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 45%;">{{ strtoupper($constituent->information->place_of_birth ?? '') }}</span>
+                    <td width="34%" style="padding-bottom: 16px;">
+                        <span style="font-weight: bold;">BIRTHPLACE:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($constituent->information->place_of_birth ?? '') }}</span>
                     </td>
                 </tr>
 
                 <!-- Row 2: BIRTHDATE, AGE -->
                 <tr>
-                    <td style="padding-right: 10px; padding-bottom: 12px;">
-                        <span style="font-weight: bold;">BIRTHDATE: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 50%;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y') }}</span>
+                    <td style="padding-right: 15px; padding-bottom: 16px;">
+                        <span style="font-weight: bold;">BIRTHDATE:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 54%; margin-left: 5px; padding-bottom: 2px;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y') }}</span>
                     </td>
-                    <td colspan="2" style="padding-bottom: 12px;">
-                        <span style="font-weight: bold;">AGE: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 40px;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->age }}</span>
+                    <td colspan="2" style="padding-bottom: 16px;">
+                        <span style="font-weight: bold;">AGE:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 60px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->age }}</span>
                     </td>
                 </tr>
 
                 <!-- Row 3: CIVIL STATUS, GENDER, CITIZENSHIP -->
                 <tr>
-                    <td style="padding-right: 10px; padding-bottom: 12px;">
-                        <span style="font-weight: bold;">CIVIL STATUS: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 40%;">{{ $constituent->information->civil_status ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status]) : '' }}</span>
+                    <td style="padding-right: 15px; padding-bottom: 16px;">
+                        <span style="font-weight: bold;">CIVIL STATUS:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 44%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->information->civil_status ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status]) : '' }}</span>
                     </td>
-                    <td style="padding-right: 10px; padding-bottom: 12px;">
-                        <span style="font-weight: bold;">GENDER: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 40px;">{{ strtoupper($constituent->gender == 1 ? 'M' : 'F') }}</span>
+                    <td style="padding-right: 15px; padding-bottom: 16px;">
+                        <span style="font-weight: bold;">GENDER:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 55px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ strtoupper($constituent->gender == 1 ? 'M' : 'F') }}</span>
                     </td>
-                    <td style="padding-bottom: 12px;">
-                        <span style="font-weight: bold;">CITIZENSHIP: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 45%;"></span>
+                    <td style="padding-bottom: 16px;">
+                        <span style="font-weight: bold;">CITIZENSHIP:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;"></span>
                     </td>
                 </tr>
 
                 <!-- Row 4: ADDRESS -->
                 <tr>
-                    <td colspan="3" style="padding-bottom: 12px;">
-                        <span style="font-weight: bold;">ADDRESS: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 85%;">{{ strtoupper($constituent->address) }}</span>
+                    <td colspan="3" style="padding-bottom: 16px;">
+                        <span style="font-weight: bold;">ADDRESS:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($constituent->address) }}</span>
                     </td>
                 </tr>
 
                 <!-- Row 5: REMARKS -->
                 <tr>
-                    <td colspan="3">
-                        <span style="font-weight: bold;">REMARKS: </span>
-                        <span style="border-bottom: 1px solid #000; display: inline-block; width: 85%;"></span>
+                    <td colspan="3" style="padding-bottom: 50px;">
+                        <span style="font-weight: bold;">REMARKS:</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;"></span>
                     </td>
                 </tr>
             </table>
@@ -353,31 +358,32 @@
         @endif
     </div>
 
-    <div class="ap-content-details-photo" style="margin-top: 30px;">
-        <table width="100%" style="border-collapse: collapse;">
+    <div class="ap-content-details-photo" style="margin-top: 35px; padding: 0 40px;">
+        <table width="100%" style="border-collapse: collapse; font-family: 'Times New Roman', Times, serif;">
             <tr>
-                <!-- Applicant Photo (Left) -->
-                <td width="20%" style="text-align: center; vertical-align: top; padding-right: 15px;">
+                <!-- Applicant Photo and Signature (Left) -->
+                <td width="22%" style="text-align: center; vertical-align: top; padding-right: 20px;">
                     @if(property_exists($options, 'with_applicant_photo') && $options->with_applicant_photo)
 
-                    <div class="ap-content-photo">
+                    <div class="ap-content-photo" style="margin-bottom: 15px;">
                         @if($document->constituent_type_id == 2)
                             @if($constituent->photo)
-                                <img src="{{ getDOAsset($constituent->photo)}}" style="width: 100px; height: 100px; border: 1px solid #999;">
+                                <img src="{{ getDOAsset($constituent->photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else 
                             <div 
                                 style="
-                                    width: 100px;
-                                    height: 100px;
-                                    background-color: #f0f0f0;
+                                    width: 120px;
+                                    height: 120px;
+                                    background-color: #f5f5f5;
                                     color: #999;
-                                    font-size: 12px;
+                                    font-size: 11px;
                                     font-weight: normal;
-                                    border: 1px solid #ddd;
+                                    border: 2px solid #333;
                                     display: flex;
                                     align-items: center;
                                     justify-content: center;
                                     text-align: center;
+                                    font-family: 'Times New Roman', Times, serif;
                                 "
                             >
                                 NO PHOTO
@@ -385,21 +391,22 @@
                             @endif
                         @elseif($document->constituent_type_id == 3)
                             @if($constituent->owner_photo)
-                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 100px; height: 100px; border: 1px solid #999;">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else
                                  <div 
                                     style="
-                                        width: 100px;
-                                        height: 100px;
-                                        background-color: #f0f0f0;
+                                        width: 120px;
+                                        height: 120px;
+                                        background-color: #f5f5f5;
                                         color: #999;
-                                        font-size: 12px;
+                                        font-size: 11px;
                                         font-weight: normal;
-                                        border: 1px solid #ddd;
+                                        border: 2px solid #333;
                                         display: flex;
                                         align-items: center;
                                         justify-content: center;
                                         text-align: center;
+                                        font-family: 'Times New Roman', Times, serif;
                                     "
                                 >
                                     NO PHOTO
@@ -407,21 +414,22 @@
                             @endif
                         @elseif($document->constituent_type_id == 4)
                             @if($constituent->owner_photo)
-                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 100px; height: 100px; border: 1px solid #999;">
+                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else 
                                  <div 
                                     style="
-                                        width: 100px;
-                                        height: 100px;
-                                        background-color: #f0f0f0;
+                                        width: 120px;
+                                        height: 120px;
+                                        background-color: #f5f5f5;
                                         color: #999;
-                                        font-size: 12px;
+                                        font-size: 11px;
                                         font-weight: normal;
-                                        border: 1px solid #ddd;
+                                        border: 2px solid #333;
                                         display: flex;
                                         align-items: center;
                                         justify-content: center;
                                         text-align: center;
+                                        font-family: 'Times New Roman', Times, serif;
                                     "
                                 >
                                     NO PHOTO
@@ -434,9 +442,9 @@
                     
                     @if(property_exists($options, 'with_applicant_signature') && $options->with_applicant_signature)
 
-                    <div class="ap-content-applicant-signature" style="text-align: center;">
-                        <div style="width: 100px; height: 20px; border-top: px solid #333; margin: 0 auto; margin-bottom: 3px;"></div>
-                        <small style="display: block; font-size: 11px;">
+                    <div class="ap-content-applicant-signature" style="text-align: center; margin-top: 20px;">
+                        <div style="width: 120px; height: 25px; border-top: 2px solid #000; margin: 0 auto;"></div>
+                        <small style="display: block; font-size: 11px; font-family: 'Times New Roman', Times, serif; font-weight: bold;">
                             Signature
                         </small>
                     </div>
@@ -444,246 +452,64 @@
                     @endif
                 </td>
 
-                <!-- Thumbmarks Section (Middle/Right) -->
-                <td width="45%" style="vertical-align: top; padding-right: 15px;">
-                    <table width="100%" style="border: 1px solid #000; border-collapse: collapse;">
-                        <tr style="border-bottom: 1px solid #000;">
-                            <td width="50%" style="text-align: center; padding: 60px 10px; border-right: 1px solid #000;">
+                <!-- Thumbmarks Section (Middle) -->
+                <td width="60%" style="vertical-align: top; padding-right: 20px;">
+                    <table width="100%" style="border: 2px solid #000; border-collapse: collapse;">
+                        <tr style="border-bottom: 2px solid #000;">
+                            <td width="50%" style="text-align: center; padding: 65px 15px; border-right: 2px solid #000;">
                                 @if($constituent->left_thumbmark)
-                                    <img src="{{ getDOAsset($constituent->left_thumbmark)}}" style="width: 60px; height: 60px;">
+                                    <img src="{{ getDOAsset($constituent->left_thumbmark)}}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>
-                            <td width="50%" style="text-align: center; padding: 60px 10px;">
+                            <td width="50%" style="text-align: center; padding: 65px 15px;">
                                 @if($constituent->right_thumbmark)
-                                    <img src="{{ getDOAsset($constituent->right_thumbmark) }}" style="width: 60px; height: 60px;">
+                                    <img src="{{ getDOAsset($constituent->right_thumbmark) }}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>
                         </tr>
-                        <tr style="border-bottom: 1px solid #000;">
-                            <td style="text-align: center; padding: 8px; font-size: 11px; font-weight: bold; border-right: 1px solid #000;">Left</td>
-                            <td style="text-align: center; padding: 8px; font-size: 11px; font-weight: bold;">Right</td>
+                        <tr style="border-bottom: 2px solid #000;">
+                            <td style="text-align: center; padding: 10px; font-size: 12px; font-weight: bold; border-right: 2px solid #000; font-family: 'Times New Roman', Times, serif;">Left</td>
+                            <td style="text-align: center; padding: 10px; font-size: 12px; font-weight: bold; font-family: 'Times New Roman', Times, serif;">Right</td>
                         </tr>
                         <tr>
-                            <td colspan="2" style="text-align: center; padding: 8px; font-size: 11px; font-weight: bold;">THUMBMARKS</td>
+                            <td colspan="2" style="text-align: center; padding: 10px; font-size: 12px; font-weight: bold; font-family: 'Times New Roman', Times, serif;">THUMBMARKS</td>
                         </tr>
                     </table>
-                </td>
-
-                <!-- Purpose Section -->
-                <td width="55%" style="vertical-align: top;">
-                    <div style="font-size: 12px; font-family: 'Courier New', monospace; line-height: 1.6;">
-                        <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS CLEARANCE IS HEREBY ISSUED FOR PURPOSES OF:</p>
-                        <div style="border-bottom: 2px solid #000; height: 35px;"></div>
-                    </div>
                 </td>
             </tr>
         </table>
     </div>
 
-    <div class="ap-content-details-signature" style="margin-top: 20px;">
-        <table width="100%">
-            <tr>
-                <td width="50%">
-                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
-                    <div style="text-align: center;">
-                        <small style="display: block; font-size: 10px; margin-bottom: 10px;">
-                            {{$approvals->left_approval->label}}
-                        </small>
-                        
-                        @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $document->left_signature)
-                        <div class="ap-content-approval-with-signature">
-                         
-                                @if($document->left_signature)
-                                    <div style="height: 60px; margin-bottom: 10px;">
-                                        <img src="{{ getDOAsset($document->left_signature, "blank")}}" style="max-height: 60px; max-width: 80px;">
-                                    </div>
-                                @else 
-                                    <div 
-                                    style="
-                                        width: 80px;
-                                        height: 60px;
-                                        background-color: #f9f9f9;
-                                        color: #ccc;
-                                        font-size: 12px;
-                                        display: inline-block;
-                                        margin-bottom: 10px;
-                                    "
-                                >
-                                </div>
-                                @endif
-                            
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->left_approval->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->left_approval->position}}
-                            </small>
-                        </div>
-                        @else
-                        <div class="ap-content-approval-without-signature" style="text-align: center;">
-                            <div style="height: 60px; margin-bottom: 10px; border-bottom: 1px solid #333;"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->left_approval->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->left_approval->position}}
-                            </small>
-                        </div>
-                        @endif
+    <!-- Purpose Section (Full Width) -->
+    <div class="ap-content-purpose" style="margin-top: 10%; padding: 0 40px;">
+        <div style="font-size: 16px; font-family: 'Times New Roman', Times, serif; line-height: 1.6;">
+            <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS CLEARANCE IS HEREBY ISSUED FOR PURPOSES OF:</p>
+            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+        </div>
+    </div>
 
-                    </div>
-                    @endif
-
-                    @if(property_exists($options, 'with_left_approval_substitute') && $options->with_left_approval_substitute)
-                    <div class="ap-mtop-10" style="margin-top: 20px; text-align: center;">
-                        <small style="display: block; font-size: 10px; margin-bottom: 10px;">
-                            {{$approvals->left_approval_substitute->label}}
-                        </small>
-                        
-                        @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
-                        <div class="ap-content-approval-with-signature">
-                        @if($document->left_signature_substitute)
-                        <div style="height: 60px; margin-bottom: 10px;">
-                            <img src="{{ getDOAsset($document->left_signature_substitute, "blank") }}" style="max-height: 60px; max-width: 80px;">
-                        </div>
-                         @else 
-                         <div 
-                                    style="
-                                        width: 80px;
-                                        height: 60px;
-                                        background-color: #f9f9f9;
-                                        color: #ccc;
-                                        font-size: 12px;
-                                        display: inline-block;
-                                        margin-bottom: 10px;
-                                    "
-                                >
-                                </div>
-                                @endif  
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->left_approval_substitute->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->left_approval_substitute->position}}
-                            </small>
-                        </div>
-                        @else
-                        <div class="ap-content-approval-without-signature" style="text-align: center;">
-                            <div style="height: 60px; margin-bottom: 10px; border-bottom: 1px solid #333;"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->left_approval_substitute->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->left_approval_substitute->position}}
-                            </small>
-                        </div>
-                        @endif
-
-                    </div>
-                    @endif
-                </td>
-                <td width="50%">
-                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
-                    <div style="text-align: center;">
-                        <small style="display: block; font-size: 10px; margin-bottom: 10px;">
-                            {{$approvals->right_approval->label}}
-                        </small>
-    
-                        @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
-                        <div class="ap-content-approval-with-signature">
-                            <div style="height: 60px; margin-bottom: 10px;">
-                                <img src="{{ getDOAsset($document->right_signature, "blank")  }}" style="max-height: 60px; max-width: 80px;">
-                            </div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->right_approval->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->right_approval->position}}
-                            </small>
-                        </div>
-                        @else
-                        <div class="ap-content-approval-without-signature" style="text-align: center;">
-                            <div style="height: 60px; margin-bottom: 10px; border-bottom: 1px solid #333;"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->right_approval->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->right_approval->position}}
-                            </small>
-                        </div>
-                        @endif
-
-                    </div>
-                    @endif
-
-                    @if(property_exists($options, 'with_right_approval_substitute') && $options->with_right_approval_substitute)
-                    <div class="ap-mtop-10" style="margin-top: 20px; text-align: center;">
-                        <small style="display: block; font-size: 10px; margin-bottom: 10px;">
-                            {{$approvals->right_approval_substitute->label}}
-                        </small>
-    
-                        @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
-                        <div class="ap-content-approval-with-signature">
-                            @if($document->right_signature_substitute)
-                            <div style="height: 60px; margin-bottom: 10px;">
-                                <img src="{{ getDOAsset($document->right_signature_substitute, "blank")  }}" style="max-height: 60px; max-width: 80px;">
-                            </div>
-                            @else
-                            <div 
-                                    style="
-                                        width: 80px;
-                                        height: 60px;
-                                        background-color: #f9f9f9;
-                                        color: #ccc;
-                                        font-size: 12px;
-                                        display: inline-block;
-                                        margin-bottom: 10px;
-                                    "
-                                >
-                                </div>
-                                @endif
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->right_approval_substitute->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->right_approval_substitute->position}}
-                            </small>
-                        </div>
-                        @else
-                        <div class="ap-content-approval-without-signature" style="text-align: center;">
-                            <div style="height: 60px; margin-bottom: 10px; border-bottom: 1px solid #333;"></div>
-                            <p style="margin: 5px 0; font-size: 11px; font-weight: normal;">
-                                {{$approvals->right_approval_substitute->name}}
-                            </p>
-                            <small style="display: block; font-size: 10px;">
-                                {{$approvals->right_approval_substitute->position}}
-                            </small>
-                        </div>
-                        @endif
-
-                    </div>
-                    @endif
-                </td>
-            </tr>
-        </table>
-        
-        <div class="ap-content-document">
-            <table width="100%">
+    <div class="ap-content-details-signature" style="margin-top: 10%; padding: 0 40px;">
+        <div class="ap-content-document" style="margin-bottom: 25px;">
+            <table width="100%" style="font-family: 'Times New Roman', Times, serif;">
                 <tr>
                     <td width="50%"></td>
                     <td width="50%">
                         <table class="ap-content-table" width="100%">
                             @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
                             <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
+                                <td width="45%" style="padding-bottom: 8px;">
+                                    <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                         BARANGAY ID:
                                     </small>
                                 </td>
-                                <td width="60%">
+                                <td width="55%" style="padding-bottom: 8px;">
                                     <div class="ap-text">
                                         @if(property_exists($content, 'barangay_id') && $content->barangay_id)
-                                            <small>
+                                            <small style="font-size: 12px;">
                                                 {{$content->barangay_id}}
                                             </small>
                                         @endif
@@ -694,15 +520,15 @@
                 
                             @if(property_exists($options, 'with_or_no') && $options->with_or_no)
                             <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
+                                <td width="45%" style="padding-bottom: 8px;">
+                                    <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                         O.R. NO:
                                     </small>
                                 </td>
-                                <td width="60%">
+                                <td width="55%" style="padding-bottom: 8px;">
                                     <div class="ap-text">
                                         @if(property_exists($content, 'or_no') && $content->or_no)
-                                            <small>
+                                            <small style="font-size: 16px;">
                                                 {{$content->or_no}}
                                             </small>
                                         @endif
@@ -713,15 +539,15 @@
                 
                             @if(property_exists($options, 'with_or_amount') && $options->with_or_amount)
                             <tr>
-                                <td width="40%">
-                                    <small class="ap-label">
+                                <td width="45%" style="padding-bottom: 8px;">
+                                    <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                         O.R. AMOUNT:
                                     </small>
                                 </td>
-                                <td width="60%">
+                                <td width="55%" style="padding-bottom: 8px;">
                                     <div class="ap-text">
                                         @if(property_exists($content, 'or_amount') && $content->or_amount)
-                                            <small>
+                                            <small style="font-size: 16px;">
                                                 P {{ number_format($content->or_amount, 2) }}
                                             </small>
                                         @endif
@@ -733,15 +559,15 @@
                             @if($document->constituent_type_id == 2)
                                 @if(property_exists($options, 'with_res_cert_no') && $options->with_res_cert_no)
                                 <tr>
-                                    <td width="40%">
-                                        <small class="ap-label">
+                                    <td width="45%" style="padding-bottom: 8px;">
+                                        <small class="ap-label" style="font-size: 16px; font-weight: bold;">
                                             RESIDENT NO:
                                         </small>
                                     </td>
-                                    <td width="60%">
+                                    <td width="55%" style="padding-bottom: 8px;">
                                         <div class="ap-text">
                                             @if(property_exists($content, 'res_cert_no') && $content->res_cert_no)
-                                                <small>
+                                                <small style="font-size: 16px;">
                                                     {{$content->res_cert_no}}
                                                 </small>
                                             @endif
@@ -753,14 +579,14 @@
 
                             @if(property_exists($options, 'with_control_no') && $options->with_control_no)
                                 <tr>
-                                    <td width="40%">
-                                        <small class="ap-label">
+                                    <td width="45%" style="padding-bottom: 8px;">
+                                        <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                             DOCUMENT NO:
                                         </small>
                                     </td>
-                                    <td width="60%">
+                                    <td width="55%" style="padding-bottom: 8px;">
                                         <div class="ap-text">
-                                            <small>
+                                            <small style="font-size: 12px;">
                                                 {{$document->code}}
                                             </small>
                                         </div>
@@ -770,15 +596,15 @@
 
                             @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
                                 <tr>
-                                    <td width="40%">
-                                        <small class="ap-label">
+                                    <td width="45%" style="padding-bottom: 8px;">
+                                        <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                             CTC NO:
                                         </small>
                                     </td>
-                                    <td width="60%">
+                                    <td width="55%" style="padding-bottom: 8px;">
                                         <div class="ap-text">
                                             @if(property_exists($content, 'ctc_no') && $content->ctc_no)
-                                                <small>
+                                                <small style="font-size: 12px;">
                                                     {{$content->ctc_no}}
                                                 </small>
                                             @endif
@@ -789,15 +615,15 @@
 
                                 @if(property_exists($options, 'with_ctc_date') && $options->with_ctc_date)
                                 <tr>
-                                    <td width="40%">
-                                        <small class="ap-label">
+                                    <td width="45%" style="padding-bottom: 8px;">
+                                        <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                             CTC DATE:
                                         </small>
                                     </td>
-                                    <td width="60%">
+                                    <td width="55%" style="padding-bottom: 8px;">
                                         <div class="ap-text">
                                             @if(property_exists($content, 'ctc_date') && $content->ctc_date)
-                                                <small>
+                                                <small style="font-size: 12px;">
                                                     {{strtoupper( (new \Carbon\Carbon($content->ctc_date))->format('F d, Y') )}}
                                                 </small>
                                             @endif
@@ -808,15 +634,15 @@
 
                                 @if(property_exists($options, 'with_ctc_place') && $options->with_ctc_place)
                                 <tr>
-                                    <td width="40%">
-                                        <small class="ap-label">
+                                    <td width="45%" style="padding-bottom: 8px;">
+                                        <small class="ap-label" style="font-size: 12px; font-weight: bold;">
                                             CTC PLACE:
                                         </small>
                                     </td>
-                                    <td width="60%">
+                                    <td width="55%" style="padding-bottom: 8px;">
                                         <div class="ap-text">
                                             @if(property_exists($content, 'ctc_place') && $content->ctc_place)
-                                                <small>
+                                                <small style="font-size: 12px;">
                                                     {{strtoupper( $content->ctc_place )}}
                                                 </small>
                                             @endif
@@ -829,6 +655,192 @@
                 </tr>
             </table>
         </div>
+
+        <table width="100%" style="font-family: 'Times New Roman', Times, serif; margin-top: 7%;">
+            <tr>
+                <td width="50%" style="padding-right: 20px; vertical-align: top;">
+                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
+                    <div style="text-align: center;">
+                        <small style="display: block; font-size: 11px; margin-bottom: 35px; font-weight: normal;">
+                            {{$approvals->left_approval->label}}
+                        </small>
+                        
+                        @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $document->left_signature)
+                        <div class="ap-content-approval-with-signature">
+                         
+                                @if($document->left_signature)
+                                    <div style="height: 70px; margin-bottom: 12px;">
+                                        <img src="{{ getDOAsset($document->left_signature, "blank")}}" style="max-height: 70px; max-width: 100px;">
+                                    </div>
+                                @else 
+                                    <div 
+                                    style="
+                                        width: 100px;
+                                        height: 70px;
+                                        background-color: #fcfcfc;
+                                        color: #ddd;
+                                        font-size: 11px;
+                                        display: inline-block;
+                                        margin-bottom: 12px;
+                                    "
+                                >
+                                </div>
+                                @endif
+                            
+                            <p style="margin: 8px 0; font-size: 16px; font-weight: bold; border-top: 2px solid #000; padding-top: 5px; display: inline-block; min-width: 200px;">
+                                {{$approvals->left_approval->name}}
+                            </p>
+                            <small style="display: block; font-size: 12px; margin-top: 5px;">
+                                {{$approvals->left_approval->position}}
+                            </small>
+                        </div>
+                        @else
+                        <div class="ap-content-approval-without-signature" style="text-align: center;">
+                            <div style="height: 70px; margin-bottom: 16px;"></div>
+                            <p style="margin: 8px 0; font-size: 14px; font-weight: bold; border-top: 2px solid #000; padding-top: 5px; display: inline-block; min-width: 200px;">
+                                {{$approvals->left_approval->name}}
+                            </p>
+                            <small style="display: block; font-size: 12px; margin-top: 5px;">
+                                {{$approvals->left_approval->position}}
+                            </small>
+                        </div>
+                        @endif
+
+                    </div>
+                    @endif
+
+                    @if(property_exists($options, 'with_left_approval_substitute') && $options->with_left_approval_substitute)
+                    <div class="ap-mtop-10" style="margin-top: 30px; text-align: center;">
+                        <small style="display: block; font-size: 11px; margin-bottom: 15px; font-weight: normal;">
+                            {{$approvals->left_approval_substitute->label}}
+                        </small>
+                        
+                        @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
+                        <div class="ap-content-approval-with-signature">
+                        @if($document->left_signature_substitute)
+                        <div style="height: 70px; margin-bottom: 12px;">
+                            <img src="{{ getDOAsset($document->left_signature_substitute, "blank") }}" style="max-height: 70px; max-width: 100px;">
+                        </div>
+                         @else 
+                         <div 
+                                    style="
+                                        width: 100px;
+                                        height: 70px;
+                                        background-color: #fcfcfc;
+                                        color: #ddd;
+                                        font-size: 11px;
+                                        display: inline-block;
+                                        margin-bottom: 12px;
+                                    "
+                                >
+                                </div>
+                                @endif  
+                            <p style="margin: 8px 0; font-size: 12px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->left_approval_substitute->name}}
+                            </p>
+                            <small style="display: block; font-size: 11px; margin-top: 5px;">
+                                {{$approvals->left_approval_substitute->position}}
+                            </small>
+                        </div>
+                        @else
+                        <div class="ap-content-approval-without-signature" style="text-align: center;">
+                            <div style="height: 70px; margin-bottom: 12px;"></div>
+                            <p style="margin: 8px 0; font-size: 12px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->left_approval_substitute->name}}
+                            </p>
+                            <small style="display: block; font-size: 11px; margin-top: 5px;">
+                                {{$approvals->left_approval_substitute->position}}
+                            </small>
+                        </div>
+                        @endif
+
+                    </div>
+                    @endif
+                </td>
+                <td width="50%" style="padding-left: 20px; vertical-align: top;">
+                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
+                    <div style="text-align: center;">
+                        <small style="display: block; font-size: 11px; margin-bottom: 35px; font-weight: normal;">
+                            {{$approvals->right_approval->label}}
+                        </small>
+    
+                        @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
+                        <div class="ap-content-approval-with-signature">
+                            <div style="height: 70px; margin-bottom: 12px;">
+                                <img src="{{ getDOAsset($document->right_signature, "blank")  }}" style="max-height: 70px; max-width: 100px;">
+                            </div>
+                            <p style="margin: 8px 0; font-size: 14px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->right_approval->name}}
+                            </p>
+                            <small style="display: block; font-size: 12px; margin-top: 5px;">
+                                {{$approvals->right_approval->position}}
+                            </small>
+                        </div>
+                        @else
+                        <div class="ap-content-approval-without-signature" style="text-align: center;">
+                            <div style="height: 70px; margin-bottom: 12px;"></div>
+                            <p style="margin: 8px 0; font-size: 14px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->right_approval->name}}
+                            </p>
+                            <small style="display: block; font-size: 12px; margin-top: 5px;">
+                                {{$approvals->right_approval->position}}
+                            </small>
+                        </div>
+                        @endif
+
+                    </div>
+                    @endif
+
+                    @if(property_exists($options, 'with_right_approval_substitute') && $options->with_right_approval_substitute)
+                    <div class="ap-mtop-10" style="margin-top: 30px; text-align: center;">
+                        <small style="display: block; font-size: 11px; margin-bottom: 15px; font-weight: normal;">
+                            {{$approvals->right_approval_substitute->label}}
+                        </small>
+    
+                        @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
+                        <div class="ap-content-approval-with-signature">
+                            @if($document->right_signature_substitute)
+                            <div style="height: 70px; margin-bottom: 12px;">
+                                <img src="{{ getDOAsset($document->right_signature_substitute, "blank")  }}" style="max-height: 70px; max-width: 100px;">
+                            </div>
+                            @else
+                            <div 
+                                    style="
+                                        width: 100px;
+                                        height: 70px;
+                                        background-color: #fcfcfc;
+                                        color: #ddd;
+                                        font-size: 11px;
+                                        display: inline-block;
+                                        margin-bottom: 12px;
+                                    "
+                                >
+                                </div>
+                                @endif
+                            <p style="margin: 8px 0; font-size: 16x; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->right_approval_substitute->name}}
+                            </p>
+                            <small style="display: block; font-size: 11px; margin-top: 5px;">
+                                {{$approvals->right_approval_substitute->position}}
+                            </small>
+                        </div>
+                        @else
+                        <div class="ap-content-approval-without-signature" style="text-align: center;">
+                            <div style="height: 70px; margin-bottom: 12px;"></div>
+                            <p style="margin: 8px 0; font-size: 16px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
+                                {{$approvals->right_approval_substitute->name}}
+                            </p>
+                            <small style="display: block; font-size: 11px; margin-top: 5px;">
+                                {{$approvals->right_approval_substitute->position}}
+                            </small>
+                        </div>
+                        @endif
+
+                    </div>
+                    @endif
+                </td>
+            </tr>
+        </table>
         
     </div>
 
@@ -838,4 +850,4 @@
         </p>
     </div> -->
 
-</div>
+</div> 

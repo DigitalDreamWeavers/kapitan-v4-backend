@@ -1,3 +1,5 @@
+<!-------- resources/views/documents/tambo/header.blade.php ---------->
+
 <div class="ap-header" style="text-align: center; padding-bottom: 1rem;">
     <!-- Logos Row (No Gaps Between) -->
     <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">

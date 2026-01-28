@@ -1,3 +1,5 @@
+<!------- /resources/views/documents/tambo/index.blade.php -------->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,15 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>DOCUMENT FOR {{strtoupper($document->template->name)}} | KAPITAN PH</title>
-
-	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Changa+One&family=Gravitas+One&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
 </head>
 <style>
     .ap-content-body {
         text-align: justify;
-        font-size: 12pt;
-        line-height: 1;
+        font-size: 14pt;
+        line-height: 2;
         word-break: break-word;
         overflow-wrap: break-word;
     }
@@ -78,7 +83,7 @@
         <table class="ap-document-table" width="100%">
             <tbody>
                 <tr>
-                    <td width="25%">
+                    <td width="28%">
 
                         @if($view->sidebar)
                             @include("documents.{$view->sidebar}", [
@@ -110,7 +115,7 @@
                         
                     </td>
 
-                    <td width="75%">
+                    <td width="72%">
 
                         @if($view->content)
                             @include("documents.{$view->content}", [

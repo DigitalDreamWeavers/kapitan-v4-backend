@@ -58,7 +58,7 @@ class BarangayDocumentRequests extends Model
     public $statusTypes = [
         0 => 'PENDING',
         1 => 'APPROVED',
-        2 => 'REJECTED',
+        2 => 'DECLINED',
         3 => 'COMPLETED',
     ];
 
