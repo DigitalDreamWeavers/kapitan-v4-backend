@@ -74,9 +74,9 @@ class ResidentInformation extends Model
         return [
             'place_of_birth' => $this->place_of_birth,
             'civil_status' => $this->civil_status ? $this->civilStatuses[$this->civil_status] : 'N/A',
-            'left_thumbmark' => $this->left_thumbmark,
-            'right_thumbmark' => $this->right_thumbmark,
-            'signature' => $this->signature,
+            'left_thumbmark' => $this->left_thumbmark ? getDOAsset($this->left_thumbmark) : null,
+            'right_thumbmark' => $this->right_thumbmark ? getDOAsset($this->right_thumbmark) : null,
+            'signature' => $this->signature ? getDOAsset($this->signature) : null,
             'is_household' => $this->is_household,
             'resident_type' => $this->resident_type,
             'citizenship' => $this->citizenship,

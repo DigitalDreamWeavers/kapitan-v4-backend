@@ -442,13 +442,12 @@
                     
                     @if(property_exists($options, 'with_applicant_signature') && $options->with_applicant_signature)
 
-                    <div class="ap-content-applicant-signature" style="text-align: center; margin-top: 20px;">
-                        <div style="width: 120px; height: 25px; border-top: 2px solid #000; margin: 0 auto;"></div>
-                        <small style="display: block; font-size: 11px; font-family: 'Times New Roman', Times, serif; font-weight: bold;">
-                            Signature
+                   <div class="ap-content-applicant-signature" style="text-align: center; margin-top: 70px;">
+                    <div style=" width: 150px; border-top: 0px solid #000; margin: 0 auto 4px auto; "></div>
+                    <small style="font-size: 11px; font-family: 'Times New Roman', Times, serif;  font-weight: bold;  display: block;">
+                                Signature
                         </small>
                     </div>
-
                     @endif
                 </td>
 
@@ -661,7 +660,7 @@
                 <td width="50%" style="padding-right: 20px; vertical-align: top;">
                     @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
                     <div style="text-align: center;">
-                        <small style="display: block; font-size: 11px; margin-bottom: 35px; font-weight: normal;">
+                        <small style="display: block; font-size: 11px; margin-bottom: 10px; font-weight: normal;">
                             {{$approvals->left_approval->label}}
                         </small>
                         
@@ -669,7 +668,7 @@
                         <div class="ap-content-approval-with-signature">
                          
                                 @if($document->left_signature)
-                                    <div style="height: 70px; margin-bottom: 12px;">
+                                    <div style="height: 40px; margin-bottom: 12px;">
                                         <img src="{{ getDOAsset($document->left_signature, "blank")}}" style="max-height: 70px; max-width: 100px;">
                                     </div>
                                 @else 

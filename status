@@ -1,0 +1,2845 @@
+[33mcommit 94bcb925e985792e9f633b521f072d61e356b25e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Ryan <calvelo.ryan@primex.ventures>
+Date:   Tue Jan 27 13:00:29 2026 +0000
+
+    ListResource.php return created_at
+
+[33mcommit 65b1b7ba1b8a1b1c894600b6f278a27e056c6aac[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: 4lecboy <narq.99@gmail.com>
+Date:   Mon Jan 26 21:52:34 2026 +0800
+
+    update:migration, add necessa 🔹 ACTUAL PHOTO OF THE REGISTRANT (ID SIZE)
+    🔹 A PHOTO OF HIS/HER VALID I.D. (FOR VERIFICATION)
+
+[33mcommit 2810a608f4c5d834d9062ea3c6eb28fca9a15c24[m
+Author: Ryan <calvelo.ryan@primex.ventures>
+Date:   Sun Jan 25 07:00:24 2026 +0000
+
+    Fixed tambo generated documents
+
+[33mcommit 4fd849481d631f38029999c85c7954984ff7f764[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Oct 28 08:13:05 2025 +0800
+
+    fixed getting do asset
+
+[33mcommit e97011a87897a687bfd2dbdeadb65e8e85670449[m
+Merge: 21aa302 f06d721
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 22:29:16 2025 +0800
+
+    Merge pull request #125 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit f06d721a3784e6318ae83014efd919e723f86c1a[m
+Merge: dfe8a32 2537dab
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 22:28:35 2025 +0800
+
+    Merge pull request #124 from PrimeX-Ventures-Inc/enhancement/transfer-9
+    
+    done fixing 8 documents and fixed file storage to handle app environment
+
+[33mcommit 2537dab89c584f11b9f20e38a156187e7c47688d[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 22:27:48 2025 +0800
+
+    done fixing 8 documents and fixed file storage to handle app environment
+
+[33mcommit 21aa302dd4662e979a70af097b2ac1b17844240e[m
+Merge: 763b7ef dfe8a32
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 15:38:44 2025 +0800
+
+    Merge pull request #123 from PrimeX-Ventures-Inc/staging
+    
+    fixed handling image do asset
+
+[33mcommit dfe8a32f846a76820c53b57b66ef2822b6c85a02[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 15:37:35 2025 +0800
+
+    fixed handling image do asset
+
+[33mcommit 763b7efb5cd91bbb0dc752d3b16fdb495ea7b4f6[m
+Merge: 1e181d7 c0d6410
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 14:15:02 2025 +0800
+
+    Merge pull request #122 from PrimeX-Ventures-Inc/staging
+    
+    fixed showing place of birth pag asa content docs
+
+[33mcommit c0d6410fd8a058180a22e0d56d309aeb4d159d7a[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 14:14:02 2025 +0800
+
+    fixed showing place of birth pag asa content docs
+
+[33mcommit 1e181d7789e3ee129e40e20181a43f141bd55c70[m
+Merge: 22baf7d 504d76a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 01:16:04 2025 +0800
+
+    Merge pull request #121 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 504d76ab2c379afebd00312a3185afc445f2c1cb[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 01:05:44 2025 +0800
+
+    fixed id card kabataan
+
+[33mcommit eba7b9ab431d38b3ce114c8f633f24f4ebbb9f43[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 01:01:56 2025 +0800
+
+    fix gordon heights header
+
+[33mcommit e6dcd21f5fb13b010f96eec17cd1c5010ccef7c9[m
+Merge: f5cabb1 bcb3c9d
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Oct 8 00:55:17 2025 +0800
+
+    Merge pull request #120 from PrimeX-Ventures-Inc/feature/trasnfer-barreto-gh
+    
+    fixed barreto docs and id templates
+
+[33mcommit bcb3c9d0303355fd85dc5bcfeac4ae2c07ea563e[m
+Author: shano02022023 <junasuncion58@gmail.com>
+Date:   Wed Oct 8 00:54:11 2025 +0800
+
+    fixed barreto docs and id templates
+
+[33mcommit f5cabb11a9ddccc470a942ec7c54819e243acc3b[m
+Merge: a67c7f2 2292d7b
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Sat Oct 4 21:39:22 2025 +0800
+
+    Merge pull request #119 from PrimeX-Ventures-Inc/features/tickets
+    
+    from ok to created
+
+[33mcommit 2292d7ba752b3459245356ccc4a420eef4105148[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Sat Oct 4 21:31:24 2025 +0800
+
+    from ok to created
+
+[33mcommit a67c7f279e49a5bc0742d047830d624221716691[m
+Merge: 25ed1c9 b2ac789
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Sat Oct 4 18:46:27 2025 +0800
+
+    Merge pull request #118 from PrimeX-Ventures-Inc/features/tickets
+    
+    add comments
+
+[33mcommit b2ac7895a2897332b5bb56bb18279401925e31fd[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Sat Oct 4 18:45:53 2025 +0800
+
+    add comments
+
+[33mcommit 25ed1c90360dd6f6952e3e0317701669e4e5ee4b[m
+Merge: 4641941 e265f5c
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Oct 3 15:03:11 2025 +0800
+
+    Merge pull request #117 from PrimeX-Ventures-Inc/features/tickets
+    
+    fix data to array
+
+[33mcommit e265f5caeb665808563bda764700804cd96ab40f[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Oct 3 15:02:07 2025 +0800
+
+    fix data to array
+
+[33mcommit 4641941b000f4f1b2f0a2f008d0efeecd6832603[m
+Merge: fac8e66 1b8a2a9
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Oct 3 08:36:49 2025 +0800
+
+    Merge pull request #116 from PrimeX-Ventures-Inc/features/tickets
+    
+    add post
+
+[33mcommit 1b8a2a96216d12738e9bfc6ac1e782ca23f9567c[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Oct 3 08:36:06 2025 +0800
+
+    add post
+
+[33mcommit fac8e66c54e12c1ec048c3f13830cb94084c3dac[m
+Merge: 8c8def9 f09c064
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Thu Oct 2 16:43:33 2025 +0800
+
+    Merge pull request #115 from PrimeX-Ventures-Inc/features/tickets
+    
+    Features/tickets
+
+[33mcommit f09c06486e1e8682d4d7a08a6d78089972e738cd[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Thu Oct 2 15:42:54 2025 +0800
+
+    finish ticket
+
+[33mcommit 22baf7da185ff65a7964c153b895563eec83d1c5[m
+Merge: 9fc2028 8c8def9
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 19 16:43:54 2025 +0800
+
+    Merge pull request #114 from PrimeX-Ventures-Inc/staging
+    
+    added staging condition when getting do asset
+
+[33mcommit 8c8def916f0930973b54e1d3182c66349e174075[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Fri Sep 19 16:39:31 2025 +0800
+
+    added staging condition when getting do asset
+
+[33mcommit 9fc20284e17912681b2555b8a47a350d0782fcef[m
+Merge: 17d1a2e 94ae1f5
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Sep 19 16:08:16 2025 +0800
+
+    Merge pull request #113 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 94ae1f527bf38abf41c23eceb704df2dca16f205[m
+Merge: d36beea 7d185fd
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Sep 19 16:07:47 2025 +0800
+
+    Merge pull request #112 from PrimeX-Ventures-Inc/fix/document-type
+    
+    Fix/document type
+
+[33mcommit 7d185fdbc28224707b98c37e957d5122fdc635cb[m[33m ([m[1;31morigin/fix/document-type[m[33m)[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Sep 19 16:05:59 2025 +0800
+
+    push ko na
+
+[33mcommit 104034d4b1541887544ac5f5ca339a5b9d05cad8[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Sep 19 14:44:56 2025 +0800
+
+    enhance
+
+[33mcommit 17d1a2e3588d557bf85b98ea27e4d227315e5dab[m
+Merge: 67d601e d36beea
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 19 14:39:55 2025 +0800
+
+    Merge pull request #111 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 8a48072edcb44799a6161d8243a889afb6b78d47[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Fri Sep 19 14:35:26 2025 +0800
+
+    fix document type in residents generated documents
+
+[33mcommit d36beea3b5422b84d0f99d8dd7485d05e2e1dd35[m
+Merge: f860fbd 222c51f
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 19 14:34:33 2025 +0800
+
+    Merge pull request #109 from PrimeX-Ventures-Inc/feature/mail-service
+    
+    added new permission manage barangay emails for accessing barangay email
+
+[33mcommit 222c51fb60fd79fd02827db6124c9684a44580f8[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Fri Sep 19 14:33:30 2025 +0800
+
+    added new permission manage barangay emails for accessing barangay email
+
+[33mcommit 67d601ee906d3072dfb2b0077186730c5117f872[m
+Merge: 9eba4e9 f860fbd
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 19 13:53:43 2025 +0800
+
+    Merge pull request #108 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit f860fbdb34062e6e99ec42e2e4ef8eec640c6acf[m
+Merge: 4619556 f486bc8
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 19 13:52:37 2025 +0800
+
+    Merge pull request #107 from PrimeX-Ventures-Inc/enhancement/add-permission-manage-id-templates
+    
+    added new permission manage barangay identification templates
+
+[33mcommit f486bc86d78af92ee55d35c37cc6c726f7c0f3ad[m
+Author: GAsuncion121701 <gracianobernabe.t.asuncion@isu.edu.ph>
+Date:   Fri Sep 19 13:49:15 2025 +0800
+
+    added new permission manage barangay identification templates
+
+[33mcommit 9eba4e94768b9aa92874442a20809b7fc315254a[m
+Merge: 8e34c1d 4619556
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Sep 17 10:08:24 2025 +0800
+
+    Merge pull request #106 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 46195569247a53c6faacbc0026e9632d3127e17f[m
+Merge: 12d9023 0dd6a56
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Sep 17 10:03:33 2025 +0800
+
+    Merge pull request #105 from PrimeX-Ventures-Inc/feature/store-ai-transaction
+    
+    Feature/store ai transaction
+
+[33mcommit 0dd6a5601a828ae927fc5ef1f78c4b60bc47c424[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Wed Sep 17 08:21:36 2025 +0800
+
+    fixed getDOAsset function
+
+[33mcommit 25415d64c6acf94d9e5b1a77d5901c35c407e415[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Wed Sep 17 08:18:18 2025 +0800
+
+    revised barangay_system_settings table and added ai transactions table
+
+[33mcommit 8e34c1dd80aa918dd343907f1064682dca6fec37[m
+Merge: 62dda0f 12d9023
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 16 10:09:51 2025 +0800
+
+    Merge pull request #104 from PrimeX-Ventures-Inc/staging
+    
+    used do asset for getting link
+
+[33mcommit 12d90231727e9d89a51f2dfea0d137ceccf043b3[m[33m ([m[1;31morigin/feature/chat-ai[m[33m)[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Tue Sep 16 10:08:58 2025 +0800
+
+    used do asset for getting link
+
+[33mcommit 62dda0f17d0dc8a71cf45d8ece239dcb17ad11e6[m
+Merge: ca84172 0d06a46
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 16 10:05:10 2025 +0800
+
+    Merge pull request #103 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 0d06a46adb5b040e30cd09c9d7aa86442ebf3303[m
+Merge: 6ffec99 4e1306a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 16 10:04:06 2025 +0800
+
+    Merge pull request #102 from PrimeX-Ventures-Inc/hotfix/fix-generated-reports-index
+    
+    added meta in returning document reports
+
+[33mcommit 4e1306a5219759a400aa13897e4a4a5e6b1270f9[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Tue Sep 16 10:03:15 2025 +0800
+
+    added meta in returning document reports
+
+[33mcommit ca84172a67f4262879e656819519731631e5d5a1[m
+Merge: a018c32 6ffec99
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Sep 15 16:55:15 2025 +0800
+
+    Merge pull request #101 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 6ffec99f0cff8ed7ccbab20bd9ea42feb81604c5[m
+Merge: 88a3d29 f4d0a05
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Sep 15 16:53:52 2025 +0800
+
+    Merge pull request #100 from PrimeX-Ventures-Inc/fix/generated-reports
+    
+    add route for generated reports
+
+[33mcommit f4d0a0547159ccec9e49ff032c7adb914d4b71a9[m
+Author: Jon Arbell De Ocampo <deocampo.jonarbell@primex.ventures>
+Date:   Mon Sep 15 15:40:54 2025 +0800
+
+    add route for generated reports
+
+[33mcommit 88a3d29be3697651cc9acf8fe9e44e2361486b81[m
+Merge: 9a1039b a018c32
+Author: vincentprimex <cerezo.vincent@primex.ventures>
+Date:   Sat Sep 13 11:56:11 2025 +0800
+
+    Merge pull request #99 from PrimeX-Ventures-Inc/main
+    
+    bolshhhh
+
+[33mcommit a018c325784ab7266294c143a41a57a201bbc375[m
+Merge: 3ca6dbd 3fb054a
+Author: vincentprimex <cerezo.vincent@primex.ventures>
+Date:   Sat Sep 13 11:53:26 2025 +0800
+
+    Merge pull request #98 from PrimeX-Ventures-Inc/feature/mail-service
+    
+    feat (mail-service): add mail service feature
+
+[33mcommit 3fb054a91f14758c4a70a9f0cfb08584d7fd884c[m[33m ([m[1;31morigin/feature/mail-service[m[33m)[m
+Merge: 8f642ac 3ca6dbd
+Author: Vincent <cerezo.vincent@primex.ventures>
+Date:   Sat Sep 13 11:51:45 2025 +0800
+
+    Merge branch 'main' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into feature/mail-service
+
+[33mcommit 8f642aceaa6b27298b42f4dba068b76890e6614e[m
+Author: Vincent <cerezo.vincent@primex.ventures>
+Date:   Sat Sep 13 11:26:28 2025 +0800
+
+    feat (mail-service): add mail service feature
+
+[33mcommit 3ca6dbda0bf171ae17dfc2a49c200d6846348ece[m
+Merge: e745fb4 9a1039b
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 12 16:59:38 2025 +0800
+
+    Merge pull request #97 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 9a1039b04e3fdc9dd62d4e26842b6c5e223b9a07[m
+Merge: b0b3b13 f57b131
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 12 16:59:15 2025 +0800
+
+    Merge pull request #96 from PrimeX-Ventures-Inc/feature/chat-ai
+    
+    Feature/chat ai
+
+[33mcommit f57b131478179138d1f6425214ca76cb6c21a42f[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Fri Sep 12 16:57:44 2025 +0800
+
+    implemented open ai trained with database models
+
+[33mcommit c8d57504d94e38b4c2d16910598506d4c591dbf8[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Wed Sep 10 09:58:02 2025 +0800
+
+    added open api key
+
+[33mcommit e745fb4b34edd5b4486f9a5560b15bed60915dea[m
+Merge: d437c14 b0b3b13
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Sep 11 14:19:16 2025 +0800
+
+    Merge pull request #95 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit b0b3b1340b582f9b6cc4617fe911d9cec9b2343c[m
+Merge: 62081e7 9370211
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Sep 11 14:17:21 2025 +0800
+
+    Merge pull request #94 from PrimeX-Ventures-Inc/hotfix/fix-new-notification-event
+    
+    fixed saving created_at in notifications when saved as array and fixe…
+
+[33mcommit 93702113bcc8f7e27c9ba0ddc1a502d440bb414e[m[33m ([m[1;31morigin/hotfix/fix-new-notification-event[m[33m)[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Thu Sep 11 14:08:46 2025 +0800
+
+    fixed saving created_at in notifications when saved as array and fixed index function notification controller
+
+[33mcommit d437c141a83db607c99b9151e7bf2c52b311adf3[m
+Merge: 7650302 62081e7
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Sep 11 13:33:54 2025 +0800
+
+    Merge pull request #93 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 62081e71acb59f69bc829e21e3b301f716069ad3[m
+Merge: 7650302 6f9d828
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Sep 11 13:32:55 2025 +0800
+
+    Merge pull request #92 from PrimeX-Ventures-Inc/hotfix/fix-new-notification-event
+    
+    done notifications, added route for bulk delete and bulk mark read fu…
+
+[33mcommit 6f9d828b4c2b5ee2278d8fe641d41579022a3f6a[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Thu Sep 11 13:32:32 2025 +0800
+
+    currently fixing notification index function and revised zooming logic for documents
+
+[33mcommit e434bcc685bcb1d73cf7b59302d6d9aeacf18314[m
+Author: GAsuncion121701 <202585261+GAsuncion121701@users.noreply.github.com>
+Date:   Thu Sep 11 10:49:29 2025 +0800
+
+    done notifications, added route for bulk delete and bulk mark read functionality also fixed broadcast event
+
+[33mcommit 7650302895191c7d8481edb2a676a18f0350e89b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Sep 8 09:43:39 2025 +0800
+
+    added arrange order no for getting officials
+
+[33mcommit 3e2a1586caae54a6042b54159c6011087ff28e7b[m
+Merge: 2985e66 e1541db
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 16:05:58 2025 +0800
+
+    Merge pull request #91 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit e1541db717ee82472b6c67b55879191e05f4d2d4[m
+Merge: 8f049eb b05bb11
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 16:05:20 2025 +0800
+
+    Merge pull request #90 from PrimeX-Ventures-Inc/hotfix/fix-fetching-activities
+    
+    hotfix(#89) : fixed parsing data of activity logs
+
+[33mcommit b05bb1126a53ee7667dbd940b38e1cfca7fbb079[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 15:54:10 2025 +0800
+
+    hotfix(#89) : fixed parsing data of activity logs
+
+[33mcommit 2985e66db0b3a63bc88e5bf7fcd4e2536b9dc34a[m
+Merge: f8978ad 8f049eb
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 09:34:42 2025 +0800
+
+    Merge pull request #88 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 8f049eb09a2839369265d4e6148287f6d034d0ee[m
+Merge: 93a3db5 23e96df
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 09:33:57 2025 +0800
+
+    Merge pull request #87 from PrimeX-Ventures-Inc/hotfix/fix-bugs
+    
+    Hotfix/fix bugs
+
+[33mcommit 23e96df8b8aa2632c7ffdad5e1d56a964435b9c0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Sep 5 09:30:37 2025 +0800
+
+    added activity log for  barangay contents, and added logging for user login
+
+[33mcommit ca546c87627f47222cec87f5bc7e5bca833aa37e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Sep 4 16:45:02 2025 +0800
+
+    fixed bugs for validation unique name and fixed using of request
+
+[33mcommit f8978ada6d8c1c5fb30b6a5c490df3b51986fff5[m
+Merge: 9b83563 93a3db5
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 2 16:34:36 2025 +0800
+
+    Merge pull request #86 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 93a3db5eb3689774720b5440a18b34bb2bd6d024[m
+Merge: 9b83563 dd9dc8a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 2 16:29:18 2025 +0800
+
+    Merge pull request #85 from PrimeX-Ventures-Inc/feature/confirm-resident-cases
+    
+    Feature/confirm resident cases
+
+[33mcommit dd9dc8a87e5b8d692afc9f0e5b4b0eff118a26fc[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Sep 2 16:25:27 2025 +0800
+
+    changed migration to remove sms related tables, revised resident_cases and done confirm resident cases feature
+
+[33mcommit e991d0c21be3fc703328c2488c07eb7be109bbdb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 15:19:58 2025 +0800
+
+    added more unnecessary tables to drop
+
+[33mcommit 19037eb1cb0c196ba533b0b497f2ab45308bf56a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 10:15:02 2025 +0800
+
+    added new migration to remove unnecessary tables
+
+[33mcommit 9b83563d046d537102d4870a7aa1b7747e5d6074[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 28 09:13:05 2025 +0800
+
+    fixed saving prefix to upper
+
+[33mcommit e0e4cfc4551d0d3d84b276b28281b45c1aca0438[m[33m ([m[1;31morigin/hotfix/fix-sms[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 27 15:23:28 2025 +0800
+
+    set contact no as nullable
+
+[33mcommit 7c9df48af523515ceb462ea53dba4fcd94d4bd26[m
+Merge: b922c25 045912a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 27 14:08:37 2025 +0800
+
+    Merge pull request #84 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 045912a31423a110abbf7f01f793bcb898ccf6cb[m
+Merge: 84f8bc4 8574c45
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 27 14:07:08 2025 +0800
+
+    Merge pull request #83 from PrimeX-Ventures-Inc/enhancement/fix-barangay-terms
+    
+    added start_term and end_term to barangay_profiles table run migratio…
+
+[33mcommit 8574c45b55a3d97ab1355f36cdba4499e12b6b9c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 27 14:04:50 2025 +0800
+
+    added start_term and end_term to barangay_profiles table run migrations and added arrange officials functionality
+
+[33mcommit b922c25d0ada7d291e70ada113d64636e36a1c58[m
+Merge: e2fef7b 84f8bc4
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 26 16:57:57 2025 +0800
+
+    Merge pull request #82 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 84f8bc4e99f2766e4042b935cf4b5af6509f2b3b[m
+Merge: e2fef7b 805f930
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 26 16:55:37 2025 +0800
+
+    Merge pull request #81 from PrimeX-Ventures-Inc/feature/chat-ai
+    
+    Feature/chat ai
+
+[33mcommit 805f930c6ceaae15076ed7f14fb48bb30237ad29[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 26 16:45:55 2025 +0800
+
+    fixed parsing created at
+
+[33mcommit 1a6cfdc861de3e864f822d398ebe748f35fa751b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 26 16:40:28 2025 +0800
+
+    added a fall back for handling open ai api key
+
+[33mcommit f7f0496bd5848c23fc2f4eef401bbf8997982dfb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 26 16:35:59 2025 +0800
+
+    done renaming files, done generating identification cards ai and done integrating open ai only api key is missing
+
+[33mcommit 66feffc3419e0acebcc6247dc917ed48a5a10e81[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 25 10:23:00 2025 +0800
+
+    set up generating identifications topic
+
+[33mcommit e2fef7b4f45e345cb707135bbace608da057c7c6[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 25 10:46:20 2025 +0800
+
+    added tungkong mangga identification template
+
+[33mcommit 30b0e1fded5cb6be07689b211c161302bff5db33[m
+Merge: bc844cb 5affd2f
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 20 16:57:47 2025 +0800
+
+    Merge pull request #80 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 5affd2fe296cb748745f2e77fddb35b7765bfd4a[m
+Merge: e9e279a cbfd926
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 20 16:56:59 2025 +0800
+
+    Merge pull request #79 from PrimeX-Ventures-Inc/feature/chat-ai
+    
+    fixed generating documents included adding options inputs
+
+[33mcommit cbfd926a44ee45336e9463b73a88fde303c24850[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 20 16:56:13 2025 +0800
+
+    fixed generating documents included adding options inputs
+
+[33mcommit bc844cb7f5a829a30ffdbcc000f8c23cad479828[m
+Merge: b81a25d e9e279a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 19 16:49:55 2025 +0800
+
+    Merge pull request #78 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit e9e279a4c5a7eed76d06ed0b41a60ba8d44aa8b7[m
+Merge: 1cff65d 80d1f74
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 19 16:49:20 2025 +0800
+
+    Merge pull request #77 from PrimeX-Ventures-Inc/feature/chat-ai
+    
+    Feature/chat ai
+
+[33mcommit 80d1f746d1e293c017333c6c64904eb0f747f3fb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 19 16:47:49 2025 +0800
+
+    done ai for generating docs for 3 constituents
+
+[33mcommit 5d36be812cadabe36ea4742cdb51bb021698f568[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Aug 16 17:07:57 2025 +0800
+
+    re structured ai
+
+[33mcommit b81a25d409705df5f99688707cc72a3bba68120f[m
+Merge: b9d2982 1cff65d
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Aug 16 10:45:08 2025 +0800
+
+    Merge pull request #74 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 1cff65d2249ac759c2b80be0bcca13fadd466322[m
+Merge: b9d2982 50c7fe8
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Aug 16 10:44:26 2025 +0800
+
+    Merge pull request #73 from PrimeX-Ventures-Inc/feature/notifications
+    
+    Feature/notifications
+
+[33mcommit 50c7fe89184b60e26dba7b60c843cc4c8173a9e0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 16:51:50 2025 +0800
+
+    made ai chat to generate document
+
+[33mcommit ef930be9bf58382612a321484c005b3334c62af8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 14:26:44 2025 +0800
+
+    added routes and functionalities to get unread and read notifs count
+
+[33mcommit 8886b0949ebe34672141a40aa92c6c07e93d2730[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 11:48:23 2025 +0800
+
+    finished setting up notification and please run migrations, also fixed certificates header default template
+
+[33mcommit 43aba7029c3555185b4972c29a9ccb1c7c9b4eae[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 08:48:36 2025 +0800
+
+    finished setting up pusher and migrations for notifications
+
+[33mcommit b9d298246d22901fb162e47cda231de3f6b86353[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 13:18:05 2025 +0800
+
+    added introduction migration to barangay contents and store update functionality
+
+[33mcommit 337eebfdd7e80a1acc1dd4598b63007cf4383d95[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 11:52:35 2025 +0800
+
+    fixed returning personal-info and edit in residents
+
+[33mcommit 02d3d85228b624239fe9bc3848fcfc01556385e8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 15 08:55:04 2025 +0800
+
+    removed emergency contact as required in residents form
+
+[33mcommit e19824c2db647793b85666e5a5fd78145940bae8[m
+Merge: ff7d478 82591c1
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 14:35:50 2025 +0800
+
+    Merge pull request #72 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 82591c1e1870f32c0122180dc033145e26fd88ab[m
+Merge: 88c7d7b 0496f9e
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 14:34:49 2025 +0800
+
+    Merge pull request #71 from PrimeX-Ventures-Inc/enhancement/add-more-fields-barangay-contents
+    
+    added new migrations to create columns for facilities, and created fu…
+
+[33mcommit 0496f9e1e768ed316ece412ae2b84594d31d8421[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 14:32:35 2025 +0800
+
+    added new migrations to create columns for facilities, and created functionalities to store facilities and other fields
+
+[33mcommit ff7d4783678466e32468c5f2122c1aa8fdf8e5c5[m
+Merge: 8b2ad28 88c7d7b
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 09:48:32 2025 +0800
+
+    Merge pull request #70 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 88c7d7b133db6cf1ee2e1f289a15e54cb23fe7ec[m[33m ([m[1;31morigin/enhancement/add-more-fields-barangay-contents[m[33m)[m
+Merge: 8b2ad28 8cf71f7
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 09:47:56 2025 +0800
+
+    Merge pull request #69 from PrimeX-Ventures-Inc/enhancement/remove-barangay-org
+    
+    removed barangay org routes and functionalities
+
+[33mcommit 8cf71f7fdeb3ab0c6af5bf65b1ec05a73e417731[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 14 09:43:54 2025 +0800
+
+    removed barangay org routes and functionalities
+
+[33mcommit 8b2ad28df1dba8fc73cfc8683f0e2dbcdc0c8247[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 16:29:48 2025 +0800
+
+    added year term in documents sidebar
+
+[33mcommit 5e411b841af1fae9cb8fc34490554bba0f50f88f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 15:37:22 2025 +0800
+
+    fixed watermark created a background img instead of using watermark class
+
+[33mcommit 18f7c86363f7e1121e973ede0e49e617c2543b66[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 13:19:05 2025 +0800
+
+    changed logo size pagasa header
+
+[33mcommit 3faa2d47dc7ca0b09e6eb01aebf12c61312fa30f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 13:14:37 2025 +0800
+
+    fixed pagasa header
+
+[33mcommit 2a8ed378c6c914a37d591ac58cecc8a727dce8a1[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 09:49:48 2025 +0800
+
+    fixed saving contents
+
+[33mcommit 6451fdb2c5e51891553db147b94cb326c370708d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 09:04:59 2025 +0800
+
+    fixed storing or updating content
+
+[33mcommit 9c5d8abeb0d477f0b91d3861a579e72a60dbab64[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 08:29:17 2025 +0800
+
+    fixed
+
+[33mcommit 9cafe3233852b445f08ff1df8035f75c08912db1[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 08:28:11 2025 +0800
+
+    fixed bug getting do asset
+
+[33mcommit bd388a7b64f8f60e654fc8c9a671bfaea848f51b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 08:19:48 2025 +0800
+
+    fixed bug doAsset
+
+[33mcommit d84e39dc4128499e3c177cda972de3b1505061bb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 13 08:18:03 2025 +0800
+
+    fixed appending storage for old path data
+
+[33mcommit ef516ba5108413fe734e8298277b3c4ebba8f2b7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 12 19:30:34 2025 +0800
+
+    fixed getting do asset if path does not start with storage
+
+[33mcommit dc2bd2dfe1e286aed157dc0fb5dd508140f1f0b1[m
+Merge: 2acdc04 788c3db
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 12 19:20:30 2025 +0800
+
+    Merge pull request #68 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 788c3db5a3e770ce1c8a7de0dc484c27d23883b4[m
+Merge: 2acdc04 633bcf0
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 12 19:19:56 2025 +0800
+
+    Merge pull request #67 from PrimeX-Ventures-Inc/enhancement/migrate-old-data-to-new
+    
+    done migrating old data to new
+
+[33mcommit 633bcf027563798de95a18e9c7dc88333389b7f3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 12 19:18:03 2025 +0800
+
+    done migrating old data to new
+
+[33mcommit 2acdc04ca3c59f5466bdd715a3e7ab0a64a01e9d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 8 16:07:16 2025 +0800
+
+    added tenant scope to document report and add barangay_profile_id to document_reporsts table
+
+[33mcommit 992a37727adf7873e09af0728983d70a16570dce[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Aug 7 13:55:32 2025 +0800
+
+    added margine sidebar and modified sidebar tambo because its pixelated
+
+[33mcommit 0f4db847e5a08c1858374034f6197f9ad6c923c0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Aug 6 14:44:47 2025 +0800
+
+    changed structure in querying province.,city and barangays query by name
+
+[33mcommit 925498289edd7b74dbae4039157f802a88e5afca[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 16:07:07 2025 +0800
+
+    added feedback email in barangay org website
+
+[33mcommit 1195115e92191114c8f506f14a37c31cc2b17441[m
+Merge: 42c993a ae5b9d7
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 11:17:58 2025 +0800
+
+    Merge pull request #66 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit ae5b9d7f32fa6982a16bf3a2f241c20312e7d185[m
+Merge: 42c993a 6ba9559
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 11:12:12 2025 +0800
+
+    Merge pull request #65 from PrimeX-Ventures-Inc/enhancement/restructure-barangay-org
+    
+    Enhancement/restructure barangay org
+
+[33mcommit 6ba9559ba9d60771bcdf6d274ccf1d66f563eba2[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 11:10:49 2025 +0800
+
+    set unique path migration
+
+[33mcommit bfd10e4396145f85bb56ec21916b499c09994456[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Aug 5 11:03:33 2025 +0800
+
+    finished re structuring added path for better url run migrations
+
+[33mcommit 42c993ae60ac0cf89d272e244d55184108bd86fc[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 4 15:23:08 2025 +0800
+
+    removed searching with barangay in search function
+
+[33mcommit fbdd4a149d9d0ba65b0b1532b0c3e25007c3066a[m
+Merge: 274bb98 1679da1
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 4 11:37:18 2025 +0800
+
+    Merge pull request #64 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 1679da1562d56a88c46bef3ea2b2751ea404b579[m
+Merge: 28de675 8c5f057
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 4 11:35:39 2025 +0800
+
+    Merge pull request #63 from PrimeX-Ventures-Inc/enhancement/barangay-org
+    
+    revise search in barangay org requries province, city and barangay an…
+
+[33mcommit 8c5f057a0c38e07f0bfcfd202e97a627171351ce[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Aug 4 11:34:05 2025 +0800
+
+    revise search in barangay org requries province, city and barangay and also added new migration for socials and adjacent locations
+
+[33mcommit 274bb98b2120211367e1eb57faa845fc1f4015f0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 18:07:53 2025 +0800
+
+    fixed naming report
+
+[33mcommit b20773aeb140573c747b239df3ce73c6210668c4[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 18:02:52 2025 +0800
+
+    fixed blotter date and fixed save path of document report
+
+[33mcommit cb4649c1e96cc73060b29b36609ca287f4a19128[m
+Merge: 5861869 28de675
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 17:45:23 2025 +0800
+
+    Merge pull request #62 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 28de675e7293ac282c0cdb769f16f3c298b7a164[m
+Merge: 427fe2d d2873dd
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 17:44:05 2025 +0800
+
+    Merge pull request #61 from PrimeX-Ventures-Inc/feature/generate-reports
+    
+    done reports constituents, judicials and documents
+
+[33mcommit d2873ddb1b451234db3b36b8df2c6eeaa80a3618[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 17:41:54 2025 +0800
+
+    done reports constituents, judicials and documents
+
+[33mcommit 5861869edc92354221f3590cbf13a0108c8f554c[m
+Merge: 8513e9c 427fe2d
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 13:53:58 2025 +0800
+
+    Merge pull request #60 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 427fe2db6ce78ce7034aea606fbbff9502a75118[m
+Merge: 6ebacb1 c64f3ff
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 13:49:15 2025 +0800
+
+    Merge pull request #59 from PrimeX-Ventures-Inc/feature/voters-file-upload
+    
+    created feature to upload voter files
+
+[33mcommit c64f3ff3ac1a410f4208db76e67c04acdd579d38[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Aug 1 13:47:01 2025 +0800
+
+    created feature to upload voter files
+
+[33mcommit 8513e9ceb27a34b8b89137e3fbf17a8990fb0a84[m
+Merge: 4d1e5b8 6ebacb1
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 31 17:59:43 2025 +0800
+
+    Merge pull request #58 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 6ebacb1742082e41b094090e487d6d835989c603[m
+Merge: 4d1e5b8 a19ea8b
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 31 17:59:10 2025 +0800
+
+    Merge pull request #57 from PrimeX-Ventures-Inc/feature/personnel-identifications
+    
+    added personnels identification and removed displaying status for jud…
+
+[33mcommit a19ea8bbf7896f18675230d8d754a394d124f5b6[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 31 17:56:34 2025 +0800
+
+    added personnels identification and removed displaying status for judicials
+
+[33mcommit 4d1e5b818fef8a8852912f48fbb59fde28015f3f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 31 11:48:49 2025 +0800
+
+    fixed import function delete file and photo
+
+[33mcommit 2e4a3f38b245a93c29f1d957c4a3ecb303b8ccb7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 31 11:16:28 2025 +0800
+
+    fixed barangay personnel crud functionalities
+
+[33mcommit 34d0911c19d98d5998564b82a060a2b86089e777[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 22:37:34 2025 +0800
+
+    added new data in news source from and link
+
+[33mcommit 1a34afb811dc6eb74cf6830a764ccb5928e3875c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 21:32:35 2025 +0800
+
+    added address and contact no return in barangay profile barangay org
+
+[33mcommit 7399deaf1a7f8f25a1e84c82342520a84808cd21[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 21:24:51 2025 +0800
+
+    revise route trivias and removed status for all judicials lists pages
+
+[33mcommit 27060210e45b676da6a346045e28c4162099fa54[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 20:30:21 2025 +0800
+
+    changed permission to barangay contents
+
+[33mcommit 4207755228e3ce4a68786162dacd9ba1b8a22f47[m
+Merge: 0b0bdbc e61ceb3
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 19:56:32 2025 +0800
+
+    Merge pull request #56 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit e61ceb3f41eb826cca131a2b6847954f5051d130[m
+Merge: 3cd45ef 4995aed
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 19:53:31 2025 +0800
+
+    Merge pull request #55 from PrimeX-Ventures-Inc/feature/barangay-org-contents
+    
+    assigned manage barangay org permission to barangay contents and fix …
+
+[33mcommit 4995aed3a8c8762159fc0031e79c91dd96b3284f[m[33m ([m[1;31morigin/feature/barangay-org-contents[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 19:50:56 2025 +0800
+
+    assigned manage barangay org permission to barangay contents and fix returns for barangay contents if it has files
+
+[33mcommit 3cd45ef40d0a78dc443ac7806d4f8b769b5aaea5[m
+Merge: e160b93 ad9ec59
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 19:33:26 2025 +0800
+
+    Merge pull request #54 from PrimeX-Ventures-Inc/feature/barangay-org-contents
+    
+    done adding more data to barangay-contents
+
+[33mcommit ad9ec5968b70b0f88922530715c12d6b1f9b122c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 19:27:45 2025 +0800
+
+    done adding more data to barangay-contents
+
+[33mcommit e160b938d081447a9b09119e7a5d898f0c0e87dd[m
+Merge: 0b0bdbc 702d709
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 13:28:16 2025 +0800
+
+    Merge pull request #53 from PrimeX-Ventures-Inc/feature/make-command-generate-role-permissions
+    
+    done setting up command need testing
+
+[33mcommit 0b0bdbc0b691cb8eef1575004b4e53c79c8e7973[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 01:12:49 2025 +0800
+
+    adjusted watermark size and adjusted alignment
+
+[33mcommit 593dc2c32893be553380cc1265f48a4690db34a8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 00:21:59 2025 +0800
+
+    test case template
+
+[33mcommit ec0770b5f2814713b8658bf5244f4e2a02729727[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 00:18:20 2025 +0800
+
+    test css cases
+
+[33mcommit df8be86e3ef65236cf485142018db1845e013992[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 00:14:18 2025 +0800
+
+    adjusted img to move a little bit ti top watermark
+
+[33mcommit d3bb774e6b6ff891ea05772a71e28f71d8e06730[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 30 00:08:39 2025 +0800
+
+    brought back changes adjusting top
+
+[33mcommit 3cc98291769234e1c2f01dcee55ff8c85d76286d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:41:11 2025 +0800
+
+    adjusted a little bit to top watermark
+
+[33mcommit e76a31b64ad630d8089be15b85f44845b048d4af[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:20:51 2025 +0800
+
+    test dynamic zoom
+
+[33mcommit a5e853229d0752c6c6f5e6ec51e7ba4bd115717a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:16:46 2025 +0800
+
+    implement dynamic zoom
+
+[33mcommit 426a130582af4940e7a245fe25f7e3f29003d090[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:10:09 2025 +0800
+
+    set tambo logos to better state header and try 0.7 zoom
+
+[33mcommit 1215980e11bb3726dc0228d75a252a518df15845[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:08:01 2025 +0800
+
+    brought back tambo header better state
+
+[33mcommit 4f2cfda4bc4619e0db223feb5372a9a1d55b2d5e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 23:04:14 2025 +0800
+
+    broughtback size img water mark 900px seems it worked just delayed changes and adjust header size
+
+[33mcommit 71865ed9353b18c7e6487a105a0df1eac786b330[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:48:43 2025 +0800
+
+    revert changes
+
+[33mcommit c6a74dbb28645f694cc3ce636462843892d4b145[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:47:51 2025 +0800
+
+    try resizing img
+
+[33mcommit eb5b45efd9dfda1491307a11418fd25df9d2cac7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:46:46 2025 +0800
+
+    test moving img
+
+[33mcommit e23e9892e207e5edd046d282b945f178145167ca[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:44:43 2025 +0800
+
+    test moving img
+
+[33mcommit d963b844f4b0b208f05e78fc37d22cf61de6633b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:36:12 2025 +0800
+
+    set paper 0.85
+
+[33mcommit 04b78f7fed6707c12a02441a5f3100e908151d73[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:35:20 2025 +0800
+
+    set paper zoom 0.9
+
+[33mcommit 32314f5dc6a122d03f10d709dbc3283c51114151[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:34:27 2025 +0800
+
+    paper a4 and zoom to 0.8
+
+[33mcommit 86e7f399f2ca59538c7201fccc07d985d30d04f0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:32:53 2025 +0800
+
+    set zoom 0.7 and a4
+
+[33mcommit 8b82cc907f8911f7ff8c477dc21f01672bad362e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:29:42 2025 +0800
+
+    +3 all font size and set paper to legal
+
+[33mcommit d4ccea0aa37b6ca3a60506b805811473b58f244e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:21:45 2025 +0800
+
+    test
+
+[33mcommit 5b58fc1ccbd39e43a892859804abe80b3555aad8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:19:34 2025 +0800
+
+    test
+
+[33mcommit f94874cfa8bbbc7f4d372eadd4e595709bf66b3b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:18:41 2025 +0800
+
+    test
+
+[33mcommit b113f4ec425172e2ec3083a8166b97214c75d33b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:17:45 2025 +0800
+
+    try nga daw
+
+[33mcommit 6724544dcc6c8b636d5614e6da020cafd90934a4[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:13:32 2025 +0800
+
+    test fontsize
+
+[33mcommit 9dee5665bcf68d4528b11b743eb93db180b94be3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:10:13 2025 +0800
+
+    test font size
+
+[33mcommit 63fa8428849c71df8c967aa627b474025c85af85[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 22:01:15 2025 +0800
+
+    -3 all font sizes
+
+[33mcommit d30491046bea4793cd021bd47f8987746861e6c2[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 21:53:35 2025 +0800
+
+    test
+
+[33mcommit 54f103d2405b08285d7bdc9d98716b2dfc65ec96[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 15:18:51 2025 +0800
+
+    test
+
+[33mcommit 254f544747ff09ebd4ad4048569563cbef539a01[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 15:09:52 2025 +0800
+
+    test
+
+[33mcommit 8e8e9614736869af4674d280c6cc8bfb474c8d0b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 15:05:59 2025 +0800
+
+    testing na ito water mark
+
+[33mcommit db052b3d40268caaef5261baaca587687c52cc2d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:58:49 2025 +0800
+
+    okay na to legit
+
+[33mcommit adfff13e68d62b1c2297ee542ecf1c11cfd1d4e3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:57:17 2025 +0800
+
+    test header
+
+[33mcommit 9fb0e87129d8a5102efd77d05c6a06ac0b7bbe3c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:55:35 2025 +0800
+
+    test
+
+[33mcommit 274f91af356ec981a7e47586a139aa13efaeca81[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:52:59 2025 +0800
+
+    test nga daw ulit
+
+[33mcommit 2d450951c0a6f915d13ec13fb2caa81dc960ae5b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:51:50 2025 +0800
+
+    test
+
+[33mcommit 15a083b785ed9359136f6b4f95365044e7b1496e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:47:23 2025 +0800
+
+    test img size
+
+[33mcommit 0d2b7dc1e9a30058a18fd112bbb85737a84db0b5[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:40:02 2025 +0800
+
+    testsidebar image
+
+[33mcommit 39796ad9578713c5952242c204f7bea6a92ed15e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:34:08 2025 +0800
+
+    okay na to
+
+[33mcommit 0219ef67fe5c371eab4214949e19f0aa7fd7a99c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:32:25 2025 +0800
+
+    test
+
+[33mcommit 50e294bd71c4e1f2977e4d8ac7de454df3801ae9[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:28:38 2025 +0800
+
+    test ibang bg
+
+[33mcommit b49d54796d0ecd723bfe530140f6f3a8b395da27[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:26:13 2025 +0800
+
+    test
+
+[33mcommit 356e14bbea1c5ae55afe66fcd56ceaf87699be80[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:24:59 2025 +0800
+
+    test
+
+[33mcommit be69ce280360e5e344c3e032620c815d4f0f104d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:23:26 2025 +0800
+
+    test
+
+[33mcommit 30ebf090b9d644369bdb5e02d6d866b1b2ace912[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:22:06 2025 +0800
+
+    test nga daw
+
+[33mcommit 5482571510afebab3f51f621ec9ff93f3eb2ad55[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:20:23 2025 +0800
+
+    test
+
+[33mcommit 1fc5330ff1071bbfd4e71483aa369de681544f36[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:15:40 2025 +0800
+
+    test
+
+[33mcommit 85614e8091ffc570d980d68b5b0968a2c3162825[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:12:12 2025 +0800
+
+    test default css to tambo ddocs
+
+[33mcommit bc2beda79bc471dcb8ad911cfccc6063f6566df2[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:09:52 2025 +0800
+
+    test
+
+[33mcommit 5f70823aed046d83ac449faf730b27e988b84db7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:07:02 2025 +0800
+
+    test
+
+[33mcommit a03b5b4f604588d0eae5afd5d103bbe838423787[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:03:47 2025 +0800
+
+    test
+
+[33mcommit 12457a2ddbadb58476db33893b3ffcf9396b6236[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:02:57 2025 +0800
+
+    test
+
+[33mcommit 70ad55996e9168ce27269f086e79c2320b828658[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 14:00:16 2025 +0800
+
+    test
+
+[33mcommit 1fc673121979a11507bb613102ed6064b6175bd5[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:57:36 2025 +0800
+
+    test
+
+[33mcommit c12753c83214d25c63e7be7730c5e8a7c0da30fb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:53:58 2025 +0800
+
+    try
+
+[33mcommit 445db8bf4d429c0cf7f040acea16a335435d53d2[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:52:43 2025 +0800
+
+    test
+
+[33mcommit 712fb16819ff93ca1774f42e3ca5662a1468144e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:49:36 2025 +0800
+
+    test
+
+[33mcommit 71bf8493424881ea40c5e2cb14b0563a3102d781[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:47:30 2025 +0800
+
+    test
+
+[33mcommit 1db0765518b79f39b2b6c1458af5f9dea3d09810[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:44:09 2025 +0800
+
+    test
+
+[33mcommit 37374255dd613cf7553077e98019b9df72cf3568[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:40:14 2025 +0800
+
+    test
+
+[33mcommit 42ca4042b08b887e57856db0fe08cf3545050b66[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:37:56 2025 +0800
+
+    test opacity
+
+[33mcommit d08ddb52846b84d16d642f55b92b1d2cdc0ced6f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:35:14 2025 +0800
+
+    try nga daw
+
+[33mcommit 99ca43d1daaedf665d90ea542879e6b734e8ebf3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:33:04 2025 +0800
+
+    test
+
+[33mcommit beacccb86ee91300acf6d1503b9fab1eda124d2f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:31:22 2025 +0800
+
+    test
+
+[33mcommit 3077c6c13c9e7ad47790a6f749e33cb56524b326[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:22:08 2025 +0800
+
+    changed tambo doc layout
+
+[33mcommit fffb65f9aa729a0f056352969a5cf7ee2b7de9d4[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 13:03:47 2025 +0800
+
+    adjust returning of path to avoid double slash
+
+[33mcommit 9e9afab25788768bc419095bac8a74fbee11ea82[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:43:16 2025 +0800
+
+    brought back old watermark style
+
+[33mcommit b59ef58c847c54d13e63a8bb4d5050adb5af239d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:42:07 2025 +0800
+
+    test watermark
+
+[33mcommit 5b0c60e58d48576461ddb4f8ae0eab2549b7940e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:36:15 2025 +0800
+
+    fixed watermark cases template
+
+[33mcommit 43ea8a9887e4674100f5e39277bab13b34b20ffa[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:31:36 2025 +0800
+
+    fixed importing font name
+
+[33mcommit 5d0671af231dc38989196f75936c0af05ff79a08[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:29:31 2025 +0800
+
+    changed file name arial regular
+
+[33mcommit 10c2e420869675c6bb04afef4d671c74fb7d5f2d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:19:43 2025 +0800
+
+    fixed font style import
+
+[33mcommit ab60480bd730a8bae955ddfc4fd97e536eb72fba[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 11:17:51 2025 +0800
+
+    changed file name import font style
+
+[33mcommit 71c70ee16224353841d9f235e47ba02cbcaebd62[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 10:59:29 2025 +0800
+
+    added prefix dashboard to avoid route conflicts
+
+[33mcommit 5988aa64ae242087b164ddf10fe51519b8ae0bb9[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 10:50:21 2025 +0800
+
+    added street in pie graph
+
+[33mcommit 3da34265004449f47f89223deb1cbdf23ac86dc2[m
+Merge: 813c697 b61a60f
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 10:34:59 2025 +0800
+
+    Merge pull request #52 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit b61a60f4f7f0470356df6018add62dc4f18c8c23[m
+Merge: 813c697 5ec9f65
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 10:33:53 2025 +0800
+
+    Merge pull request #51 from PrimeX-Ventures-Inc/feature/dashboard-data
+    
+    added dashboard routes for documents, residents pie and bar
+
+[33mcommit 5ec9f6537ae4eee05e7128095b2fe2c0f865c83e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 29 10:31:27 2025 +0800
+
+    added dashboard routes for documents, residents pie and bar
+
+[33mcommit 813c69746b26a4ff2fbddbaa6ef9ee4f30224af1[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 23:18:23 2025 +0800
+
+    fixed handling constituent if not found
+
+[33mcommit 624f3605a03531daacb3d54d18a1d64e273ef688[m
+Merge: 765c581 08ee309
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 22:28:59 2025 +0800
+
+    Merge pull request #50 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 08ee309a429c513689f0a24a46911d43418da6c0[m
+Merge: cbf63ee 6380ad0
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 22:28:32 2025 +0800
+
+    Merge branch 'staging' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into staging
+
+[33mcommit cbf63ee477fb6a0378c8a157131b48ef07ac6218[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 22:23:47 2025 +0800
+
+    done archives and added new functionality to store path when request is completed
+
+[33mcommit 6380ad0a8c2b5aaf846d4fcad95aa86d9281c3e4[m
+Merge: 0fe2f19 311d844
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 22:26:05 2025 +0800
+
+    Merge pull request #49 from PrimeX-Ventures-Inc/feature/archives
+    
+    done archives and added new functionality to store path when request …
+
+[33mcommit 311d84464e2ffc27673b383b3dccb1625ffd27d3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 22:23:47 2025 +0800
+
+    done archives and added new functionality to store path when request is completed
+
+[33mcommit 765c581aa6509ddb0225a606e2a02f7597ef8265[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 21:25:26 2025 +0800
+
+    fixed contact no. validation
+
+[33mcommit a0a7bde8ad98090f1090e5a9b9eb04144e8d6cbe[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 21:21:42 2025 +0800
+
+    brought back qr code and fixed request
+
+[33mcommit 702d70981ac851aa0fc2d2e6e73fd7ca4bebb3ae[m[33m ([m[1;31morigin/feature/make-command-generate-role-permissions[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 20:59:32 2025 +0800
+
+    done setting up command need testing
+
+[33mcommit 0fe2f193afea11c8ae47e35cb551ec75d6e77c1d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 19:00:56 2025 +0800
+
+    revised footer
+
+[33mcommit 426c8794550eaf0db6ea918a53039712c52abf76[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:56:47 2025 +0800
+
+    test footer
+
+[33mcommit 7e9b6922744280d50ef2ca365319dfed9a2b88df[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:55:06 2025 +0800
+
+    test
+
+[33mcommit 3c8aeea8af88f0e2aaaa63fa54e58dc9ce6f2ab9[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:47:51 2025 +0800
+
+    test
+
+[33mcommit b7d5b36b5249ffff58b27a124d11112cc3df698f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:43:56 2025 +0800
+
+    test margin
+
+[33mcommit b552a7db096224f65bd5d9af730d4de191e4d6c5[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:43:12 2025 +0800
+
+    test
+
+[33mcommit a04b1933fe00ee1795f805ab23639e074c9c911a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:42:23 2025 +0800
+
+    test
+
+[33mcommit bdcad83c0714f6befb93bf36ade91c67eea6eb5d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:41:16 2025 +0800
+
+    add margin test
+
+[33mcommit bf123f11812f7a9d7224e9751ff098d8ffaff5bc[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:39:43 2025 +0800
+
+    test footer
+
+[33mcommit 52d75f1544aefe87511ab79c54678ce2883f0929[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:37:57 2025 +0800
+
+    test
+
+[33mcommit 53aeca9e64cbfc1656413fd20ca7e7cd77e7505c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:36:28 2025 +0800
+
+    test
+
+[33mcommit 2498d5fd8820645b45b8ad6ce68b62b2cd87f293[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:31:27 2025 +0800
+
+    test
+
+[33mcommit 74dc0aecd92a10b397312c5e2e1b328e1efc9a72[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:27:14 2025 +0800
+
+    try footer
+
+[33mcommit 4e98d3ad7b016a544c4a8552aef319749e9e4c0c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:23:55 2025 +0800
+
+    test footer at the bottom
+
+[33mcommit 54da3caba6bca99127118995fd2c17f99cc09450[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:21:09 2025 +0800
+
+    test
+
+[33mcommit 51901d52eabdc5af3494256fe7121e33ad25f9c0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:19:41 2025 +0800
+
+    tes nga daw
+
+[33mcommit 40212ef34e8fef16d85f17b489a56923e51bde2c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:14:51 2025 +0800
+
+    test layout
+
+[33mcommit 00b86370a044739fd2a20551c6dc48ed239f8692[m
+Merge: c0cdb2d 212effa
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:04:25 2025 +0800
+
+    Merge pull request #48 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 212effa4034d67d4065ed677fdae35e1bc8a1a3b[m
+Merge: 44765b8 f154334
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:03:23 2025 +0800
+
+    Merge pull request #47 from PrimeX-Ventures-Inc/enhancement/residents-report
+    
+    fixed generate report and tambo layout documents
+
+[33mcommit f154334b19c44402427e00371d52f502b479facb[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 18:01:28 2025 +0800
+
+    fixed generate report and tambo layout documents
+
+[33mcommit c0cdb2d85ed6e10b0f2d4932343125d7c4a4ceaf[m
+Merge: f4e41a3 44765b8
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 15:15:58 2025 +0800
+
+    Merge pull request #46 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 44765b8d3d06cf567e73eed8928d692f49048ae3[m
+Merge: ff7443d b992616
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 15:15:27 2025 +0800
+
+    Merge pull request #45 from PrimeX-Ventures-Inc/feature/personnels
+    
+    Feature/personnels
+
+[33mcommit b992616a7dade4b5144140a808bb77363ae2ec07[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 15:12:00 2025 +0800
+
+    fixed migrations only to remove uniqueness to name
+
+[33mcommit a7553e7690f08f47dbcad8c578897e29ceb3d9e2[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 28 14:51:35 2025 +0800
+
+    done personnels
+
+[33mcommit 129fd275d5a9bc4a3f5160d4c2149b809919848c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 23:32:21 2025 +0800
+
+    done creating api for crud positions and personnel also created seeder for positions
+
+[33mcommit f4e41a3449cd3c6980cdc40573928041df24fb0b[m
+Merge: 3ffdacd ff7443d
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 11:02:36 2025 +0800
+
+    Merge pull request #44 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit ff7443d6f31c135d8ccb758c0af67c1d42236f01[m
+Merge: f808bd3 a820e60
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 11:02:02 2025 +0800
+
+    Merge pull request #43 from PrimeX-Ventures-Inc/feature/wiki-contents
+    
+    added new migartions to create barangay contents and created apis to …
+
+[33mcommit a820e609d28562df6ba6934c2026cd11d77d58d0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 11:00:24 2025 +0800
+
+    added new migartions to create barangay contents and created apis to publish content to barangay org
+
+[33mcommit 3ffdacd5e176426dc188f0b49c6314870864c75b[m
+Merge: 2e18006 f808bd3
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 04:10:15 2025 +0800
+
+    Merge pull request #42 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit f808bd3dbea3c28d2750b9d0a867e14a7172e29d[m[33m ([m[1;31morigin/feature/wiki-contents[m[33m)[m
+Merge: 61ee200 036745e
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 04:09:34 2025 +0800
+
+    Merge pull request #41 from PrimeX-Ventures-Inc/feature/case-documents
+    
+    Feature/case documents
+
+[33mcommit 036745e2ce017074339bd1ec63be2cc096f550fa[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 04:06:29 2025 +0800
+
+    added routes to return cases generated documents
+
+[33mcommit 3e2a55073f1b0685689b8ece8d5e656025d1e411[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 27 03:58:33 2025 +0800
+
+    done feature case documents please run migrations
+
+[33mcommit 2e180064aaf0bb13ced919ec1e415e53b2b2f9ee[m
+Merge: 2d5c7c5 61ee200
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 26 21:52:37 2025 +0800
+
+    Merge pull request #40 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 61ee200930db6711e94d5e703301119dc869bf6b[m
+Merge: 72cb34c 2ee2336
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 26 21:50:18 2025 +0800
+
+    Merge pull request #39 from PrimeX-Ventures-Inc/feature/case-documents
+    
+    Feature/case documents
+
+[33mcommit 2ee2336aa909f3eae76f9fb2df2a3cfc2d789a54[m[33m ([m[1;31morigin/feature/case-documents[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 26 21:48:42 2025 +0800
+
+    fixed storing document templates data
+
+[33mcommit 20bd69cdafb7111be27dc0a3f98ee330de1be1fc[m
+Merge: 38bd690 bbcf8db
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 26 19:21:03 2025 +0800
+
+    Merge branch 'feature/case-documents' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into feature/case-documents
+
+[33mcommit 38bd690965237d5c02cbda13eca4b8fc5e50b903[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 20 12:44:12 2025 +0800
+
+    set up controller and repository
+
+[33mcommit 9380ce4868435fb7d77b2a9905fc224e3f30249a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 21:53:53 2025 +0800
+
+    set up case templates controller etc
+
+[33mcommit 2d5c7c5e4dc2948a2a4b39541d535c9d18d82750[m
+Merge: d25b436 72cb34c
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 21:58:54 2025 +0800
+
+    Merge pull request #38 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 72cb34c8bb1a5ee215efc56ced101cbacfa019a7[m
+Merge: b206d05 0d7313c
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 21:58:18 2025 +0800
+
+    Merge pull request #37 from PrimeX-Ventures-Inc/feature/barangay-events
+    
+    done calendar
+
+[33mcommit 0d7313cc57fc7004ce68b6f768c0ac7760fb690f[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 21:55:33 2025 +0800
+
+    done calendar
+
+[33mcommit d25b43605208e4386863041f90604c19bdc383b4[m
+Merge: a612055 b206d05
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 17:09:14 2025 +0800
+
+    Merge pull request #36 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit b206d05c8e2bf723edc7e2301c452ded2393cfa2[m
+Merge: 359b511 e2b0ffe
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 17:06:08 2025 +0800
+
+    Merge pull request #35 from PrimeX-Ventures-Inc/feature/resident-assistances
+    
+    Feature/resident assistances
+
+[33mcommit e2b0ffe0dad2233594efa334fde7839925f5b0f8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 16:58:30 2025 +0800
+
+    added approving of blotters
+
+[33mcommit 0bc0612bb24acdf4bc52e022aee96604e26ac1a7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 16:35:12 2025 +0800
+
+    done resident assistances please run migrations
+
+[33mcommit a61205597bf9f7014fb84426fb172c6741d12b25[m
+Merge: d25de94 359b511
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 14:16:07 2025 +0800
+
+    Merge pull request #34 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 359b511a87b7e70e6f848e66f80b698b9c814d1e[m
+Merge: d25de94 d339b85
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 14:14:29 2025 +0800
+
+    Merge pull request #33 from PrimeX-Ventures-Inc/enhancement/doc-requests
+    
+    added filtering for document requests
+
+[33mcommit d339b850c34806c519fd606d4562971b6539f17c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 25 14:09:14 2025 +0800
+
+    added filtering for document requests
+
+[33mcommit d25de9451d124e080a8af4c572c5ac209a2076f4[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 17:11:29 2025 +0800
+
+    fixed routing getting positions
+
+[33mcommit a7e40a7e3f5cb3b676f175bf44071102736cdec4[m
+Merge: 2bfca63 ca23bf4
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 16:47:57 2025 +0800
+
+    Merge pull request #32 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit ca23bf484b943ea13b1c8adaacb32dbdd20ac890[m
+Merge: 9ffaa9f e4a6b77
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 16:45:12 2025 +0800
+
+    Merge pull request #31 from PrimeX-Ventures-Inc/feature/roles-permissions
+    
+    done routes for documents generated, done roles and permissions featu…
+
+[33mcommit e4a6b774b7ba3c6422e2286ab35affd4e0ac036d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 16:43:10 2025 +0800
+
+    done routes for documents generated, done roles and permissions feature and fixed file drive permissions
+
+[33mcommit 2bfca63d1375d5214a4fe380c3197f361ef3fbc2[m
+Merge: 5e2db58 9ffaa9f
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 10:34:18 2025 +0800
+
+    Merge pull request #30 from PrimeX-Ventures-Inc/staging
+    
+    fixed response code if validation error
+
+[33mcommit 9ffaa9f3d225e9d882d97ce7b968146d2e1e0a56[m[33m ([m[1;31morigin/feature/roles-permissions[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 10:32:26 2025 +0800
+
+    fixed response code if validation error
+
+[33mcommit 5e2db58ff43fb138be62829af976dedcad9867cb[m
+Merge: 8ade996 0c128ce
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 10:11:39 2025 +0800
+
+    Merge pull request #29 from PrimeX-Ventures-Inc/staging
+    
+    fixed upload photo, and change pass
+
+[33mcommit 0c128ce9737412721d7062d1da28478249a12df4[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 10:10:42 2025 +0800
+
+    fixed upload photo, and change pass
+
+[33mcommit 8ade996762fed33b6ee59b4c5b3c402d6e7baf55[m
+Merge: fef1899 b65041f
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 08:50:53 2025 +0800
+
+    Merge pull request #28 from PrimeX-Ventures-Inc/staging
+    
+    fixed filter blotters and docs requests
+
+[33mcommit b65041f743ed628762a82495759cc3e3c7f98cbc[m[33m ([m[1;32mstaging[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 08:49:26 2025 +0800
+
+    fixed filter blotters and docs requests
+
+[33mcommit fef1899b5dbb787df61bfdac5335250727c253ae[m
+Merge: a319168 5dd51b2
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 08:23:38 2025 +0800
+
+    Merge pull request #27 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit 5dd51b2d4db67665c5b2f9cfe39687ec28e77b19[m
+Merge: ff3d129 06113e3
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 24 08:20:36 2025 +0800
+
+    Merge pull request #26 from PrimeX-Ventures-Inc/feature/barangay-org
+    
+    done barangay org requesting docs and reporting blotters
+
+[33mcommit 06113e39bd5b6abfb7bf18b1c70433f87da57469[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 23 21:11:50 2025 +0800
+
+    done barangay org requesting docs and reporting blotters
+
+[33mcommit a319168ff2fad8dde6810d5269a9f4895e5fe119[m
+Merge: c7182c8 ff3d129
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 23 02:45:58 2025 +0800
+
+    Merge pull request #25 from PrimeX-Ventures-Inc/staging
+    
+    Staging
+
+[33mcommit ff3d1298a8680f340ea0ba0c6b8ef6b8c9daa528[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 23 02:41:35 2025 +0800
+
+    fixed instancing function createBrgyProfile folders when none
+
+[33mcommit 42ac75451f8b20717b60b631913a5b52dbf5e1e7[m
+Merge: 837c13d e48b47d
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 22 02:39:12 2025 +0800
+
+    Merge pull request #24 from PrimeX-Ventures-Inc/enhancement/revise-cases-feature
+    
+    removed unnecessary cols
+
+[33mcommit e48b47d9d0bb697c04926477edb748b248e2c219[m[33m ([m[1;31morigin/enhancement/revise-cases-feature[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 22 02:37:05 2025 +0800
+
+    removed unnecessary cols
+
+[33mcommit 837c13d25468684dc1b2fbbbfe15bcedc67c47f5[m
+Merge: 680f5a8 2f4c9bc
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 22 02:32:36 2025 +0800
+
+    Merge pull request #23 from PrimeX-Ventures-Inc/enhancement/revise-cases-feature
+    
+    done cases and return resident cases
+
+[33mcommit 2f4c9bcec68b0d32da4faeb93d3bb9fdb32db946[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 22 02:22:42 2025 +0800
+
+    done cases and return resident cases
+
+[33mcommit 680f5a81b0062cb6e6f52c7d3f20b6f5283f8085[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 20 14:35:35 2025 +0800
+
+    adjusted font size tambo docs
+
+[33mcommit bbcf8db875ecd0a4a1afe508cd6105523fb3a2b1[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 20 12:44:12 2025 +0800
+
+    set up controller and repository
+
+[33mcommit 11a01d2ae292bd9e5d7ab93fd90457b0487868b0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 21:53:53 2025 +0800
+
+    set up case templates controller etc
+
+[33mcommit 7a3664e5bc27ef52beb8c1b897eb1db2c909abf8[m
+Merge: 237e548 cdccbae
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 20 02:18:34 2025 +0800
+
+    Merge pull request #22 from PrimeX-Ventures-Inc/revision/document-template
+    
+    done revising document template
+
+[33mcommit cdccbaee733b63609e12185caa9c380edb973976[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 20 02:15:57 2025 +0800
+
+    done revising document template
+
+[33mcommit 237e548dfaac66e7c0944c4f25d904907917663a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 20:02:32 2025 +0800
+
+    included latest transactions in buildings and establishments
+
+[33mcommit 6c43b056e849beb95959cb7b4d505c68204bad12[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 19:34:49 2025 +0800
+
+    added return of latest transaction
+
+[33mcommit 4ae47e4e88fc1b2e9bcc26e84453d96efecb1f6a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 19:29:19 2025 +0800
+
+    add counting outside records and cases of residents
+
+[33mcommit 1a357fa286e7a30ba91eba801f909218dc4e9358[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 19:00:19 2025 +0800
+
+    added new migrations for barangay profile credits, added lates transaction for residents
+
+[33mcommit 59b275540ed1f18e69d7396084b2aa5edaebc050[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 18:11:36 2025 +0800
+
+    revised residents table, added lat long in establishments, and buildings
+
+[33mcommit 454258be68be7e35482126b6af96cab6c09a9025[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 15:57:42 2025 +0800
+
+    fixed uploading attachments
+
+[33mcommit ac6f0082046a6c1bbebd63281e72175a7389e221[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 14:41:46 2025 +0800
+
+    fixed layout of template 1 and tambo id
+
+[33mcommit 5686f25536ea728dec33839a30f4f699d620478a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 13:08:49 2025 +0800
+
+    fixed generating pdfs
+
+[33mcommit 12a121c4e37c7da0fbe443e70211cae91ecb36dd[m
+Merge: aa048a5 79faa98
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 12:40:12 2025 +0800
+
+    Merge pull request #21 from PrimeX-Ventures-Inc/feature/generate-id
+    
+    fixed water mark of documents and identifications and also fixed uplo…
+
+[33mcommit 79faa980c26683757aad782ea6a510e27aa530ed[m[33m ([m[1;31morigin/feature/generate-id[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 12:38:19 2025 +0800
+
+    fixed water mark of documents and identifications and also fixed uploading to pdrive generated docs and ids
+
+[33mcommit aa048a53ed37f5c160814a5d04f430a7d4d6603f[m
+Merge: f430f40 16530cc
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 04:59:23 2025 +0800
+
+    Merge pull request #20 from PrimeX-Ventures-Inc/feature/generate-id
+    
+    done tambo id layout crud functionalities of id templates and downloa…
+
+[33mcommit 16530cc10ea73c2ecc7f9581db76c8a8729a2b5c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 19 04:56:36 2025 +0800
+
+    done tambo id layout crud functionalities of id templates and download function
+
+[33mcommit f430f406954b5619ad0b1fbda6b81508b2375e09[m
+Merge: 1fdc581 fc85725
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 18 12:43:21 2025 +0800
+
+    Merge pull request #19 from PrimeX-Ventures-Inc/feature/generate-id
+    
+    Feature/generate
+
+[33mcommit fc85725fe63954f9ef2ba538724cab911011f917[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 18 02:05:57 2025 +0800
+
+    try rendering with {{}} variable
+
+[33mcommit 0693ee1bdea8e7f29f1b2a2c5000f895ab9b3488[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 21:30:05 2025 +0800
+
+    set up barangay identifications template requests, contoller and routes
+
+[33mcommit 1fdc5819decc4c500bed2da02c0928ffbbd31357[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 23:23:59 2025 +0800
+
+    fixed names consitency in payload
+
+[33mcommit 7f0bcd37952afe3b3590632e2cf605ec79b621c3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 23:22:49 2025 +0800
+
+    fixed handling null values when storing or updating users
+
+[33mcommit 75db50f0c4b91712bd13d2569ee8bbce795f272e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 23:16:20 2025 +0800
+
+    fixed naming payload
+
+[33mcommit 28ffe981e5bcc9ddb606b32bed135ad7fb7922f6[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 22:37:20 2025 +0800
+
+    removed watermark for tambo
+
+[33mcommit 7cf479fdf9f5d2f1ee4973ed5e7bc054fc7e1e94[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 22:35:33 2025 +0800
+
+    fixed rendering resident details
+
+[33mcommit 6a46e2217ae718f601cd911fc0c1b5610a748474[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 22:28:15 2025 +0800
+
+    test rendering input variables
+
+[33mcommit 910a279ade137360caadac75c168acd5566fd5ec[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 22:22:15 2025 +0800
+
+    move function to helpers formatPlaceHolder
+
+[33mcommit 0301c61b29f895a8e4c74a79aeb4dd2a59a0c8bc[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 22:01:14 2025 +0800
+
+    fixed rendering variables in default template
+
+[33mcommit 6b39a95a10ebdc5acbbf6002e9a0dbafaac630bd[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 21:49:59 2025 +0800
+
+    testing function key corrector
+
+[33mcommit ddb612774125509b244f30b8a49410cb5da13833[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 21:39:56 2025 +0800
+
+    testing nga daw
+
+[33mcommit 5aacab65b44478377155fd147891f9884c4a7793[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 19:33:55 2025 +0800
+
+    fixed deleting relative
+
+[33mcommit 927978a69807b58c3be72b2a3c49d5ec60db60c8[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 19:21:20 2025 +0800
+
+    fix missing route barangay attachments
+
+[33mcommit 4b023003e7a1703a2bbe10463a3cc606fb895b13[m
+Merge: a94699e 64256ee
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 19:17:52 2025 +0800
+
+    Merge pull request #18 from PrimeX-Ventures-Inc/feature/constituents-attachments
+    
+    done attachments and relatives
+
+[33mcommit 64256eeb739caf869fd50acaaad8ea584542f623[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 17:51:02 2025 +0800
+
+    done attachments and relatives
+
+[33mcommit a94699eea5b906a7d1b7b5910e1695ad362a2a68[m
+Merge: 5944c28 1db5c5c
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 14:56:20 2025 +0800
+
+    Merge pull request #17 from PrimeX-Ventures-Inc/feature/generate-documents
+    
+    finished layout of barangay tambo docs
+
+[33mcommit 1db5c5c9861a13899d00d4bd281496f163bff3fe[m[33m ([m[1;31morigin/feature/generate-documents[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 14:46:56 2025 +0800
+
+    finished layout of barangay tambo docs
+
+[33mcommit 5944c28f2cb1366b719d425d217d5afd7deffd85[m
+Merge: 14afec0 90fb8b9
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 00:46:08 2025 +0800
+
+    Merge pull request #16 from PrimeX-Ventures-Inc/feature/generate-documents
+    
+    added generating and displaying docs of establishment and buildings
+
+[33mcommit 90fb8b912c96c2366f79dd3a0f0815c065287bc0[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 17 00:37:14 2025 +0800
+
+    added generating and displaying docs of establishment and buildings
+
+[33mcommit 14afec08560e06c3785302e7bcd9b7bd49926af9[m
+Merge: 5eb89c7 17b3439
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 06:28:24 2025 +0800
+
+    Merge pull request #15 from PrimeX-Ventures-Inc/feature/generate-documents
+    
+    added update template functionality
+
+[33mcommit 17b34393d99673b878fc8e707050fcfdb9f416b7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 06:27:04 2025 +0800
+
+    added update template functionality
+
+[33mcommit 5eb89c70cf9f70711e393d7dfad6c0b7179f8f80[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 05:29:26 2025 +0800
+
+    added routes to update barangay profile
+
+[33mcommit 75fbdadc9f8cc1adaf0bcc80f2b0e410db288432[m[33m ([m[1;31morigin/feature/barangay-org[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 03:54:38 2025 +0800
+
+    fixed blade sidebard default layout and store and update request of residents
+
+[33mcommit b0f137411c8d2bab0cffed6eae167e8d4e20260e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 03:41:03 2025 +0800
+
+    added url for verifying document
+
+[33mcommit 2c2d702117841083c53d71ec1fb45f89cba0e837[m
+Merge: 943299c 8251559
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 02:17:26 2025 +0800
+
+    Merge pull request #14 from PrimeX-Ventures-Inc/feature/generate-documents
+    
+    Feature/generate documents
+
+[33mcommit 8251559e0fadc38f238637a3c687271cee748453[m
+Merge: 0c910f6 6ccf1fa
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 02:14:45 2025 +0800
+
+    Merge branch 'feature/generate-documents' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into feature/generate-documents
+
+[33mcommit 0c910f6abd5278f863fd011591088cbe2baa4516[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 01:52:03 2025 +0800
+
+    done generating documents and adding delete function
+
+[33mcommit 137cf4bd19c427f972386235b364c60cf4329744[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 18:13:26 2025 +0800
+
+    change routes getting my-barangay preriquisuites
+
+[33mcommit 6ccf1faa2f8c383aa3878f4920c0db71ae2a7023[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 16 01:52:03 2025 +0800
+
+    done generating documents and adding delete function
+
+[33mcommit 943299ce1790dc3933b60fb56d15eb906756c225[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 22:57:36 2025 +0800
+
+    created new routes for authenticated account
+
+[33mcommit 96959c477e1ca58d707b55952b806fd1607233a7[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 18:25:19 2025 +0800
+
+    fixed company name correct spelling
+
+[33mcommit 8dc5af24dd0a385afc6625d54f8f26ca69afe454[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 18:18:28 2025 +0800
+
+    changed landing page texts
+
+[33mcommit 3bec5f702f4606d6f100fa35c3d6befbc973c73a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 18:13:26 2025 +0800
+
+    change routes getting my-barangay preriquisuites
+
+[33mcommit 0ed229b10cb072fb43ad27651db0218e1241e684[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 08:20:22 2025 +0800
+
+    brought back removed route case-officers
+
+[33mcommit 6e6d055749c219fb66d747b5c3af3875f706a4d7[m
+Merge: 192c9f5 934e5f0
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 08:07:55 2025 +0800
+
+    Merge pull request #12 from PrimeX-Ventures-Inc/feature/generate-documents
+    
+    done setting up creating and generating documents
+
+[33mcommit 934e5f06932162c2355a03fddba9fbb7904e7829[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 14 08:06:23 2025 +0800
+
+    done setting up creating and generating documents
+
+[33mcommit 192c9f533f3b75269cf6c837104325d78bbda861[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 15:54:14 2025 +0800
+
+    test returning url
+
+[33mcommit f602b9344171179f440ca81f9601e2396c99c48c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 15:44:24 2025 +0800
+
+    fixed returning proper path and fixed returning path with do asset in folders index
+
+[33mcommit bbdfca9a677beb495e2cc0b68207912299ff4282[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 15:27:13 2025 +0800
+
+    fixed uploading file in file controller and added do_endpoint to config app
+
+[33mcommit 34de3460914caa4999f87c67f5de5ca1252d439e[m
+Merge: c632043 138b6e8
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 04:56:32 2025 +0800
+
+    Merge pull request #11 from PrimeX-Ventures-Inc/feature/sms-integration
+    
+    Feature/sms integration
+
+[33mcommit 138b6e8b8b398daa56e69f7b1413b82b6508ef78[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 04:54:11 2025 +0800
+
+    finished p drive
+
+[33mcommit 7852aed069cbcb6dd27b915635f507e8a3f53f7a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sun Jul 13 03:02:16 2025 +0800
+
+    finished sending sms functionality
+
+[33mcommit 704c05288cf57a6a844ebc9d92dcec2c2e7aab0d[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 12 23:18:22 2025 +0800
+
+    done integrating to upload files and photos in drive PDrive
+
+[33mcommit c632043dce9a854ef89886951424471a253cc2ac[m
+Merge: 59e535d c717f24
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 12 20:20:19 2025 +0800
+
+    Merge pull request #10 from PrimeX-Ventures-Inc/feature/kapitan-new-feature
+    
+    Feature/kapitan new feature
+
+[33mcommit c717f24884c7b3240e8c3da4ce9ea9333ca5f698[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Sat Jul 12 19:04:41 2025 +0800
+
+    Adding relationship for barangay and sms transaction history
+
+[33mcommit af4bcabd150fb26baac363c27a163dd551c4dd5c[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Sat Jul 12 18:24:46 2025 +0800
+
+    Adding sms,sms credits calculation and  sms transaction
+
+[33mcommit 59e535d79f6b2bbbd876147ff85bd7decbd181b6[m
+Merge: e8eaf31 affa31a
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 12 03:07:56 2025 +0800
+
+    Merge pull request #8 from PrimeX-Ventures-Inc/feature/barangay-cases
+    
+    Feature/barangay cases
+
+[33mcommit affa31a2359348ca493c68a09dd26dc47179c30a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 12 03:05:16 2025 +0800
+
+    finished vawc feature
+
+[33mcommit d1ffdf0e04e11a1ddab3fc0e3de126ddc83474ff[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 12 01:32:35 2025 +0800
+
+    done with barangay blotters
+
+[33mcommit c6afd76e031ebf0d976cbf8ed5121dff7a6fca4b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 11 23:22:38 2025 +0800
+
+    done barangay case proceeding to blotters
+
+[33mcommit e8eaf31f379e97457659d090593890867d9df271[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 11 19:44:04 2025 +0800
+
+    removed show function in api resource
+
+[33mcommit 6b99285aced27eb19144acf5aec7ca44f7855f99[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 11 19:36:07 2025 +0800
+
+    fixed getting fenders and civil status in generate reports and fixed resident request handling null values
+
+[33mcommit 8cd8a4ac6dfeb2240db9777e8d8052287881cd29[m[33m ([m[1;31morigin/feature/barangay-cases[m[33m)[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 11 18:53:34 2025 +0800
+
+    added returning of authenticated user route, fixed request cases. and revised list resource
+
+[33mcommit 041f1761b7a4359ade0297e2b1c7e83ba9983bda[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 11 15:36:40 2025 +0800
+
+    removed migrations not allowed in sql
+
+[33mcommit 5b4416af888ab4ba03d6c072c01c9ccdc42a6345[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Thu Jul 10 23:53:03 2025 +0800
+
+    Adding SMS and Document Reports
+
+[33mcommit 252e7695e17a5280c5562711572595b2774ab491[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 10 20:44:42 2025 +0800
+
+    fixed rebased routes
+
+[33mcommit c9e628bb6f60a667563b89540aa8ed831d52fc7c[m
+Merge: d02eb8e 58dc838
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 10 20:36:31 2025 +0800
+
+    Merge branch 'staging' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into staging
+
+[33mcommit d02eb8e6603427c9a18d2f8300697305fa65723a[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 10 20:14:07 2025 +0800
+
+    done applying do assets file uploads to photos when creating data with photos added new migration and finished pets crud and mark voter func
+
+[33mcommit 58dc838bbe55ec3d3410f031da3aab9f4c2871a1[m
+Merge: 2577997 36b1439
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 10 20:15:37 2025 +0800
+
+    Merge pull request #6 from PrimeX-Ventures-Inc/enhancement/residents-new-features
+    
+    done applying do assets file uploads to photos when creating data wit…
+
+[33mcommit 36b143988fe8102641f3d2d7e27bc5c105da678b[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 10 20:14:07 2025 +0800
+
+    done applying do assets file uploads to photos when creating data with photos added new migration and finished pets crud and mark voter func
+
+[33mcommit e007d593775f4c2d2f7643c83b0b5a214f33ae69[m
+Merge: 22142a5 cd54b49
+Author: Adrian Ardais <primex-adrian>
+Date:   Thu Jul 10 13:03:24 2025 +0800
+
+    Merge branch 'feature/kapitan-new-feature' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into feature/kapitan-new-feature
+
+[33mcommit 22142a5fc43df0966402647bd70461ca78a8cc72[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Thu Jul 10 13:03:07 2025 +0800
+
+    Adding reports and fix pets controller
+
+[33mcommit 25779974635ab0f12a150a1e172df2941b87c394[m
+Merge: c7182c8 cd54b49
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 9 15:51:26 2025 +0800
+
+    Merge pull request #5 from PrimeX-Ventures-Inc/feature/kapitan-new-feature
+    
+    Adding Pet, Voters Update and photo saving
+
+[33mcommit cd54b494328da03b3d1b46b4a8e134b7c6b7d66c[m
+Merge: 8f9ce19 11a99ab
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 9 15:23:22 2025 +0800
+
+    Merge branch 'feature/kapitan-new-feature' of https://github.com/PrimeX-Ventures-Inc/kapitanph-api-v2 into feature/kapitan-new-feature
+
+[33mcommit 8f9ce19660cf9cf16ad658c2660ce58cec5443ca[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Mon Jul 7 00:01:53 2025 +0800
+
+    Adding Pet, Voters Update and photo saving
+
+[33mcommit c7182c8c03ace725ed9f9789b72c259dc0e7d612[m
+Merge: c62ef67 75684ca
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 9 02:03:56 2025 +0800
+
+    Merge pull request #4 from PrimeX-Ventures-Inc/feature/constituents-establishments
+    
+    finished crud functionality of establishments and buildings
+
+[33mcommit 75684caefe4e191add5317fd0e8c312f0c83fb31[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 9 02:02:51 2025 +0800
+
+    finished crud functionality of establishments and buildings
+
+[33mcommit c62ef67193309569e3478d95cb3bc0993c3d73f3[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Tue Jul 8 12:43:28 2025 +0800
+
+    created a different route to update header border
+
+[33mcommit 5dd533483a9bc971678b8f319dc0fd539ad09bac[m
+Merge: 3f58a4b 0e17665
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 7 21:55:13 2025 +0800
+
+    Merge pull request #3 from PrimeX-Ventures-Inc/feature/barangay-case-members
+    
+    done settings, except case and document templates
+
+[33mcommit 0e176654d77ba1548f66bf0a260a22ff2150d69c[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 7 21:54:25 2025 +0800
+
+    done settings, except case and document templates
+
+[33mcommit 3f58a4baf5d42ea3f91a3f8e4e7a13942f5abaff[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 7 14:01:23 2025 +0800
+
+    removed is_voter from migrations to avoid conflict and fix returning photo
+
+[33mcommit 8aa60a21861696339b7e003d512a8d8f7a334976[m
+Merge: 40d7c4d 5f18638
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 7 13:32:24 2025 +0800
+
+    Merge pull request #2 from PrimeX-Ventures-Inc/feature/barangay-settings-officials
+    
+    done barangay officials and changed upload file logic for each reposi…
+
+[33mcommit 5f186381f642e01b2b13227fe0437e66eb4cd2f6[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Mon Jul 7 13:29:56 2025 +0800
+
+    done barangay officials and changed upload file logic for each repositories
+
+[33mcommit 11a99ab2441926e10d7b0068a30765ffe0cf817a[m
+Author: Adrian Ardais <primex-adrian>
+Date:   Mon Jul 7 00:01:53 2025 +0800
+
+    Adding Pet, Voters Update and photo saving
+
+[33mcommit 40d7c4d18a49e8452948f56d3d7c375d1d908662[m
+Merge: eebc39f acd598c
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 5 15:46:55 2025 +0800
+
+    Merge pull request #1 from PrimeX-Ventures-Inc/feature/residents-page
+    
+    Feature/residents page
+
+[33mcommit acd598cbea025044af1e7b835bba4fd39f2f6fab[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Sat Jul 5 15:45:11 2025 +0800
+
+    revised filtering use camelcase for params and added edit route fixed updating data
+
+[33mcommit eb3fc091ac5f1d6bcf36779cc44348cde2883f7e[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Fri Jul 4 23:28:50 2025 +0800
+
+    added new migration revising residents_information table and done store function, and show residents data routes
+
+[33mcommit eebc39f461a745a80d3c771291b4f68d4e1fc990[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Thu Jul 3 17:22:49 2025 +0800
+
+    finished connecting to front end users crud and fixed user model
+
+[33mcommit 36e710c3a19abe717014f7baef94f04cf246e644[m
+Author: GAsuncion121701 <asuncion.graciano@primex.ventures>
+Date:   Wed Jul 2 18:37:47 2025 +0800
+
+    first commit
