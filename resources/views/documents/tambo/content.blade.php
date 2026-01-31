@@ -346,11 +346,28 @@
                     </td>
                 </tr>
 
+                @php
+                    $purposeValue = '';
+                    $remarksValue = '';
+                    if (isset($inputs) && count($inputs)) {
+                        foreach ($inputs as $input) {
+                            $inputKey = property_exists($input, 'key') ? $input->key : null;
+                            $inputLabel = property_exists($input, 'label') ? strtolower(trim($input->label)) : null;
+                            if (!$purposeValue && (in_array($inputKey, ['input_purpose', 'purpose'], true) || $inputLabel === 'purpose')) {
+                                $purposeValue = $input->value ?? '';
+                            }
+                            if (!$remarksValue && (in_array($inputKey, ['input_remarks', 'remarks'], true) || $inputLabel === 'remarks')) {
+                                $remarksValue = $input->value ?? '';
+                            }
+                        }
+                    }
+                @endphp
+
                 <!-- Row 5: REMARKS -->
                 <tr>
                     <td colspan="3" style="padding-bottom: 50px;">
                         <span style="font-weight: bold;">REMARKS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;"></span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($remarksValue) }}</span>
                     </td>
                 </tr>
             </table>
@@ -483,7 +500,7 @@
     <div class="ap-content-purpose" style="margin-top: 10%; padding: 0 40px;">
         <div style="font-size: 16px; font-family: 'Times New Roman', Times, serif; line-height: 1.6;">
             <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS CLEARANCE IS HEREBY ISSUED FOR PURPOSES OF:</p>
-            <div style="border-bottom: 2px solid #000; height: 25px;"></div>
+            <div style="border-bottom: 2px solid #000; height: 25px;">{{ strtoupper($purposeValue) }}</div>
             <div style="border-bottom: 2px solid #000; height: 25px;"></div>
             <div style="border-bottom: 2px solid #000; height: 25px;"></div>
             <div style="border-bottom: 2px solid #000; height: 25px;"></div>
@@ -536,7 +553,39 @@
                             </tr>
                             @endif
                 
-                            @if(property_exists($options, 'with_or_amount') && $options->with_or_amount)
+                            @php
+                                $orAmountValue = null;
+                                if (property_exists($content, 'or_amount')) {
+                                    $orAmountValue = $content->or_amount;
+                                } elseif (property_exists($content, 'orAmount')) {
+                                    $orAmountValue = $content->orAmount;
+                                } elseif (property_exists($content, 'or_amt')) {
+                                    $orAmountValue = $content->or_amt;
+                                } elseif (property_exists($content, 'amount_no')) {
+                                    $orAmountValue = $content->amount_no;
+                                } elseif (property_exists($content, 'amountNo')) {
+                                    $orAmountValue = $content->amountNo;
+                                }
+                                if ($orAmountValue === null || $orAmountValue === '') {
+                                    if (isset($inputs) && count($inputs)) {
+                                        foreach ($inputs as $input) {
+                                            $inputKey = property_exists($input, 'key') ? $input->key : null;
+                                            $inputLabel = property_exists($input, 'label') ? $input->label : null;
+                                            $normalizedLabel = $inputLabel ? strtolower(trim($inputLabel)) : null;
+                                            if (in_array($inputKey, ['or_amount', 'orAmount', 'or_amt'], true)
+                                                || in_array($normalizedLabel, ['or amount', 'or amount:', 'or amt', 'or amt.', 'o.r. amount', 'o.r amount'], true)) {
+                                                $orAmountValue = property_exists($input, 'value') ? $input->value : null;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            @endphp
+
+                            @if(
+                                (property_exists($options, 'with_or_amount') && $options->with_or_amount)
+                                || ($orAmountValue !== null && $orAmountValue !== '')
+                            )
                             <tr>
                                 <td width="45%" style="padding-bottom: 8px;">
                                     <small class="ap-label" style="font-size: 12px; font-weight: bold;">
@@ -545,9 +594,13 @@
                                 </td>
                                 <td width="55%" style="padding-bottom: 8px;">
                                     <div class="ap-text">
-                                        @if(property_exists($content, 'or_amount') && $content->or_amount)
+                                        @if($orAmountValue !== null && $orAmountValue !== '')
                                             <small style="font-size: 16px;">
-                                                P {{ number_format($content->or_amount, 2) }}
+                                                P {{
+                                                    is_numeric($orAmountValue)
+                                                        ? number_format($orAmountValue, 2)
+                                                        : $orAmountValue
+                                                }}
                                             </small>
                                         @endif
                                     </div>
@@ -631,7 +684,7 @@
                                 </tr>
                                 @endif
 
-                                @if(property_exists($options, 'with_ctc_place') && $options->with_ctc_place)
+                                @if((property_exists($options, 'with_ctc_place') && $options->with_ctc_place) || (property_exists($content, 'ctc_place') && $content->ctc_place))
                                 <tr>
                                     <td width="45%" style="padding-bottom: 8px;">
                                         <small class="ap-label" style="font-size: 12px; font-weight: bold;">

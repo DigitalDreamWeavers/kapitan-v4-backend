@@ -31,6 +31,16 @@ class BarangayDocumentController extends Controller
     {
         DB::beginTransaction();
         try {
+            $contentPayload = $request->input('content');
+            $optionsPayload = $request->input('options');
+            \Log::info(
+                'DOC payload content',
+                is_string($contentPayload) ? (json_decode($contentPayload, true) ?? []) : ($contentPayload ?? [])
+            );
+            \Log::info(
+                'DOC payload options',
+                is_string($optionsPayload) ? (json_decode($optionsPayload, true) ?? []) : ($optionsPayload ?? [])
+            );
             $request->validated();
 
             $response = $this->barangayDocumentRepository->store($request);

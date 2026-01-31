@@ -29,6 +29,44 @@ class BarangayDocumentRepository
     }
     public function store($request)
     {
+        // Normalize OR amount for PDF rendering (fallbacks for Tambo UI)
+        $content = $request['content'] ?? null;
+        $inputs = $request['inputs'] ?? null;
+        if (is_array($content)) {
+            if (
+                (!array_key_exists('or_amount', $content) || $content['or_amount'] === null || $content['or_amount'] === '')
+                && (array_key_exists('amount_no', $content) && $content['amount_no'] !== null && $content['amount_no'] !== '')
+            ) {
+                $content['or_amount'] = $content['amount_no'];
+            }
+
+            if (
+                (!array_key_exists('or_amount', $content) || $content['or_amount'] === null || $content['or_amount'] === '')
+                && is_array($inputs)
+            ) {
+                foreach ($inputs as $input) {
+                    if (!is_array($input)) {
+                        continue;
+                    }
+                    $inputKey = $input['key'] ?? null;
+                    $inputLabel = isset($input['label']) ? strtolower(trim($input['label'])) : null;
+                    if (
+                        in_array($inputKey, ['or_amount', 'orAmount', 'or_amt', 'amount_no', 'amountNo'], true)
+                        || in_array($inputLabel, ['or amount', 'or amount:', 'or amt', 'or amt.', 'o.r. amount', 'o.r amount', 'amount number'], true)
+                    ) {
+                        $content['or_amount'] = $input['value'] ?? null;
+                        break;
+                    }
+                }
+            }
+
+            if (is_object($request) && method_exists($request, 'merge')) {
+                $request->merge(['content' => $content]);
+            } else {
+                $request['content'] = $content;
+            }
+        }
+
         if ($request['constituent_type_id'] == 1) {
             return response()->json([
                 'message' => 'Invalid constituent type for Barangay Document.'
@@ -73,6 +111,7 @@ class BarangayDocumentRepository
             'right_signature' => $request['right_signature'],
             'created_by' => Auth::id()
         ]);
+        \Log::info('DOC saved content', is_array($newDocument->content ?? null) ? ($newDocument->content ?? []) : ['content' => $newDocument->content]);
 
         // if ($request->hasFile('left_signature')) {
         //     $this->uploadPDriveFile([
