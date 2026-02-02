@@ -44,13 +44,10 @@ class BarangayPositionsSeeder extends Seeder
             $this->command->info('No global positions to assign or already assigned.');
         }
 
-        // Step 2: Create copies for other tenants
+        // Step 2: Create copies for all tenants
         $barangayProfiles = BarangayProfile::all();
 
         foreach ($barangayProfiles as $barangay) {
-            if ((int) $barangay->id === 1)
-                continue; // Skip first tenant
-
             if ($barangay->positions()->exists()) {
                 $this->command->info("Barangay ID {$barangay->id} already has positions — skipping.");
                 continue;

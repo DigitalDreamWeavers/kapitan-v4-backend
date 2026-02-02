@@ -21,11 +21,12 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call([
-            // UserSeeder::class,
-            // BarangayPositionsSeeder::class,
+            UserSeeder::class,
+            BarangayPositionsSeeder::class,
             DocumentTypeSeeder::class,
             CaseTypeSeeder::class,
-            SystemSettingSeeder::class
+            SystemSettingSeeder::class,
+            BarangaySystemSettingsSeeder::class,
         ]);
     }
 }

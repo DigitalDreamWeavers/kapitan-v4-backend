@@ -14,12 +14,13 @@ class BarangaySystemSettingsSeeder extends Seeder
      */
     public function run(): void
     {
-        $barangayProfiles = BarangayProfile::withoutGlobalScope(TenantScope::class)
-            ->get();
+        $barangayProfiles = BarangayProfile::withoutGlobalScope(TenantScope::class)->get();
 
         foreach ($barangayProfiles as $profile) {
-            if (!$profile->systemSetting->sms_settings) {
-                $profile->systemSetting()->update([
+            // Ensure the system setting record exists for this profile
+            $settings = \App\Models\BarangaySystemSetting::updateOrCreate(
+                ['barangay_profile_id' => $profile->id],
+                [
                     'sms_settings' => json_encode([
                         'sms_status' => false,
                         'otp_status' => false,
@@ -31,18 +32,12 @@ class BarangaySystemSettingsSeeder extends Seeder
                         'credit_per_regular_sms' => 0.4,
                         'credit_threshold' => 0
                     ]),
-                ]);
-            }
-
-            if (!$profile->systemSetting->ai_settings) {
-                $profile->systemSetting()->update([
                     'ai_settings' => json_encode([
                         'activated' => true,
                         'costs' => 2,
                     ])
-                ]);
-            }
-
+                ]
+            );
         }
     }
 }
