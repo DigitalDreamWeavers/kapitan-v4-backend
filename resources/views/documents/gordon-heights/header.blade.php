@@ -14,7 +14,7 @@
                         <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
                         <p class="ap-header-city">{{strtoupper($barangay->city_name)}}</p>
                         <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->barangay_name)}}</p>
-                        <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAY</p>
+                        <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAYs</p>
                     </td>
                     <td width="20%">
                         <div class="ap-header-logo">
