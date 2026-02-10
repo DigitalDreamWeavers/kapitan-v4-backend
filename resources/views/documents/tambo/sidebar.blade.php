@@ -1,7 +1,7 @@
 <!---------- /resources/views/documents/tambo/sidebar.blade.php ---------->
 
 <div style="
-  /* background-image: url({{ asset('assets/images/tambo/sidebar.png') }});  */
+  /* background-image: url({{ url('assets/images/tambo/sidebar.png') }});  */
   /* background-repeat: no-repeat; background-size: cover; background-position: center;  */
   /* background-color: #cccccc; */
   padding: 20px;

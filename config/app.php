@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL'),
 
     /*
     |--------------------------------------------------------------------------
@@ -128,4 +128,9 @@ return [
     'do_enpoint' => env('DO_ENDPOINT'),
     'doc_verification_url' => env('DOC_VERIFICATION_URL'),
     'do_cdn' => env('DO_CDN', false),
+    
+    // Local storage configuration (for localhost development)
+    // 'local' = use Laravel's storage/app/public folder
+    // 'do_spaces' = use DigitalOcean Spaces CDN
+    'storage_type' => env('STORAGE_TYPE', 'do_spaces'),
 ];

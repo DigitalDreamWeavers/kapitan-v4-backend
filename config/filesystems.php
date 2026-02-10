@@ -61,19 +61,13 @@ return [
         ],
 
         'spaces' => [
-            'driver' => 's3',
-            'key' => env('DO_ACCESS_KEY_ID'),
-            'secret' => env('DO_SECRET_ACCESS_KEY'),
-            'region' => env('DO_DEFAULT_REGION'),
-            'bucket' => env('DO_BUCKET'),
-            'url' => env('DO_URL'),
-            'directory_env' => env('DO_DIRECTORY'),
-            'endpoint' => env('DO_ENDPOINT'),
-            'use_path_style_endpoint' => env('DO_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
-            'bucket_endpoint' => true,
+            'driver' => 'local',
+            'root' => storage_path('app/public'),
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
+            'throw' => false,
             'report' => false,
+            'directory_env' => '', // Empty for local storage
         ],
 
     ],
@@ -84,7 +78,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
+    | storage:link Artisan command is executed. The array keys should be
     | the locations of the links and the values should be their targets.
     |
     */

@@ -34,7 +34,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'case_level' => ['required', 'string', 'in:MEDIATION,CONCILIATION,CFA'],
+            'case_level' => ['nullable', 'string'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
             'barangay_case_id' => ['required', 'exists:barangay_cases,id'],

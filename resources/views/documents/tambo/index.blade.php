@@ -11,8 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Changa+One&family=Gravitas+One&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/tambo-doc.css') }}">
-	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
+    {{-- Inline CSS for wkhtmltopdf - most reliable method --}}
+    <style>
+        {!! file_get_contents(public_path('css/tambo-doc.css')) !!}
+    </style>
+    <style>
+        {!! file_get_contents(public_path('css/icons.css')) !!}
+    </style>
 </head>
 <style>
     .ap-content-body {
@@ -30,14 +35,14 @@
     }
 
     body {
-        background: url("{{ getDOAsset($document->profile->barangay_logo, "blank") }}") no-repeat;
+        background: url("{{ getDOAsset($document->profile->barangay_logo, 'blank') }}") no-repeat;
         background-size: 700px auto;
-        background-position: 80% center; /* less than 50% means move left */
+        background-position: 80% center;
     }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
-    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif; background-color: rgba(255, 255, 255, 0.8); /* white, 80% opaque */">
+    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif; background-color: rgba(255, 255, 255, 0.8);">
 
         @php
             $barangay = $document->profile;
@@ -46,24 +51,12 @@
 
             $barangayName = $barangay->barangay->name ?? '';
             $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
-            $view = $document->view
-                ? json_decode($document->view)
-                : null;
-            $content = $document->content
-                ? json_decode($document->content)
-                : null;
-            $options = $document->options
-                ? json_decode($document->options)
-                : null;
-            $inputs = $document->inputs
-                ? json_decode($document->inputs)
-                : [];
-            $tables = $document->tables
-                ? parseData($document->tables)
-                : [];
-            $approvals = $document->approvals
-                ? json_decode($document->approvals)
-                : null;
+            $view = $document->view ? json_decode($document->view) : null;
+            $content = $document->content ? json_decode($document->content) : null;
+            $options = $document->options ? json_decode($document->options) : null;
+            $inputs = $document->inputs ? json_decode($document->inputs) : [];
+            $tables = $document->tables ? parseData($document->tables) : [];
+            $approvals = $document->approvals ? json_decode($document->approvals) : null;
         @endphp
 
         @if($view->header)
@@ -84,7 +77,6 @@
             <tbody>
                 <tr>
                     <td width="28%">
-
                         @if($view->sidebar)
                             @include("documents.{$view->sidebar}", [
                                 'barangay' => $barangay,
@@ -112,11 +104,8 @@
                                 'initials' => $initials,
                             ])
                         @endif
-                        
                     </td>
-
                     <td width="72%">
-
                         @if($view->content)
                             @include("documents.{$view->content}", [
                                 'barangay' => $barangay,
@@ -160,4 +149,3 @@
     </div>
 </body>
 </html>
-

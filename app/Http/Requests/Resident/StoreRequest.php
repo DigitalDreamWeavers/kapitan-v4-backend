@@ -62,6 +62,7 @@ class StoreRequest extends FormRequest
             'signature' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'is_household' => ['required', 'boolean'],
             'resident_type' => ['required', 'string'],
+            'residence_type' => ['required', 'string', 'in:Village,Condominium'],
             'citizenship' => ['nullable', 'string', 'max:50'],
             'religion' => ['nullable', 'string', 'max:50'],
             'blood_type' => ['nullable', 'string', 'max:10'],

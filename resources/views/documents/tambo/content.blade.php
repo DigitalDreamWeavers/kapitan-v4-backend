@@ -5,7 +5,8 @@
         @if($barangay->barangay_logo)
             <img src="{{ getDOAsset($barangay->barangay_logo) }}">
         @else
-            <img src="{{ asset('assets/app_icon.png') }}">
+            @php $appIconPath = 'file:///' . str_replace('\\', '/', public_path('assets/app_icon.png')); @endphp
+            <img src="{{ $appIconPath }}">
         @endif
     </div> -->
 
@@ -22,6 +23,7 @@
     </p> --}}
 
     <div class="ap-content-body">
+        r
         @php
 
             $modifiedContentBody = str_replace(

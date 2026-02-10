@@ -16,6 +16,7 @@ return [
     | Binary:
     |    
     |    The file path of the wkhtmltopdf / wkhtmltoimage executable.
+    |    On Windows, paths containing spaces must be wrapped in quotes.
     |
     | Timeout:
     |    
@@ -35,23 +36,29 @@ return [
 
     'pdf' => [
         'enabled' => true,
-        'binary' => env('WKHTML_PDF_BINARY', '"C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf"'),
+        'binary' => '"' . env('WKHTML_PDF_BINARY', 'C:/Program Files/wkhtmltopdf/bin/wkhtmltopdf.exe') . '"',
         'timeout' => false,
         'options' => [
             'enable-local-file-access' => true,
+            'enable-external-links' => true,
+            'enable-internal-links' => true,
+            'load-error-handling' => 'ignore',
+            'load-media-error-handling' => 'ignore',
         ],
         'env' => [],
     ],
 
     'image' => [
         'enabled' => true,
-        'binary' => env('WKHTML_IMG_BINARY', '"C:\Program Files\wkhtmltopdf\bin\wkhtmltoimage"'),
+        'binary' => '"' . env('WKHTML_IMG_BINARY', 'C:/Program Files/wkhtmltopdf/bin/wkhtmltoimage.exe') . '"',
         'timeout' => false,
         'options' => [
             'enable-local-file-access' => true,
+            'enable-external-links' => true,
+            'load-error-handling' => 'ignore',
+            'load-media-error-handling' => 'ignore',
         ],
         'env' => [],
     ],
-
 
 ];

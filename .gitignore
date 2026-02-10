@@ -22,3 +22,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# AI Agent Team (private)
+/agents
+
+# Documentation (private)
+/docs
+
+# Utility scripts
+fix-*.php

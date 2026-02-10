@@ -54,7 +54,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'case_level' => ['required', 'string', 'in:MEDIATION,CONCILIATION,CFA'],
+            'case_level' => ['nullable', 'string'],
             'name' => ['required', 'string', 'max:255', 'unique_name'],
             'description' => ['nullable', 'string'],
 
@@ -68,7 +68,7 @@ class UpdateRequest extends FormRequest
             // options 
             'options' => ['required', 'array'],
             'options.show_case_full_header' => ['required', 'boolean'],
-            'options.show_punong_barangay' => ['required', 'boolead'],
+            'options.show_punong_barangay' => ['required', 'boolean'],
             'options.show_barangay_secretary' => ['required', 'boolean'],
             'options.show_lupon_chairman' => ['required', 'boolean'],
             'options.show_lupon_secretary' => ['required', 'boolean'],

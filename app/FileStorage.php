@@ -69,13 +69,14 @@ trait FileStorage
 
     public function saveFile($barangay, $path, $file, $isBase64 = false)
     {
-        $diskPath = config('filesystems.disks.spaces.directory_env');
+        $diskPath = config('filesystems.disks.spaces.directory_env', '');
         $disk = 'spaces';
         if (env('APP_ENV') === 'local') {
             $disk = 'public';
         }
 
-        $fullPath = "{$diskPath}/{$barangay}/{$path}";
+        // Build full path, handling empty diskPath
+        $fullPath = $diskPath ? "{$diskPath}/{$barangay}/{$path}" : "{$barangay}/{$path}";
         $contents = !$isBase64 ? fopen($file, 'r') : $file;
 
         $success = Storage::disk($disk)->put($fullPath, $contents, 'public');

@@ -10,7 +10,7 @@ if (!function_exists('randomString')) {
         $randomString = '';
         for ($i = 0; $i < $length; $i++) {
             $randomString .= $characters[rand(0, $charactersLength - 1)];
-        }
+        } 
         return $randomString;
     }
 }
@@ -258,6 +258,29 @@ if (!function_exists('diafaanMobileNumber')) {
 if (!function_exists('getDOAsset')) {
     function getDOAsset($path, $fallBack = 'image')
     {
+        // Check if using local storage (for localhost development)
+        $storageType = config('app.storage_type', 'do_spaces');
+        
+        if ($storageType === 'local') {
+            // For local storage, return URL pointing to Laravel backend storage
+            if (!$path) {
+                return $fallBack === 'image'
+                    ? asset('assets/default_photo.png')
+                    : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+            }
+            
+            // Build local storage URL pointing to Laravel backend storage
+            // The backend serves files from /storage which maps to storage/app/public
+            $backendUrl = rtrim((string) config('app.url'), '/');
+            
+            // Clean up the path
+            $normalizedPath = ltrim($path, '/');
+            
+            // Files are stored directly in the public disk root
+            // e.g., 36803/pdf/documents/2026/February/09/filename.pdf
+            return $backendUrl . '/storage/' . $normalizedPath;
+        }
+        
         $modifiedPath = $path;
 
         if (strpos($modifiedPath, 'local/') === 0 || strpos($modifiedPath, 'staging/') === 0) {
@@ -267,6 +290,19 @@ if (!function_exists('getDOAsset')) {
         }
 
         if ($modifiedPath) {
+            $spacesConfig = config('filesystems.disks.spaces');
+
+            if (
+                empty($spacesConfig['key']) ||
+                empty($spacesConfig['secret']) ||
+                empty($spacesConfig['region']) ||
+                empty($spacesConfig['bucket'])
+            ) {
+                return $fallBack === 'image'
+                    ? asset('assets/default_photo.png')
+                    : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+            }
+
             $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
 
             if ($disk->exists($modifiedPath)) {
