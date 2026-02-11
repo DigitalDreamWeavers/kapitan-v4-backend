@@ -117,6 +117,14 @@ class BarangayCaseDocumentRepository
         $templateType = 'default';
         if (strpos($signals, 'NATURE OF CASES') !== false || strpos($signals, 'ACTIONS TAKEN') !== false) {
             $templateType = 'nature_of_cases';
+        } elseif (strpos($signals, 'BLOTTER') !== false) {
+            $templateType = 'blotter_sheet';
+        } elseif (strpos($signals, 'LUPON ATTENDANCE') !== false) {
+            $templateType = 'lupon_attendance';
+        } elseif (strpos($signals, 'MONTHLY TRANSMITTAL') !== false || strpos($signals, 'TRANSMITTAL REPORT') !== false) {
+            $templateType = 'monthly_transmittal_reports';
+        } elseif (strpos($signals, 'NOTICE OF HEARING') !== false && strpos($signals, 'MEDIATION') !== false) {
+            $templateType = 'notice_hearing_mediation';
         } elseif (
             strpos($signals, 'CONCILIATION') !== false ||
             strpos($signals, 'CONCILLIATION') !== false ||
@@ -145,8 +153,20 @@ class BarangayCaseDocumentRepository
                 case 'nature_of_cases':
                     $forcedTemplateView = 'cases.default.tambo_nature_of_cases';
                     break;
+                case 'blotter_sheet':
+                    $forcedTemplateView = 'cases.default.tambo_blotter_sheet';
+                    break;
+                case 'lupon_attendance':
+                    $forcedTemplateView = 'cases.default.tambo_lupon_attendance';
+                    break;
+                case 'monthly_transmittal_reports':
+                    $forcedTemplateView = 'cases.default.tambo_monthly_transmittal_reports';
+                    break;
                 case 'conciliation':
                     $forcedTemplateView = 'cases.default.tambo_conciliation_attendance';
+                    break;
+                case 'notice_hearing_mediation':
+                    $forcedTemplateView = 'cases.default.tambo_notice_of_hearing_mediation';
                     break;
                 case 'mediation':
                     $forcedTemplateView = 'cases.default.tambo_mediation_proceeding';
@@ -232,4 +252,18 @@ class BarangayCaseDocumentRepository
         // Implementation for file upload
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
