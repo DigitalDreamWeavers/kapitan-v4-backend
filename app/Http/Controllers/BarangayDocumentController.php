@@ -57,6 +57,20 @@ class BarangayDocumentController extends Controller
         }
     }
 
+    public function nextCode(Request $request)
+    {
+        $request->validate([
+            'template_id' => ['required', 'integer', 'exists:barangay_templates,id'],
+        ]);
+
+        $template = BarangayTemplate::findOrFail($request->template_id);
+        $code = $this->barangayDocumentRepository->generateCode($template);
+
+        return response()->json([
+            'code' => $code,
+        ]);
+    }
+
     public function download($tenant, $id)
     {
         return $this->barangayDocumentRepository->download($id);

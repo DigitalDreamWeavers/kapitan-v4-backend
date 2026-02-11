@@ -1,36 +1,28 @@
-<div class="ap-header">
-    <div
-        style="background-image: url({{ asset('assets/images/gordon-heights/header-background.jpg') }}); background-repeat: no-repeat; background-size: cover; background-position: center;">
-        <table class="ap-header-table">
-            <tbody>
-                <tr>
-                    <td width="20%">
-                        <div class="ap-header-logo">
-                            <img src="{{ getDOAsset($barangay->barangay_logo) }}" height="150" width="150">
-                        </div>
+<div class="ap-header" style="text-align: center; padding-bottom: 1rem;">
+    <!-- Logos Row (No Gaps Between) -->
+    <div style="display: inline-flex; justify-content: center; align-items: center; gap: 10px;">
+        <img src="{{ asset('assets/images/tambo/brgy_logo.jpg') }}" alt="Barangay Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
 
-                    </td>
-                    <td class="ap-header-table-text" width="60%">
-                        <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                        <p class="ap-header-city">{{strtoupper($barangay->city_name)}}</p>
-                        <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->barangay_name)}}</p>
-                        <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAYs</p>
-                    </td>
-                    <td width="20%">
-                        <div class="ap-header-logo">
-                            <img src="{{ getDOAsset($barangay->city_logo) }}" height="150" width="150">
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <img src="{{ asset('assets/images/tambo/bagong_pilipinas.jpg') }}" alt="Center Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
+
+        <img src="{{ asset('assets/images/tambo/city_logo.jpg') }}" alt="City Logo"
+            style="width: 125px; height: 125px; object-fit: contain;" />
     </div>
 
-    <div class="ap-header-border">
-        @if($template->header_border)
-            <img src="{{ env('CDN_URL') . '/storage/' . $template->header_border }}">
-        @else
-            <img src="{{ asset('assets/images/default-border.png') }}">
-        @endif
+    <!-- Header Text -->
+    <div style="margin-top: 0.5rem;">
+        <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
+        <p class="ap-header-city">{{strtoupper($barangay->city_name)}}</p>
+        <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->barangay_name)}}</p>
+        <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAY</p>
+    </div>
+
+    <!-- Border Divider -->
+    <div class="ap-header-border" style="margin-top: 1rem;">
+        <img src="{{ asset('assets/images/default-border.png') }}" alt="Default Border" style="width: 100%; height: 60px;" />
     </div>
 </div>
+
+                        

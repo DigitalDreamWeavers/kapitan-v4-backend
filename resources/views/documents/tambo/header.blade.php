@@ -20,11 +20,11 @@
     </div>
 
     <!-- Header Text -->
-    <div style="margin-top: 0.5rem;">
+    <div style="margin-top: 0.5rem; font-family: 'Noto Serif', serif, cursive;">
         <p style="font-size: 13px; margin: 0; font-weight: bold;">REPUBLIC OF THE PHILIPPINES</p>
         <p style="font-size: 25px; margin: 0; font-weight: bold;">CITY OF PARAA`AQUE</p>
         <p style="font-size: 13px; margin: 0; font-weight: 600;">METRO MANILA</p>
-        <p style="font-size: 25px; margin: 0; font-weight: bold;">Office of Tambo Barangay Council</p>
+        <p style="font-size: 25px; margin: 0; font-weight: bold;">OFFICE OF TAMBO BARANGAY COUNCIL</p>
     </div>
 
     <!-- Border Divider -->
