@@ -1,5 +1,5 @@
 <div class="ap-sidebar-officials"
-    style="background: <?php echo property_exists($view, 'sidebar_background_color') ? $view->sidebar_background_color : ''?>">
+    style="background: <?php echo hasArrayKey($view, 'sidebar_background_color') ? (is_array($view) ? $view['sidebar_background_color'] : data_get($view, 'sidebar_background_color')) : ''?>">
     <p class="ap-sidebar-title">
         BARANGAY OFFICIALS
     </p>
@@ -61,7 +61,7 @@
 <div class="ap-sidebar-document">
     <div class="ap-mtop-15">
         <table class="ap-document-table" width="100%">
-            @if(property_exists($options, 'with_issuance_date') && $options->with_issuance_date)
+            @if(hasArrayKey($options, 'with_issuance_date') && (is_array($options) ? $options['with_issuance_date'] : data_get($options, 'with_issuance_date')))
                 <tr>
                     <td width="40%">
                         <small class="ap-label">
@@ -70,9 +70,9 @@
                     </td>
                     <td width="60%">
                         <div class="ap-text">
-                            @if(property_exists($content, 'issuance_date') && $content->issuance_date)
+                            @if(hasArrayKey($content, 'issuance_date') && (is_array($content) ? $content['issuance_date'] : data_get($content, 'issuance_date')))
                                 <small>
-                                    {{strtoupper((new \Carbon\Carbon($content->issuance_date))->format('F d, Y'))}}
+                                    {{strtoupper((new \Carbon\Carbon(is_array($content) ? $content['issuance_date'] : data_get($content, 'issuance_date')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>
@@ -80,7 +80,7 @@
                 </tr>
             @endif
 
-            @if(property_exists($options, 'with_expiration_date') && $options->with_expiration_date)
+            @if(hasArrayKey($options, 'with_expiration_date') && (is_array($options) ? $options['with_expiration_date'] : data_get($options, 'with_expiration_date')))
                 <tr>
                     <td width="40%">
                         <small class="ap-label">
@@ -89,9 +89,9 @@
                     </td>
                     <td width="60%">
                         <div class="ap-text">
-                            @if(property_exists($content, 'expiration_date') && $content->expiration_date)
+                            @if(hasArrayKey($content, 'expiration_date') && (is_array($content) ? $content['expiration_date'] : data_get($content, 'expiration_date')))
                                 <small>
-                                    {{strtoupper((new \Carbon\Carbon($content->expiration_date))->format('F d, Y'))}}
+                                    {{strtoupper((new \Carbon\Carbon(is_array($content) ? $content['expiration_date'] : data_get($content, 'expiration_date')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>
@@ -102,7 +102,7 @@
 
     </div>
 
-    @if(property_exists($options, 'with_qr_code') && $options->with_qr_code)
+    @if(hasArrayKey($options, 'with_qr_code') && (is_array($options) ? $options['with_qr_code'] : data_get($options, 'with_qr_code')))
         <div class="ap-seal">
             <small>
                 SCAN TO VERIFY

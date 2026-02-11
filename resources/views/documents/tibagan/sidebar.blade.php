@@ -70,7 +70,7 @@
 <div class="ap-sidebar-document">
     <div class="ap-mtop-15">
         <table class="ap-document-table" width="100%">
-            @if(property_exists($options, 'with_issuance_date') && $options->with_issuance_date)
+            @if(data_get($options, 'with_issuance_date'))
             <tr>
                 <td width="40%">
                     <small class="ap-label">
@@ -79,9 +79,9 @@
                 </td>
                 <td width="60%">
                     <div class="ap-text">
-                        @if(property_exists($content, 'issuance_date') && $content->issuance_date)
+                        @if(data_get($content, 'issuance_date'))
                             <small>
-                                {{strtoupper( (new \Carbon\Carbon($content->issuance_date))->format('F d, Y') )}}
+                                {{strtoupper( (new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>
@@ -89,7 +89,7 @@
             </tr>
             @endif
 
-            @if(property_exists($options, 'with_expiration_date') && $options->with_expiration_date)
+            @if(data_get($options, 'with_expiration_date'))
             <tr>
                 <td width="40%">
                     <small class="ap-label">
@@ -98,9 +98,9 @@
                 </td>
                 <td width="60%">
                     <div class="ap-text">
-                        @if(property_exists($content, 'expiration_date') && $content->expiration_date)
+                        @if(data_get($content, 'expiration_date'))
                             <small>
-                                {{strtoupper( (new \Carbon\Carbon($content->expiration_date))->format('F d, Y') )}}
+                                {{strtoupper( (new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>
@@ -111,7 +111,7 @@
     
     </div>
 
-    @if(property_exists($options, 'with_qr_code') && $options->with_qr_code)
+    @if(data_get($options, 'with_qr_code'))
     <div class="ap-seal">
         <small>
             SCAN TO VERIFY

@@ -29,27 +29,27 @@
             $barangayName = $barangay->barangay->name ?? '';
             $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
             $view = $document->view
-                ? json_decode($document->view)
+                ? parseData($document->view)
                 : null;
             $content = $document->content
-                ? json_decode($document->content)
+                ? parseData($document->content)
                 : null;
             $options = $document->options
-                ? json_decode($document->options)
+                ? parseData($document->options)
                 : null;
             $inputs = $document->inputs
-                ? json_decode($document->inputs)
+                ? parseData($document->inputs)
                 : [];
             $tables = $document->tables
                 ? parseData($document->tables)
                 : [];
             $approvals = $document->approvals
-                ? json_decode($document->approvals)
+                ? parseData($document->approvals)
                 : null;
         @endphp
 
-        @if($view->header)
-            @include("documents.{$view->header}", [
+        @if(data_get($view, 'header'))
+            @include("documents." . data_get($view, 'header'), [
                 'barangay' => $barangay,
                 'template' => $template,
                 'initials' => $initials,
@@ -67,8 +67,8 @@
                 <tr>
                     <td width="25%">
 
-                        @if($view->sidebar)
-                            @include("documents.{$view->sidebar}", [
+                        @if(data_get($view, 'sidebar'))
+                            @include("documents." . data_get($view, 'sidebar'), [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -99,8 +99,8 @@
 
                     <td width="75%">
 
-                        @if($view->content)
-                            @include("documents.{$view->content}", [
+                        @if(data_get($view, 'content'))
+                            @include("documents." . data_get($view, 'content'), [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -129,8 +129,8 @@
             </tbody>
         </table>
 
-        @if($view->footer)
-            @include("documents.{$view->footer}", [
+        @if(data_get($view, 'footer'))
+            @include("documents." . data_get($view, 'footer'), [
                 'barangay' => $barangay,
             ])
         @else

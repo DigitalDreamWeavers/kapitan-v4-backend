@@ -7,14 +7,14 @@
     </div>
 
     {{-- <p class="ap-content-title">
-        @if(property_exists($content, 'title') && $content->title)
-            {{strtoupper($content->title)}}
+        @if(data_get($content, 'title'))
+            {{strtoupper(data_get($content, 'title'))}}
         @endif
     </p>
 
     <p class="ap-content-salutation">
-        @if(property_exists($content, 'salutation') && $content->salutation)
-            {{$content->salutation}}
+        @if(data_get($content, 'salutation'))
+            {{data_get($content, 'salutation')}}
         @endif
     </p> --}}
 
@@ -23,13 +23,13 @@
 
             $modifiedContentBody = str_replace(
                 '{{content_title}}',
-                $content->title,
-                $content->body
+                data_get($content, 'title'),
+                data_get($content, 'body')
             );
 
             $modifiedContentBody = str_replace(
                 '{{content_salutation}}',
-                $content->salutation,
+                data_get($content, 'salutation'),
                 $modifiedContentBody
             );
 
@@ -247,7 +247,7 @@
         <table width="100%">
             <tr>
                 <td width="50%">
-                    @if(property_exists($options, 'with_applicant_photo') && $options->with_applicant_photo)
+                    @if(data_get($options, 'with_applicant_photo'))
 
                     <div class="ap-content-photo">
                         @if($document->constituent_type_id == 2)
@@ -271,7 +271,7 @@
                 <td width="50%" style="vertical-align: middle;">
                     
                     <table width="100%">
-                        @if(property_exists($options, 'with_barangay_id') && $options->with_barangay_id)
+                        @if(data_get($options, 'with_barangay_id'))
                         <tr>
                             <td width="40%">
                                 <small class="ap-label">
@@ -284,16 +284,16 @@
                                 </small>
                             </td>
                             <td width="55%">
-                                @if(property_exists($content, 'barangay_id') && $content->barangay_id)
+                                @if(data_get($content, 'barangay_id'))
                                     <small class="ap-text">
-                                        {{$content->barangay_id}}
+                                        {{data_get($content, 'barangay_id')}}
                                     </small>
                                 @endif
                             </td>
                         </tr>
                         @endif
 
-                        @if(property_exists($options, 'with_control_no') && $options->with_control_no)
+                        @if(data_get($options, 'with_control_no'))
                         <tr>
                             <td width="40%">
                                 <small class="ap-label">
@@ -313,7 +313,7 @@
                         </tr>
                         @endif
             
-                        @if(property_exists($options, 'with_or_no') && $options->with_or_no)
+                        @if(data_get($options, 'with_or_no'))
                         <tr>
                             <td width="35%">
                                 <small class="ap-label">
@@ -326,16 +326,16 @@
                                 </small>
                             </td>
                             <td width="60%">
-                                @if(property_exists($content, 'or_no') && $content->or_no)
+                                @if(data_get($content, 'or_no'))
                                     <small class="ap-text">
-                                        {{$content->or_no}}
+                                        {{data_get($content, 'or_no')}}
                                     </small>
                                 @endif
                             </td>
                         </tr>
                         @endif
 
-                        @if(property_exists($options, 'with_ctc_no') && $options->with_ctc_no)
+                        @if(data_get($options, 'with_ctc_no'))
                         <tr>
                             <td width="35%">
                                 <small class="ap-label">
@@ -348,16 +348,16 @@
                                 </small>
                             </td>
                             <td width="60%">
-                                @if(property_exists($content, 'ctc_no') && $content->ctc_no)
+                                @if(data_get($content, 'ctc_no'))
                                     <small class="ap-text">
-                                        {{$content->ctc_no}}
+                                        {{data_get($content, 'ctc_no')}}
                                     </small>
                                 @endif
                             </td>
                         </tr>
                         @endif
 
-                        @if(property_exists($options, 'with_ctc_date') && $options->with_ctc_date)
+                        @if(data_get($options, 'with_ctc_date'))
                         <tr>
                             <td width="35%">
                                 <small class="ap-label">
@@ -370,9 +370,9 @@
                                 </small>
                             </td>
                             <td width="60%">
-                                @if(property_exists($content, 'ctc_date') && $content->ctc_date)
+                                @if(data_get($content, 'ctc_date'))
                                     <small class="ap-text">
-                                        {{$content->ctc_date}}
+                                        {{data_get($content, 'ctc_date')}}
                                     </small>
                                 @endif
                             </td>
@@ -388,7 +388,7 @@
         <table width="100%">
             <tr>
                 <td width="50%">
-                    @if(property_exists($options, 'with_applicant_signature') && $options->with_applicant_signature)
+                    @if(data_get($options, 'with_applicant_signature'))
     
                     <div class="ap-content-applicant-signature">
                         
@@ -408,30 +408,30 @@
         <table width="100%">
             <tr>
                 <td width="50%">
-                    @if(property_exists($options, 'with_left_approval') && $options->with_left_approval)
+                    @if(data_get($options, 'with_left_approval'))
                     <div>
                         <small>
-                            {{$approvals->left_approval->label}}
+                            {{data_get($approvals, 'left_approval.label')}}
                         </small>
                         
-                        @if(property_exists($options, 'with_left_approval_signature') && $options->with_left_approval_signature && $document->left_signature)
+                        @if(data_get($options, 'with_left_approval_signature') && $document->left_signature)
                         <div class="ap-content-approval-with-signature">
                             <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature}}">
                             
                             <p>
-                                {{$approvals->left_approval->name}}
+                                {{data_get($approvals, 'left_approval.name')}}
                             </p>
                             <small>
-                                {{$approvals->left_approval->position}}
+                                {{data_get($approvals, 'left_approval.position')}}
                             </small>
                         </div>
                         @else
                         <div class="ap-content-approval-without-signature">
                             <p>
-                                {{$approvals->left_approval->name}}
+                                {{data_get($approvals, 'left_approval.name')}}
                             </p>
                             <small>
-                                {{$approvals->left_approval->position}}
+                                {{data_get($approvals, 'left_approval.position')}}
                             </small>
                         </div>
                         @endif
@@ -439,30 +439,30 @@
                     </div>
                     @endif
 
-                    @if(property_exists($options, 'with_left_approval_substitute') && $options->with_left_approval_substitute)
+                    @if(data_get($options, 'with_left_approval_substitute'))
                     <div class="ap-mtop-10">
                         <small>
-                            {{$approvals->left_approval_substitute->label}}
+                            {{data_get($approvals, 'left_approval_substitute.label')}}
                         </small>
                         
-                        @if(property_exists($options, 'with_left_approval_substitute_signature') && $options->with_left_approval_substitute_signature && $document->left_signature_substitute)
+                        @if(data_get($options, 'with_left_approval_substitute_signature') && $document->left_signature_substitute)
                         <div class="ap-content-approval-with-signature">
                             <img src="{{ env('CDN_URL', '') . '/storage/' . $document->left_signature_substitute}}">
                             
                             <p>
-                                {{$approvals->left_approval_substitute->name}}
+                                {{data_get($approvals, 'left_approval_substitute.name')}}
                             </p>
                             <small>
-                                {{$approvals->left_approval_substitute->position}}
+                                {{data_get($approvals, 'left_approval_substitute.position')}}
                             </small>
                         </div>
                         @else
                         <div class="ap-content-approval-without-signature">
                             <p>
-                                {{$approvals->left_approval_substitute->name}}
+                                {{data_get($approvals, 'left_approval_substitute.name')}}
                             </p>
                             <small>
-                                {{$approvals->left_approval_substitute->position}}
+                                {{data_get($approvals, 'left_approval_substitute.position')}}
                             </small>
                         </div>
                         @endif
@@ -471,29 +471,29 @@
                     @endif
                 </td>
                 <td width="50%">
-                    @if(property_exists($options, 'with_right_approval') && $options->with_right_approval)
+                    @if(data_get($options, 'with_right_approval'))
                     <div>
                         <small>
-                            {{$approvals->right_approval->label}}
+                            {{data_get($approvals, 'right_approval.label')}}
                         </small>
     
-                        @if(property_exists($options, 'with_right_approval_signature') && $options->with_right_approval_signature && $document->right_signature)
+                        @if(data_get($options, 'with_right_approval_signature') && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
                             <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature }}">
                             <p>
-                                {{$approvals->right_approval->name}}
+                                {{data_get($approvals, 'right_approval.name')}}
                             </p>
                             <small>
-                                {{$approvals->right_approval->position}}
+                                {{data_get($approvals, 'right_approval.position')}}
                             </small>
                         </div>
                         @else
                         <div class="ap-content-approval-without-signature">
                             <p>
-                                {{$approvals->right_approval->name}}
+                                {{data_get($approvals, 'right_approval.name')}}
                             </p>
                             <small>
-                                {{$approvals->right_approval->position}}
+                                {{data_get($approvals, 'right_approval.position')}}
                             </small>
                         </div>
                         @endif
@@ -501,29 +501,29 @@
                     </div>
                     @endif
 
-                    @if(property_exists($options, 'with_right_approval_substitute') && $options->with_right_approval_substitute)
+                    @if(data_get($options, 'with_right_approval_substitute'))
                     <div class="ap-mtop-10">
                         <small>
-                            {{$approvals->right_approval_substitute->label}}
+                            {{data_get($approvals, 'right_approval_substitute.label')}}
                         </small>
     
-                        @if(property_exists($options, 'with_right_approval_substitute_signature') && $options->with_right_approval_substitute_signature && $document->right_signature)
+                        @if(data_get($options, 'with_right_approval_substitute_signature') && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
                             <img src="{{ env('CDN_URL', '') . '/storage/' . $document->right_signature_substitute }}">
                             <p>
-                                {{$approvals->right_approval_substitute->name}}
+                                {{data_get($approvals, 'right_approval_substitute.name')}}
                             </p>
                             <small>
-                                {{$approvals->right_approval_substitute->position}}
+                                {{data_get($approvals, 'right_approval_substitute.position')}}
                             </small>
                         </div>
                         @else
                         <div class="ap-content-approval-without-signature">
                             <p>
-                                {{$approvals->right_approval_substitute->name}}
+                                {{data_get($approvals, 'right_approval_substitute.name')}}
                             </p>
                             <small>
-                                {{$approvals->right_approval_substitute->position}}
+                                {{data_get($approvals, 'right_approval_substitute.position')}}
                             </small>
                         </div>
                         @endif

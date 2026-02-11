@@ -42,8 +42,8 @@
                 : null;
         @endphp
 
-        @if($view->header)
-            @include("documents.{$view->header}", [
+        @if(data_get($view, 'header'))
+            @include("documents.{data_get($view, 'header')}", [
                 'barangay' => $barangay,
                 'template' => $template,
             ])
@@ -59,8 +59,8 @@
                 <tr>
                     <td width="22%">
 
-                        @if($view->sidebar)
-                            @include("documents.{$view->sidebar}", [
+                        @if(data_get($view, 'sidebar'))
+                            @include("documents.{data_get($view, 'sidebar')}", [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -87,8 +87,8 @@
 
                     <td width="78%">
 
-                        @if($view->content)
-                            @include("documents.{$view->content}", [
+                        @if(data_get($view, 'content'))
+                            @include("documents.{data_get($view, 'content')}", [
                                 'barangay' => $barangay,
                                 'constituent' => $constituent,
                                 'document' => $document,
@@ -117,8 +117,8 @@
             </tbody>
         </table>
 
-        @if($view->footer)
-            @include("documents.{$view->footer}", [
+        @if(data_get($view, 'footer'))
+            @include("documents.{data_get($view, 'footer')}", [
                 'barangay' => $barangay,
             ])
         @else

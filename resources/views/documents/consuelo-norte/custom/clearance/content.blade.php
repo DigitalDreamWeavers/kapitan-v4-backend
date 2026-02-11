@@ -86,7 +86,7 @@
         <table width="100%">
             <tr>
                 <td width="50%">
-                    @if(property_exists($options, 'with_applicant_photo') && $options->with_applicant_photo)
+                    @if(data_get($options, 'with_applicant_photo'))
 
                         <div class="ap-clearance-content-photo">
                             @if($document->constituent_type_id == 2)
@@ -197,7 +197,7 @@
                     @if(hasArrayKey($options, 'with_left_approval') && $options['with_left_approval'])
                         <div>
                             {{-- <small>
-                                {{$approvals->left_approval->label}}
+                                {{data_get($approvals, 'left_approval.label')}}
                             </small> --}}
 
                             @if(hasArrayKey($options, 'with_left_approval_signature') && $options['with_left_approval_signature'] && $document->left_signature)
@@ -228,7 +228,7 @@
                     @if(hasArrayKey($options, 'with_left_approval_substitute') && $options['with_left_approval_substitute'])
                         <div class="ap-clearance-mtop-10">
                             {{-- <small>
-                                {{$approvals->left_approval_substitute->label}}
+                                {{data_get($approvals, 'left_approval_substitute.label')}}
                             </small> --}}
 
                             @if(hasArrayKey($options, 'with_left_approval_substitute_signature') && $options['with_left_approval_substitute_signature'] && $document->left_signature_substitute)
@@ -260,7 +260,7 @@
                     @if(hasArrayKey($options, 'with_right_approval') && $options['with_right_approval'])
                         <div>
                             {{-- <small>
-                                {{$approvals->right_approval->label}}
+                                {{data_get($approvals, 'right_approval.label')}}
                             </small> --}}
 
                             @if(hasArrayKey($options, 'with_right_approval_signature') && $options['with_right_approval_signature'] && $document->right_signature)
@@ -303,7 +303,7 @@
                     @if(hasArrayKey($options, 'with_right_approval_substitute') && $options['with_right_approval_substitute'])
                         <div class="ap-clearance-mtop-10">
                             {{-- <small>
-                                {{$approvals->right_approval_substitute->label}}
+                                {{data_get($approvals, 'right_approval_substitute.label')}}
                             </small> --}}
 
                             @if(hasArrayKey($options, 'with_right_approval_substitute_signature') && $options['with_right_approval_substitute_signature'] && $document->right_signature)

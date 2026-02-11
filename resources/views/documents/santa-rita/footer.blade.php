@@ -40,7 +40,7 @@
                 <td width="20%"
                     style="vertical-align: middle;">
                     {{-- <img src="{{ asset('assets/images/santa-rita/batang-sta-rita-logo.png') }}" height="130" width="130"> --}}
-                    @if(property_exists($options, 'with_qr_code') && $options->with_qr_code)
+                    @if(data_get($options, 'with_qr_code'))
                     <div class="ap-seal">
                         <small>
                             SCAN TO VERIFY

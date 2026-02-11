@@ -25,7 +25,7 @@
     </table>
 
     <div class="ap-header-title">
-        <p>{{ $content->title }}</p>
+        <p>{{ data_get($content, 'title') }}</p>
     </div>
 
     {{-- <div class="ap-header-border">

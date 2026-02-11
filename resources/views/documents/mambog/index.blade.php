@@ -40,8 +40,8 @@
         @endphp
 
         <div style="background-image: url({{ asset('assets/images/mambog/full-green.png') }}); background-repeat: no-repeat; background-position: top;">
-            @if($view->header)
-                @include("documents.{$view->header}", [
+            @if(data_get($view, 'header'))
+                @include("documents.{data_get($view, 'header')}", [
                     'barangay' => $barangay,
                     'template' => $template,
                 ])
@@ -57,8 +57,8 @@
                     <tr>
                         <td width="25%" style="border: 1px solid black; background: #fff;">
 
-                            @if($view->sidebar)
-                                @include("documents.{$view->sidebar}", [
+                            @if(data_get($view, 'sidebar'))
+                                @include("documents.{data_get($view, 'sidebar')}", [
                                     'barangay' => $barangay,
                                     'constituent' => $constituent,
                                     'document' => $document,
@@ -85,8 +85,8 @@
 
                         <td width="75%" style="border: 1px solid black;">
 
-                            @if($view->content)
-                                @include("documents.{$view->content}", [
+                            @if(data_get($view, 'content'))
+                                @include("documents.{data_get($view, 'content')}", [
                                     'barangay' => $barangay,
                                     'constituent' => $constituent,
                                     'document' => $document,
@@ -111,8 +111,8 @@
                                 ])
                             @endif
 
-                            @if($view->footer)
-                                @include("documents.{$view->footer}", [
+                            @if(data_get($view, 'footer'))
+                                @include("documents.{data_get($view, 'footer')}", [
                                     'barangay' => $barangay,
                                 ])
                             @else
