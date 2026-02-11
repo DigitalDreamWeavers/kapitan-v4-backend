@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Config;
 
 if (!function_exists('randomString')) {
     function randomString($length = 10)

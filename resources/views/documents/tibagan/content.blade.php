@@ -221,8 +221,8 @@
                 foreach($inputs as $input):
 
                 $modifiedContentBody = str_replace(
-                    '{{' . $input->key . '}}',
-                    $input->value,
+                    '{{' . $input['key'] . '}}',
+                    $input['value'],
                     $modifiedContentBody
                 );
 
@@ -235,7 +235,7 @@
                 foreach($tables as $table):
 
                     $modifiedContentBody = str_replace(
-                        '{{' . $table->key . '}}',
+                        '{{' . $table['key'] . '}}',
                         formDocumentTable($table),
                         $modifiedContentBody
                     );

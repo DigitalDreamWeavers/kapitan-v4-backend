@@ -68,10 +68,10 @@
                 $remarks = '';
 
                 foreach ($inputs as $input):
-                    if ($input->key == 'input_purpose'):
+                    if ($input['key'] == 'input_purpose'):
                         $purpose = $inputp['value'];
                     endif;
-                    if ($input->key == 'input_remarks'):
+                    if ($input['key'] == 'input_remarks'):
                         $remarks = $input['value'];
                     endif;
                 endforeach;

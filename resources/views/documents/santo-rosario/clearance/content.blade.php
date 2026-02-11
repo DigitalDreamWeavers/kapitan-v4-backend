@@ -10,12 +10,12 @@
 
                 foreach($inputs as $input):
 
-                if ($input->key == 'input_purpose'):
-                    $inputPurpose = $input->value;
+                if ($input['key'] == 'input_purpose'):
+                    $inputPurpose = $input['value'];
                 endif;
 
-                if ($input->key == 'input_remarks'):
-                    $inputRemarks = $input->value;
+                if ($input['key'] == 'input_remarks'):
+                    $inputRemarks = $input['value'];
                 endif;
 
                 endforeach;

@@ -232,8 +232,8 @@
                 foreach($inputs as $input):
 
                 $modifiedContentBody = str_replace(
-                    formatPlaceholder($input->key),
-                    $input->value,
+                    formatPlaceholder($input['key']),
+                    $input['value'],
                     $modifiedContentBody
                 );
 
@@ -367,13 +367,13 @@
                     $remarksValue = '';
                     if (isset($inputs) && count($inputs)) {
                         foreach ($inputs as $input) {
-                            $inputKey = property_exists($input, 'key') ? $input->key : null;
-                            $inputLabel = property_exists($input, 'label') ? strtolower(trim($input->label)) : null;
+                            $inputKey = property_exists($input, 'key') ? $input['key'] : null;
+                            $inputLabel = property_exists($input, 'label') ? strtolower(trim($input['label'])) : null;
                             if (!$purposeValue && (in_array($inputKey, ['input_purpose', 'purpose'], true) || $inputLabel === 'purpose')) {
-                                $purposeValue = $input->value ?? '';
+                                $purposeValue = $input['value'] ?? '';
                             }
                             if (!$remarksValue && (in_array($inputKey, ['input_remarks', 'remarks'], true) || $inputLabel === 'remarks')) {
-                                $remarksValue = $input->value ?? '';
+                                $remarksValue = $input['value'] ?? '';
                             }
                         }
                     }
@@ -548,12 +548,12 @@
         if ($orAmountValue === null || $orAmountValue === '') {
             if (isset($inputs) && count($inputs)) {
                 foreach ($inputs as $input) {
-                    $inputKey = property_exists($input, 'key') ? $input->key : null;
-                    $inputLabel = property_exists($input, 'label') ? $input->label : null;
+                    $inputKey = property_exists($input, 'key') ? $input['key'] : null;
+                    $inputLabel = property_exists($input, 'label') ? $input['label'] : null;
                     $normalizedLabel = $inputLabel ? strtolower(trim($inputLabel)) : null;
                     if (in_array($inputKey, ['or_amount', 'orAmount', 'or_amt', 'amount_no', 'amountNo'], true)
                         || in_array($normalizedLabel, ['or amount', 'or amount:', 'or amt', 'or amt.', 'o.r. amount', 'o.r amount', 'amount number', 'amount no', 'amount no.'], true)) {
-                        $orAmountValue = property_exists($input, 'value') ? $input->value : null;
+                        $orAmountValue = property_exists($input, 'value') ? $input['value'] : null;
                         break;
                     }
                 }
