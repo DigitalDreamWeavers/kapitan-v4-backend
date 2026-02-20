@@ -3,7 +3,7 @@
 <div class="ap-content-content" style="font-family: 'Times New Roman', Times, serif; color: #000;">
     <!-- <div class="ap-content-watermark">
         @if($barangay->barangay_logo)
-            <img src="{{ getDOAsset($barangay->barangay_logo) }}">
+            <img src="{{ getDOAssetBase64($barangay->barangay_logo) }}">
         @else
             @php $appIconPath = 'file:///' . str_replace('\\', '/', public_path('assets/app_icon.png')); @endphp
             <img src="{{ $appIconPath }}">
@@ -23,7 +23,6 @@
     </p> --}}
 
     <div class="ap-content-body">
-        r
         @php
 
             $modifiedContentBody = str_replace(
@@ -292,10 +291,10 @@
                 </table>
             </div>
 
-            <!-- Title: CLEARANCE -->
+            <!-- Title: {{ strtoupper($template->name) }} -->
             <div style="text-align: center; margin-bottom: 35px; margin-top: 40px;">
                 <h1 style="font-size: 32px; font-weight: bold; margin: 0; letter-spacing: 14px; padding: 0; font-family: 'Archivo Black', sans-serif;
-                           font-weight: 400; font-style: normal; text-decoration: underline;    ">CLEARANCE</h1>
+                           font-weight: 400; font-style: normal; text-decoration: underline;    ">{{ strtoupper($template->name) }}</h1>
             </div>
 
             <!-- TO WHOM IT MAY CONCERN -->
@@ -305,7 +304,7 @@
 
             <!-- Certification Text -->
             <div style="margin-bottom: 30px; font-size: 14px; line-height: 1.8; text-align: justify; font-family: 'Noto Serif', serif, cursive; text-indent: 40px; ">
-                <p style="margin: 0;">This is to certify that the person whose name, signature and thumbmarks appear below has requested a clearance from this barangay and the results is/are stated below.</p>
+                <p style="margin: 0;">This is to certify that the person whose name, signature and thumbmarks appear below has requested a {{ strtolower($template->name) }} from this barangay and the results is/are stated below.</p>
             </div>
 
             <!-- Form Fields -->
@@ -367,8 +366,8 @@
                     $remarksValue = '';
                     if (isset($inputs) && count($inputs)) {
                         foreach ($inputs as $input) {
-                            $inputKey = property_exists($input, 'key') ? $input['key'] : null;
-                            $inputLabel = property_exists($input, 'label') ? strtolower(trim($input['label'])) : null;
+                            $inputKey = isset($input['key']) ? $input['key'] : null;
+                            $inputLabel = isset($input['label']) ? strtolower(trim($input['label'])) : null;
                             if (!$purposeValue && (in_array($inputKey, ['input_purpose', 'purpose'], true) || $inputLabel === 'purpose')) {
                                 $purposeValue = $input['value'] ?? '';
                             }
@@ -401,7 +400,7 @@
                     <div class="ap-content-photo" style="margin-bottom: 15px;">
                         @if($document->constituent_type_id == 2)
                             @if($constituent->photo)
-                                <img src="{{ getDOAsset($constituent->photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
+                                <img src="{{ getDOAssetBase64($constituent->photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else 
                             <div 
                                 style="
@@ -424,7 +423,7 @@
                             @endif
                         @elseif($document->constituent_type_id == 3)
                             @if($constituent->owner_photo)
-                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
+                                <img src="{{ getDOAssetBase64($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else
                                  <div 
                                     style="
@@ -447,7 +446,7 @@
                             @endif
                         @elseif($document->constituent_type_id == 4)
                             @if($constituent->owner_photo)
-                                <img src="{{ getDOAsset($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
+                                <img src="{{ getDOAssetBase64($constituent->owner_photo)}}" style="width: 120px; height: 120px; border: 2px solid #333; object-fit: cover; display: block; margin: 0 auto;">
                             @else 
                                  <div 
                                     style="
@@ -490,12 +489,12 @@
                         <tr style="border-bottom: 2px solid #000;">
                             <td width="50%" style="text-align: center; padding: 65px 15px; border-right: 2px solid #000;">
                                 @if($constituent->left_thumbmark)
-                                    <img src="{{ getDOAsset($constituent->left_thumbmark)}}" style="width: 70px; height: 70px;">
+                                    <img src="{{ getDOAssetBase64($constituent->left_thumbmark)}}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>
                             <td width="50%" style="text-align: center; padding: 65px 15px;">
                                 @if($constituent->right_thumbmark)
-                                    <img src="{{ getDOAsset($constituent->right_thumbmark) }}" style="width: 70px; height: 70px;">
+                                    <img src="{{ getDOAssetBase64($constituent->right_thumbmark) }}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>
                         </tr>
@@ -523,10 +522,10 @@
     @if($showPurpose)
     <div class="ap-content-purpose" style="margin-top: 3%; padding: 0 40px;">
         <div style="font-size: 16px; font-family: 'Noto Serif', serif, cursive; line-height: 1.6;">
-            <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS CLEARANCE IS HEREBY ISSUED FOR PURPOSES OF:</p>
+            <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS {{ strtoupper($template->name) }} IS HEREBY ISSUED FOR PURPOSES OF:</p>
             <div style="border-bottom: 2px solid #000; height: 25px;">{{ strtoupper($purposeValue) }}</div>
             <div class="note" style="font-size: 16px; font-family: 'Noto Serif', serif, cursive; font-style: italic; margin-top: 12px;"> 
-                <p>Note: This clearance is good</p>
+                <p>Note: This {{ strtolower($template->name) }} is good</p>
             </div>
         </div>
     </div>
@@ -548,12 +547,12 @@
         if ($orAmountValue === null || $orAmountValue === '') {
             if (isset($inputs) && count($inputs)) {
                 foreach ($inputs as $input) {
-                    $inputKey = property_exists($input, 'key') ? $input['key'] : null;
-                    $inputLabel = property_exists($input, 'label') ? $input['label'] : null;
+                    $inputKey = isset($input['key']) ? $input['key'] : null;
+                    $inputLabel = isset($input['label']) ? $input['label'] : null;
                     $normalizedLabel = $inputLabel ? strtolower(trim($inputLabel)) : null;
                     if (in_array($inputKey, ['or_amount', 'orAmount', 'or_amt', 'amount_no', 'amountNo'], true)
                         || in_array($normalizedLabel, ['or amount', 'or amount:', 'or amt', 'or amt.', 'o.r. amount', 'o.r amount', 'amount number', 'amount no', 'amount no.'], true)) {
-                        $orAmountValue = property_exists($input, 'value') ? $input['value'] : null;
+                        $orAmountValue = isset($input['value']) ? $input['value'] : null;
                         break;
                     }
                 }
@@ -761,7 +760,7 @@
                          
                                 @if($document->left_signature)
                                     <div style="height: 70px; margin-bottom: 12px;">
-                                        <img src="{{ getDOAsset($document->left_signature, "blank")}}" style="max-height: 70px; max-width: 100px;">
+                                        <img src="{{ getDOAssetBase64($document->left_signature, "blank")}}" style="max-height: 70px; max-width: 100px;">
                                     </div>
                                 @else 
                                     <div 
@@ -810,7 +809,7 @@
                         <div class="ap-content-approval-with-signature">
                         @if($document->left_signature_substitute)
                         <div style="height: 70px; margin-bottom: 16px;">
-                            <img src="{{ getDOAsset($document->left_signature_substitute, "blank") }}" style="max-height: 70px; max-width: 100px;">
+                            <img src="{{ getDOAssetBase64($document->left_signature_substitute, "blank") }}" style="max-height: 70px; max-width: 100px;">
                         </div>
                          @else 
                          <div 
@@ -858,7 +857,7 @@
                         @if(data_get($options, 'with_right_approval_signature') && $document->right_signature)
                         <div class="ap-content-approval-with-signature">
                             <div style="height: 70px; margin-bottom: 12px;">
-                                <img src="{{ getDOAsset($document->right_signature, "blank")  }}" style="max-height: 70px; max-width: 100px;">
+                                <img src="{{ getDOAssetBase64($document->right_signature, "blank")  }}" style="max-height: 70px; max-width: 100px;">
                             </div>
                             <p style="margin: 8px 0; font-size: 16px; font-weight: bold; border-top: 2px solid #000; padding-top: 8px; display: inline-block; min-width: 200px;">
                                 {{data_get($approvals, 'right_approval.name')}}
@@ -892,7 +891,7 @@
                         <div class="ap-content-approval-with-signature">
                             @if($document->right_signature_substitute)
                             <div style="height: 70px; margin-bottom: 12px;">
-                                <img src="{{ getDOAsset($document->right_signature_substitute, "blank")  }}" style="max-height: 70px; max-width: 100px;">
+                                <img src="{{ getDOAssetBase64($document->right_signature_substitute, "blank")  }}" style="max-height: 70px; max-width: 100px;">
                             </div>
                             @else
                             <div 

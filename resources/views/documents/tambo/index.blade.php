@@ -35,9 +35,9 @@
     }
 
     body {
-        background: url("{{ getDOAsset($document->profile->barangay_logo, 'blank') }}") no-repeat;
+        background: url("{{ getDOAssetBase64($document->profile->barangay_logo, 'blank') }}") no-repeat;
         background-size: 700px auto;
-        background-position: 80% center;
+        background-position: 50% center;
     }
 </style>
 <body>
@@ -51,16 +51,16 @@
 
             $barangayName = $barangay->barangay->name ?? '';
             $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
-            $view = $document->view ? json_decode($document->view) : null;
-            $content = $document->content ? json_decode($document->content) : null;
-            $options = $document->options ? json_decode($document->options) : null;
-            $inputs = $document->inputs ? json_decode($document->inputs) : [];
+            $view = $document->view ? parseData($document->view) : null;
+            $content = $document->content ? parseData($document->content) : null;
+            $options = $document->options ? parseData($document->options) : null;
+            $inputs = $document->inputs ? parseData($document->inputs) : [];
             $tables = $document->tables ? parseData($document->tables) : [];
-            $approvals = $document->approvals ? json_decode($document->approvals) : null;
+            $approvals = $document->approvals ? parseData($document->approvals) : null;
         @endphp
 
         @if(data_get($view, 'header'))
-            @include("documents.{data_get($view, 'header')}", [
+            @include("documents." . data_get($view, 'header'), [
                 'barangay' => $barangay,
                 'template' => $template,
                 'initials' => $initials,
@@ -73,71 +73,42 @@
             ])
         @endif
 
-        <table class="ap-document-table" width="100%">
-            <tbody>
-                <tr>
-                    <td width="28%">
-                        @if(data_get($view, 'sidebar'))
-                            @include("documents.{data_get($view, 'sidebar')}", [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'view' => $view,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'qrCodeBase64' => $qrBase64,
-                                'initials' => $initials,
-                            ])
-                        @else
-                            @include('documents.tambo.sidebar', [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'view' => $view,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'qrCodeBase64' => $qrBase64,
-                                'initials' => $initials,
-                            ])
-                        @endif
-                    </td>
-                    <td width="72%">
-                        @if(data_get($view, 'content'))
-                            @include("documents.{data_get($view, 'content')}", [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'approvals' => $approvals,
-                                'initials' => $initials,
-                            ])
-                        @else
-                            @include("documents.tambo.content", [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'approvals' => $approvals,
-                                'initials' => $initials,
-                            ])
-                        @endif
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <table class="ap-document-table" width="100%" style="margin: 0 auto;" align="center">
+        <tbody>
+            <tr>
+                <td style="text-align: center;">
+                    @if(data_get($view, 'content'))
+                        @include("documents." . data_get($view, 'content'), [
+                            'barangay' => $barangay,
+                            'constituent' => $constituent,
+                            'document' => $document,
+                            'template' => $template,
+                            'content' => $content,
+                            'options' => $options,
+                            'inputs' => $inputs,
+                            'approvals' => $approvals,
+                            'initials' => $initials,
+                        ])
+                    @else
+                        @include("documents.tambo.content", [
+                            'barangay' => $barangay,
+                            'constituent' => $constituent,
+                            'document' => $document,
+                            'template' => $template,
+                            'content' => $content,
+                            'options' => $options,
+                            'inputs' => $inputs,
+                            'approvals' => $approvals,
+                            'initials' => $initials,
+                        ])
+                    @endif
+                </td>
+            </tr>
+        </tbody>
+    </table>
 
         @if(data_get($view, 'footer'))
-            @include("documents.{data_get($view, 'footer')}", [
+            @include("documents." . data_get($view, 'footer'), [
                 'barangay' => $barangay,
             ])
         @else

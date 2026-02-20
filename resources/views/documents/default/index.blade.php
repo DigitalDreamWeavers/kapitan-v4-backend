@@ -65,39 +65,7 @@
         <table class="ap-document-table" width="100%">
             <tbody>
                 <tr>
-                    <td width="25%">
-
-                        @if(data_get($view, 'sidebar'))
-                            @include("documents." . data_get($view, 'sidebar'), [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'view' => $view,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'qrCodeBase64' => $qrBase64,
-                                'initials' => $initials,
-                            ])
-                        @else
-                            @include('documents.default.sidebar', [
-                                'barangay' => $barangay,
-                                'constituent' => $constituent,
-                                'document' => $document,
-                                'template' => $template,
-                                'view' => $view,
-                                'content' => $content,
-                                'options' => $options,
-                                'inputs' => $inputs,
-                                'qrCodeBase64' => $qrBase64,
-                                'initials' => $initials,
-                            ])
-                        @endif
-                        
-                    </td>
-
-                    <td width="75%">
+                    <td width="100%">
 
                         @if(data_get($view, 'content'))
                             @include("documents." . data_get($view, 'content'), [
