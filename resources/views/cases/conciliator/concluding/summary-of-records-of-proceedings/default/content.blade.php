@@ -146,7 +146,7 @@
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin: 0px; text-decoration: underline;">
                             @if($approval->right->name)
-                            {{mb_strtoupper($approval->right->name, 'UTF-8')}}
+                            {{mb_strtoupper($approval->right->name)}}
                             @else
                                 NOT INDICATED
                             @endif

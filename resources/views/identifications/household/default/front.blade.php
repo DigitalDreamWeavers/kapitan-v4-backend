@@ -204,7 +204,7 @@
                                         <p class="ap-details-small">
                                             {{ $relative->relative->genders[$relative->relative->gender][0]}}
                                             |
-                                            {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth, 'UTF-8'))->format('M d, Y'))}}
+                                            {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth))->format('M d, Y'))}}
                                             |
                                             {{ $relative->relationship}}
                                         </p>
@@ -239,7 +239,7 @@
                                             <p class="ap-details-small">
                                                 {{ $relative->relative->genders[$relative->relative->gender][0]}}
                                                 |
-                                                {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth, 'UTF-8'))->format('M d, Y'))}}
+                                                {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth))->format('M d, Y'))}}
                                                 |
                                                 {{ $relative->relationship}}
                                             </p>

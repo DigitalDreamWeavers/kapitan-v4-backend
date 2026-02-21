@@ -72,7 +72,7 @@
                         <div class="ap-text">
                             @if(hasArrayKey($content, 'issuance_date') && $content['issuance_date'])
                                 <small>
-                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y'))}}
+                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>
@@ -91,7 +91,7 @@
                         <div class="ap-text">
                             @if(hasArrayKey($content, 'expiration_date') && $content['expiration_date'])
                                 <small>
-                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y'))}}
+                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>

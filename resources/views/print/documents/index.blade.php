@@ -32,9 +32,9 @@
             </h2>
             <p class="ap-margin-remove-top ap-margin-xsmall-bottom">
                 @if($from == $to)
-                    {{mb_strtoupper((new \Carbon\Carbon($from, 'UTF-8'))->format('F d, Y'))}}
+                    {{mb_strtoupper((new \Carbon\Carbon($from))->format('F d, Y'))}}
                 @else
-                    {{mb_strtoupper((new \Carbon\Carbon($from, 'UTF-8'))->format('F d, Y'))}} ~ {{mb_strtoupper((new \Carbon\Carbon($to, 'UTF-8'))->format('F d, Y'))}}
+                    {{mb_strtoupper((new \Carbon\Carbon($from))->format('F d, Y'))}} ~ {{mb_strtoupper((new \Carbon\Carbon($to))->format('F d, Y'))}}
                 @endif
             </p>
             <small class="ap-text-italic">

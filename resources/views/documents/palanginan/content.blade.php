@@ -8,7 +8,7 @@
 
     {{-- <p class="ap-content-title">
         @if(data_get($content, 'title'))
-            {{mb_strtoupper(data_get($content, 'title', 'UTF-8'))}}
+            {{mb_strtoupper(data_get($content, 'title'))}}
         @endif
     </p>
 
@@ -61,7 +61,7 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y')),
+                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
                     $modifiedContentBody
                 );
 
@@ -453,7 +453,7 @@
                                     <div class="ap-text">
                                         @if(data_get($content, 'issuance_date'))
                                             <small>
-                                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y') )}}
+                                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y') )}}
                                             </small>
                                         @endif
                                     </div>
@@ -472,7 +472,7 @@
                                     <div class="ap-text">
                                         @if(data_get($content, 'expiration_date'))
                                             <small>
-                                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y') )}}
+                                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y') )}}
                                             </small>
                                         @endif
                                     </div>
@@ -609,7 +609,7 @@
                                         <div class="ap-text">
                                             @if(data_get($content, 'ctc_date'))
                                                 <small>
-                                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'ctc_date', 'UTF-8')))->format('F d, Y') )}}
+                                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'ctc_date')))->format('F d, Y') )}}
                                                 </small>
                                             @endif
                                         </div>
@@ -628,7 +628,7 @@
                                         <div class="ap-text">
                                             @if(data_get($content, 'ctc_place'))
                                                 <small>
-                                                    {{mb_strtoupper(data_get($content, 'ctc_place', 'UTF-8') )}}
+                                                    {{mb_strtoupper(data_get($content, 'ctc_place') )}}
                                                 </small>
                                             @endif
                                         </div>

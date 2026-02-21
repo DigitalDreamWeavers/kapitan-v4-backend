@@ -31,7 +31,7 @@
 
         <div class="ap-other">
             <p>
-                {{ mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y'))}}
+                {{ mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y'))}}
             </p>
             <small>
                 DATE OF BIRTH

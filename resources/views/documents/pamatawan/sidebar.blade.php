@@ -86,7 +86,7 @@ style="background-image: url({{ asset('assets/images/pamatawan/sidebar.jpg') }})
                     <div class="ap-text">
                         @if(data_get($content, 'issuance_date'))
                             <small>
-                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y') )}}
+                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>
@@ -105,7 +105,7 @@ style="background-image: url({{ asset('assets/images/pamatawan/sidebar.jpg') }})
                     <div class="ap-text">
                         @if(data_get($content, 'expiration_date'))
                             <small>
-                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y') )}}
+                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>

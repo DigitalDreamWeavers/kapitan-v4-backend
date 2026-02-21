@@ -154,7 +154,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -249,7 +249,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -344,7 +344,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -439,7 +439,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}

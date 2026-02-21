@@ -8,7 +8,7 @@
 
     {{-- <p class="ap-content-title">
         @if(data_get($content, 'title'))
-            {{mb_strtoupper(data_get($content, 'title', 'UTF-8'))}}
+            {{mb_strtoupper(data_get($content, 'title'))}}
         @endif
     </p>
 
@@ -61,7 +61,7 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y')),
+                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
                     $modifiedContentBody
                 );
 

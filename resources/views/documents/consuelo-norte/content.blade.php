@@ -62,7 +62,7 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y')),
+                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
                     $modifiedContentBody
                 );
 
@@ -722,7 +722,7 @@
                                         <div class="ap-text">
                                             @if(hasArrayKey($content, 'ctc_date') && $content['ctc_date'])
                                                 <small>
-                                                    {{mb_strtoupper((new \Carbon\Carbon($content['ctc_date'], 'UTF-8'))->format('F d, Y') )}}
+                                                    {{mb_strtoupper((new \Carbon\Carbon($content['ctc_date']))->format('F d, Y') )}}
                                                 </small>
                                             @endif
                                         </div>
