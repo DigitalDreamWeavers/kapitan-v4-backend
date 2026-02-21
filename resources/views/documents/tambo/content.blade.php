@@ -53,81 +53,81 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_full_name}}',
-                    $constituent->fullName(),
+                    $constituent ? $constituent->fullName() : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_age}}',
-                    (new \Carbon\Carbon($constituent->date_of_birth))->age,
+                    $constituent ? (new \Carbon\Carbon($constituent->date_of_birth))->age : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
+                    $constituent ? mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')) : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_place_of_birth}}',
-                    mb_strtoupper($constituent->information->place_of_birth, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->information->place_of_birth ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_address}}',
-                    mb_strtoupper($constituent->address, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->address ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender}}',
-                    mb_strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE', 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_civil_status}}',
-                    $constituent->information->civil_status
+                    ($constituent && $constituent->information && $constituent->information->civil_status)
                         ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8')
-                        : '',
+                        : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_pronoun_title_case}}',
-                    $constituent->gender == 1 ? 'He':'She',
+                    $constituent ? ($constituent->gender == 1 ? 'He':'She') : 'He/She',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_pronoun_lower_case}}',
-                    $constituent->gender == 1 ? 'he':'she',
+                    $constituent ? ($constituent->gender == 1 ? 'he':'she') : 'he/she',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_possessive_title_case}}',
-                    $constituent->gender == 1 ? 'His':'Her',
+                    $constituent ? ($constituent->gender == 1 ? 'His':'Her') : 'His/Her',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_possessive_lower_case}}',
-                    $constituent->gender == 1 ? 'his':'her',
+                    $constituent ? ($constituent->gender == 1 ? 'his':'her') : 'his/her',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_possessive_pronoun_title_case}}',
-                    $constituent->gender == 1 ? 'Him':'Her',
+                    $constituent ? ($constituent->gender == 1 ? 'Him':'Her') : 'Him/Her',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender_possessive_pronoun_lower_case}}',
-                    $constituent->gender == 1 ? 'him':'her',
+                    $constituent ? ($constituent->gender == 1 ? 'him':'her') : 'him/her',
                     $modifiedContentBody
                 );
 
@@ -135,37 +135,37 @@
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_name}}',
-                    mb_strtoupper($constituent->name, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->name ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_type}}',
-                    mb_strtoupper($constituent->type, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->type ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_address}}',
-                    mb_strtoupper($constituent->address, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->address ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_name}}',
-                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_name ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_contact_no}}',
-                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_contact_no ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_address}}',
-                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_address ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
@@ -173,55 +173,55 @@
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_address}}',
-                    mb_strtoupper($constituent->address, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->address ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_north}}',
-                    mb_strtoupper($constituent->landmark_north, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->landmark_north ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_south}}',
-                    mb_strtoupper($constituent->landmark_south, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->landmark_south ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_east}}',
-                    mb_strtoupper($constituent->landmark_east, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->landmark_east ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_west}}',
-                    mb_strtoupper($constituent->landmark_west, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->landmark_west ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_size}}',
-                    mb_strtoupper($constituent->size, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->size ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_name}}',
-                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_name ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_contact_no}}',
-                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_contact_no ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_address}}',
-                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
+                    $constituent ? mb_strtoupper($constituent->owner_address ?? 'N/A', 'UTF-8') : 'N/A',
                     $modifiedContentBody
                 );
 
@@ -313,7 +313,7 @@
                 <tr>
                     <td width="38%" style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">NAME:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 66%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->fullName() }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 66%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent ? $constituent->fullName() : 'N/A' }}</span>
                     </td>
                     <td width="28%" style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">ALIAS/ES:</span>
@@ -321,7 +321,7 @@
                     </td>
                     <td width="34%" style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">BIRTHPLACE:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->information->place_of_birth ?? '', 'UTF-8') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->information->place_of_birth ?? 'N/A', 'UTF-8') }}</span>
                     </td>
                 </tr>
 
@@ -329,11 +329,11 @@
                 <tr>
                     <td style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">BIRTHDATE:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 54%; margin-left: 5px; padding-bottom: 2px;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 54%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent ? (new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y') : 'N/A' }}</span>
                     </td>
                     <td colspan="2" style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">AGE:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 60px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ (new \Carbon\Carbon($constituent->date_of_birth))->age }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 60px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ $constituent ? (new \Carbon\Carbon($constituent->date_of_birth))->age : 'N/A' }}</span>
                     </td>
                 </tr>
 
@@ -341,11 +341,11 @@
                 <tr>
                     <td style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">CIVIL STATUS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 44%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->information->civil_status ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8') : '' }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 44%; margin-left: 5px; padding-bottom: 2px;">{{ ($constituent && $constituent->information && $constituent->information->civil_status) ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8') : 'N/A' }}</span>
                     </td>
                     <td style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">GENDER:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 55px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ mb_strtoupper($constituent->gender == 1 ? 'M' : 'F', 'UTF-8') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 55px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ mb_strtoupper(($constituent ? ($constituent->gender == 1 ? 'M' : 'F') : 'N/A'), 'UTF-8') }}</span>
                     </td>
                     <td style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">CITIZENSHIP:</span>
@@ -357,7 +357,7 @@
                 <tr>
                     <td colspan="3" style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">ADDRESS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->address, 'UTF-8') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->address ?? 'N/A', 'UTF-8') }}</span>
                     </td>
                 </tr>
 
@@ -488,12 +488,12 @@
                     <table width="100%" style="border: 2px solid #000; border-collapse: collapse;">
                         <tr style="border-bottom: 2px solid #000;">
                             <td width="50%" style="text-align: center; padding: 65px 15px; border-right: 2px solid #000;">
-                                @if($constituent->left_thumbmark)
+                                @if($constituent && $constituent->left_thumbmark)
                                     <img src="{{ getDOAssetBase64($constituent->left_thumbmark)}}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>
                             <td width="50%" style="text-align: center; padding: 65px 15px;">
-                                @if($constituent->right_thumbmark)
+                                @if($constituent && $constituent->right_thumbmark)
                                     <img src="{{ getDOAssetBase64($constituent->right_thumbmark) }}" style="width: 70px; height: 70px;">
                                 @endif
                             </td>

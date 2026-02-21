@@ -35,14 +35,14 @@
     }
 
     body {
-        background: url("{{ getDOAssetBase64($document->profile->barangay_logo, 'blank') }}") no-repeat;
+        background: url("{{ ($document->profile && $document->profile->barangay_logo) ? getDOAssetBase64($document->profile->barangay_logo, 'blank') : '' }}") no-repeat;
         background-size: 700px auto;
         background-position: 50% center;
     }
 </style>
 <body>
     {{-- Remove the 'ap-paper-preview' if this is for deployment --}}
-    <div class="no-page-break ap-paper" style="font-family: Arial, sans-serif; background-color: rgba(255, 255, 255, 0.8);">
+    <div class="ap-paper" style="font-family: Arial, sans-serif; background-color: rgba(255, 255, 255, 0.8);">
 
         @php
             $barangay = $document->profile;
@@ -59,8 +59,15 @@
             $approvals = $document->approvals ? parseData($document->approvals) : null;
         @endphp
 
-        @if(data_get($view, 'header'))
-            @include("documents." . data_get($view, 'header'), [
+        @php
+            $headerView = data_get($view, 'header');
+            if ($headerView && !view()->exists("documents." . $headerView)) {
+                $headerView = "tambo.header";
+            }
+        @endphp
+
+        @if($headerView)
+            @include("documents." . $headerView, [
                 'barangay' => $barangay,
                 'template' => $template,
                 'initials' => $initials,
@@ -73,12 +80,16 @@
             ])
         @endif
 
-        <table class="ap-document-table" width="100%" style="margin: 0 auto;" align="center">
-        <tbody>
-            <tr>
-                <td style="text-align: center;">
-                    @if(data_get($view, 'content'))
-                        @include("documents." . data_get($view, 'content'), [
+        <div class="ap-document-content" style="width: 100%; margin: 0 auto; text-align: center;">
+                    @php
+                        $contentView = data_get($view, 'content');
+                        if ($contentView && !view()->exists("documents." . $contentView)) {
+                            $contentView = null;
+                        }
+                    @endphp
+
+                    @if($contentView)
+                        @include("documents." . $contentView, [
                             'barangay' => $barangay,
                             'constituent' => $constituent,
                             'document' => $document,
@@ -102,13 +113,17 @@
                             'initials' => $initials,
                         ])
                     @endif
-                </td>
-            </tr>
-        </tbody>
-    </table>
+        </div>
 
-        @if(data_get($view, 'footer'))
-            @include("documents." . data_get($view, 'footer'), [
+        @php
+            $footerView = data_get($view, 'footer');
+            if ($footerView && !view()->exists("documents." . $footerView)) {
+                $footerView = null;
+            }
+        @endphp
+
+        @if($footerView)
+            @include("documents." . $footerView, [
                 'barangay' => $barangay,
             ])
         @else
