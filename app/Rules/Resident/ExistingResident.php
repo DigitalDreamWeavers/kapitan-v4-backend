@@ -17,11 +17,22 @@ class ExistingResident implements ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $existingResident = Resident::where('first_name', $this->request->first_name)
-            ->where('middle_name', $this->request->middle_name)
-            ->where('last_name', $this->request->last_name)
-            ->whereDate('date_of_birth', $this->request->date_of_birth)
+        $firstName = $this->request->first_name;
+        $middleName = $this->request->middle_name;
+        $lastName = $this->request->last_name;
+        $dob = $this->request->date_of_birth;
+
+        $existingResident = Resident::where('first_name', $firstName)
+            ->where('last_name', $lastName)
+            ->whereDate('date_of_birth', $dob)
             ->where('barangay_id', tenant('barangay_id'))
+            ->where(function ($query) use ($middleName) {
+                if (empty($middleName)) {
+                    $query->whereNull('middle_name')->orWhere('middle_name', '');
+                } else {
+                    $query->where('middle_name', $middleName);
+                }
+            })
             ->when($this->exceptId, function ($query) {
                 $query->where('id', '!=', $this->exceptId);
             })

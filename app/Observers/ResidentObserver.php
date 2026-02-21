@@ -49,13 +49,13 @@ trait ResidentObserver
                         'first_name' => $model->resident->first_name,
                         'middle_name' => $model->resident->middle_name,
                         'last_name' => $model->resident->last_name,
-                        'gender' => $model->resident->genders[$model->resident->gender],
+                        'gender' => isset($model->resident->genders[$model->resident->gender]) ? $model->resident->genders[$model->resident->gender] : null,
                         'contact_no' => $model->resident->contact_no,
                         'email' => $model->resident->email,
                         'address' => $model->resident->address,
                         'place_of_birth' => $model->place_of_birth,
                         'date_of_birth' => $model->resident->date_of_birth,
-                        'civil_status' => $model->civil_status
+                        'civil_status' => isset($model->civilStatuses[$model->civil_status])
                             ? $model->civilStatuses[$model->civil_status]
                             : null,
                         'citizenship' => $model->citizenship,
@@ -65,10 +65,10 @@ trait ResidentObserver
                         'health_history' => $model->health_history,
                         'skills' => $model->skills,
                         'pending' => $model->pending,
-                        'emergency_contact_name' => $model->emergency_contact['name'] ?? null,
-                        'emergency_contact_address' => $model->emergency_contact['address'] ?? null,
-                        'emergency_contact_no' => $model->emergency_contact['contact_no'] ?? null,
-                        'precinct_no' => $model->government_ids['precinct_no'] ?: 'NOT INDICATED',
+                        'emergency_contact_name' => data_get($model->emergency_contact, 'name'),
+                        'emergency_contact_address' => data_get($model->emergency_contact, 'address'),
+                        'emergency_contact_no' => data_get($model->emergency_contact, 'contact_no'),
+                        'precinct_no' => data_get($model->government_ids, 'precinct_no') ?: 'NOT INDICATED',
                         'is_household' => $model->is_household ? 'YES' : 'NO',
                         'created_at' => $model->created_at->toDateTimeString()
                     ]

@@ -32,7 +32,7 @@ class ResidentRepository
             'suffix' => strtoupper($request['suffix']),
             'gender' => $request['gender'],
             'date_of_birth' => $request['date_of_birth'],
-            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
+            'is_voter' => data_get($request, 'government_ids.voters_no.no') ? 1 : 0,
             'photo' => $this->saveFileAndPhoto("resident/photo/", $request),
             'contact_no' => $request['contact_no'],
             'email' => $request['email'],
@@ -98,7 +98,7 @@ class ResidentRepository
                     'folder' => 'resident-photos',
                     'path' => $residentInformation->signature,
                     'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'size' => getFileSizeInMB($request, 'signature'),
                     'current_path' => null,
                     'mime_type' => $request->file('signature')->getClientMimeType(),
                 ]
@@ -111,7 +111,7 @@ class ResidentRepository
                     'folder' => 'resident-photos',
                     'path' => $residentInformation->left_thumbmark,
                     'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'size' => getFileSizeInMB($request, 'left_thumbmark'),
                     'current_path' => null,
                     'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
                 ]
@@ -122,9 +122,9 @@ class ResidentRepository
             $this->uploadPDriveFile(
                 [
                     'folder' => 'resident-photos',
-                    'path' => $residentInformation->photo,
-                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'path' => $residentInformation->right_thumbmark,
+                    'name' => $resident->fullName() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'right_thumbmark'),
                     'current_path' => null,
                     'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
                 ]
@@ -166,7 +166,7 @@ class ResidentRepository
             'barangay_id' => tenant('barangay_id'),
             'city_id' => tenant('city_id'),
             'province_id' => tenant('province_id'),
-            'is_voter' => $request['government_ids']['voters_no']['no'] ? 1 : 0,
+            'is_voter' => data_get($request, 'government_ids.voters_no.no') ? 1 : 0,
             'updated_by' => auth()->user()->id,
         ]);
 
@@ -218,7 +218,7 @@ class ResidentRepository
                     'folder' => 'resident-photos',
                     'path' => $resident->information->signature,
                     'name' => $resident->fullName() . '-signature-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'size' => getFileSizeInMB($request, 'signature'),
                     'current_path' => $currentSignature,
                     'mime_type' => $request->file('signature')->getClientMimeType(),
                 ]
@@ -231,7 +231,7 @@ class ResidentRepository
                     'folder' => 'resident-photos',
                     'path' => $resident->information->left_thumbmark,
                     'name' => $resident->fullName() . '-leftthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'size' => getFileSizeInMB($request, 'left_thumbmark'),
                     'current_path' => $currentLeftThumbmark,
                     'mime_type' => $request->file('left_thumbmark')->getClientMimeType(),
                 ]
@@ -242,9 +242,9 @@ class ResidentRepository
             $this->uploadPDriveFile(
                 [
                     'folder' => 'resident-photos',
-                    'path' => $resident->information->photo,
-                    'name' => $resident->right_thumbmark() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
-                    'size' => getFileSizeInMB($request),
+                    'path' => $resident->information->right_thumbmark,
+                    'name' => $resident->fullName() . '-rightthumbmark-' . Carbon::now()->format('Y-m-d_H-i-s'),
+                    'size' => getFileSizeInMB($request, 'right_thumbmark'),
                     'current_path' => $currentRightThumbmark,
                     'mime_type' => $request->file('right_thumbmark')->getClientMimeType(),
                 ]

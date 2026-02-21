@@ -61,13 +61,17 @@ return [
         ],
 
         'spaces' => [
-            'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'url' => env('APP_URL') . '/storage',
+            'driver' => 's3',
+            'key' => env('DO_ACCESS_KEY_ID'),
+            'secret' => env('DO_SECRET_ACCESS_KEY'),
+            'region' => env('DO_DEFAULT_REGION'),
+            'bucket' => env('DO_BUCKET'),
+            'url' => env('DO_CDN'),
+            'endpoint' => env('DO_ENDPOINT'),
+            'use_path_style_endpoint' => env('DO_USE_PATH_STYLE_ENDPOINT', false),
             'visibility' => 'public',
+            'directory_env' => env('DO_DIRECTORY', 'storage'),
             'throw' => false,
-            'report' => false,
-            'directory_env' => '', // Empty for local storage
         ],
 
     ],

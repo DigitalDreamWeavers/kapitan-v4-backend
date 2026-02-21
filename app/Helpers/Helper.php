@@ -283,6 +283,10 @@ if (!function_exists('getDOAsset')) {
             return $backendUrl . '/storage/' . $normalizedPath;
         }
         
+        if (str_starts_with($path, 'http')) {
+            return $path;
+        }
+
         $modifiedPath = $path;
 
         if (strpos($modifiedPath, 'local/') === 0 || strpos($modifiedPath, 'staging/') === 0) {
@@ -305,14 +309,12 @@ if (!function_exists('getDOAsset')) {
                     : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
             }
 
-            $disk = Storage::disk('spaces'); // assumes 'spaces' is configured for DO Spaces
-
-            if ($disk->exists($modifiedPath)) {
-                $cdn = rtrim(config('app.do_cdn'), '/');
-                $normalizedPath = ltrim($modifiedPath, '/');
-
-                return $cdn . '/' . $normalizedPath;
-            }
+            // Just return the CDN URL without checking existence
+            // This avoids expensive S3 API calls and potential errors
+            $cdn = rtrim(config('app.do_cdn'), '/');
+            $normalizedPath = ltrim($modifiedPath, '/');
+            
+            return $cdn . '/' . $normalizedPath;
         }
 
         if ($fallBack === 'image') {
@@ -320,6 +322,46 @@ if (!function_exists('getDOAsset')) {
         }
 
         return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+    }
+}
+
+if (!function_exists('getDOAssetBase64')) {
+    function getDOAssetBase64($path, $fallBack = 'image')
+    {
+        if (!$path) {
+            return $fallBack === 'image'
+                ? asset('assets/default_photo.png')
+                : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NkYGD4DwABBAEAzYwL5gAAAABJRU5ErkJggg==';
+        }
+
+        try {
+            // Check if it's already a full URL
+            if (str_starts_with($path, 'http')) {
+                $content = @file_get_contents($path);
+                if ($content === false) {
+                    return $path;
+                }
+                $type = pathinfo($path, PATHINFO_EXTENSION) ?: 'png';
+                return 'data:image/' . $type . ';base64,' . base64_encode($content);
+            }
+
+            $modifiedPath = $path;
+            if (strpos($modifiedPath, 'local/') !== 0 && strpos($modifiedPath, 'staging/') !== 0 && strpos($modifiedPath, 'storage/') !== 0) {
+                $modifiedPath = 'storage/' . $path;
+            }
+
+            $disk = config('app.storage_type', 'spaces') === 'local' ? 'public' : 'spaces';
+            
+            if (\Storage::disk($disk)->exists($modifiedPath)) {
+                $content = \Storage::disk($disk)->get($modifiedPath);
+                $type = pathinfo($modifiedPath, PATHINFO_EXTENSION) ?: 'png';
+                return 'data:image/' . $type . ';base64,' . base64_encode($content);
+            }
+
+            return getDOAsset($path, $fallBack);
+        } catch (\Exception $e) {
+            return getDOAsset($path, $fallBack);
+        }
     }
 }
 

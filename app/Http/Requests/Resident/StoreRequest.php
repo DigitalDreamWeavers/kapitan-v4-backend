@@ -20,13 +20,90 @@ class StoreRequest extends FormRequest
 
     public function prepareForValidation(): void
     {
+        $workExperiences = json_decode($this->input('work_experiences'), true);
+        if (is_array($workExperiences)) {
+            $workExperiences = array_values(array_filter($workExperiences, function ($item) {
+                // Filter out the 'errors' key if it exists
+                $data = array_diff_key($item, ['errors' => '']);
+                return !empty(array_filter($data, function ($value) {
+                    // Consider it empty if it's null, empty string, or a boolean (defaults)
+                    return $value !== null && $value !== '' && !is_bool($value);
+                }));
+            }));
+            if (empty($workExperiences)) {
+                $workExperiences = null;
+            }
+        }
+
+        $educationalAttainment = json_decode($this->input('educational_attainment'), true);
+        if (is_array($educationalAttainment)) {
+            $educationalAttainment = array_values(array_filter($educationalAttainment, function ($item) {
+                // Filter out the 'errors' key if it exists
+                $data = array_diff_key($item, ['errors' => '']);
+                return !empty(array_filter($data, function ($value) {
+                    return $value !== null && $value !== '' && !is_bool($value);
+                }));
+            }));
+            if (empty($educationalAttainment)) {
+                $educationalAttainment = null;
+            }
+        }
+
+        $barangayPosition = json_decode($this->input('barangay_position'), true);
+        if (is_array($barangayPosition)) {
+            if (empty(array_filter($barangayPosition, fn($v) => $v !== null && $v !== ''))) {
+                $barangayPosition = null;
+            }
+        }
+
+        $contactNo = $this->input('contact_no');
+        if (empty($contactNo) || $contactNo === 'null' || $contactNo === 'undefined') {
+            $contactNo = null;
+        }
+
+        $emergencyContact = json_decode($this->input('emergency_contact'), true);
+        if (is_array($emergencyContact)) {
+            if (empty(array_filter($emergencyContact, fn($v) => $v !== null && $v !== ''))) {
+                $emergencyContact = null;
+            }
+        }
+        
+        // Ensure emergency contact phone is also nulled if empty inside the array
+        if ($emergencyContact && empty($emergencyContact['contact_no'])) {
+            $emergencyContact['contact_no'] = null;
+        }
+
+        $governmentIds = json_decode($this->input('government_ids'), true);
+        if (is_array($governmentIds)) {
+            // Recursively check if any leaf value is non-empty
+            $checkFn = function ($item) use (&$checkFn) {
+                foreach ($item as $v) {
+                    if (is_array($v)) {
+                        if ($checkFn($v)) return true;
+                    } elseif ($v !== null && $v !== '') {
+                        return true;
+                    }
+                }
+                return false;
+            };
+            if (!$checkFn($governmentIds)) {
+                $governmentIds = null;
+            }
+        }
+
         $this->merge([
-            'barangay_position' => json_decode($this->input('barangay_position'), true),
-            'emergency_contact' => json_decode($this->input('emergency_contact'), true),
-            'government_ids' => json_decode($this->input('government_ids'), true),
-            'work_experiences' => json_decode($this->input('work_experiences'), true),
-            'educational_attainment' => json_decode($this->input('educational_attainment'), true),
+            'barangay_position' => $barangayPosition,
+            'emergency_contact' => $emergencyContact,
+            'government_ids' => $governmentIds,
+            'work_experiences' => $workExperiences,
+            'educational_attainment' => $educationalAttainment,
             'organizations' => json_decode($this->input('organizations'), true),
+            'gender' => in_array($this->input('gender'), [0, '0', null, 'null', 'undefined']) ? null : $this->input('gender'),
+            'civil_status' => in_array($this->input('civil_status'), [0, '0', null, 'null', 'undefined']) ? null : $this->input('civil_status'),
+            'residence_type' => in_array($this->input('residence_type'), ['null', 'undefined', '', null]) ? null : $this->input('residence_type'),
+            'resident_type' => in_array($this->input('resident_type'), ['null', 'undefined', '', null]) ? null : $this->input('resident_type'),
+            'contact_no' => $contactNo,
+            'emergency_contact' => $emergencyContact,
         ]);
     }
 
@@ -39,10 +116,10 @@ class StoreRequest extends FormRequest
     {
         return [
             'first_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
-            'middle_name' => ['nullable', 'string', 'min:2', 'regex:/^(?![A-Z]\.?$).+$/i', 'max:255', new ExistingResident($this)],
+            'middle_name' => ['nullable', 'string', 'max:255', new ExistingResident($this)],
             'last_name' => ['required', 'string', 'max:255', new ExistingResident($this)],
             'suffix' => ['nullable', 'string', 'max:10'],
-            'gender' => ['required', 'integer', 'in:1,2'],
+            'gender' => ['nullable', 'integer', 'in:1,2'],
             'date_of_birth' => ['required', 'date', 'before:today', new ExistingResident($this)],
             'photo' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'contact_no' => ['nullable', 'string', 'max:15', new ValidPhoneNumber],
@@ -51,18 +128,18 @@ class StoreRequest extends FormRequest
             'is_voter' => ['nullable', 'boolean'],
             'purok' => ['nullable', 'integer', new PurokExists],
             'street' => ['nullable', 'integer', new StreetExists],
-
-            // information
-            'place_of_birth' => ['required', 'string', 'max:255'],
+ 
+             // information
+            'place_of_birth' => ['nullable', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
-            'civil_status' => ['required', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
+            'civil_status' => ['nullable', 'integer', 'in:1,2,3,4,5,6'], // 1: Single, 2: Married, 3: Widowed, 4: Separated, 5: Divorced, 6: Others
             'left_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'right_thumbmark' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
             'signature' => ['nullable', 'image', 'max:2048', 'mimes:jpeg,png,jpg'],
-            'is_household' => ['required', 'boolean'],
-            'resident_type' => ['required', 'string'],
-            'residence_type' => ['required', 'string', 'in:Village,Condominium'],
+            'is_household' => ['nullable', 'boolean'],
+            'resident_type' => ['nullable', 'string'],
+            'residence_type' => ['nullable', 'string', 'in:Village,Condominium'],
             'citizenship' => ['nullable', 'string', 'max:50'],
             'religion' => ['nullable', 'string', 'max:50'],
             'blood_type' => ['nullable', 'string', 'max:10'],
@@ -110,7 +187,7 @@ class StoreRequest extends FormRequest
             'barangay_position' => ['nullable', 'array'], // { 'position', 'start_date', 'end_date', 'currently_holding' }
             'barangay_position.position' => ['nullable', 'string', 'max:255'],
             'barangay_position.start_date' => ['required_with:barangay_position.position', 'date'],
-            'barangay_position.end_date' => ['required_with:barangay_position.position', 'date', 'after_or_equal:barangay_positions.start_date'],
+            'barangay_position.end_date' => ['required_with:barangay_position.position', 'date', 'after_or_equal:barangay_position.start_date'],
 
             // educational attainment
             'educational_attainment' => ['nullable', 'array'], // { 'school', 'level', 'start_date', 'end_date', 'currently_studying', 'course' }
