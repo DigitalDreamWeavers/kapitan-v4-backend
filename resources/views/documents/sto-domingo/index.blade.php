@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>DOCUMENT FOR {{ strtoupper($document->template->name) }} | KAPITAN PH</title>
+    <title>DOCUMENT FOR {{ mb_strtoupper($document->template->name, 'UTF-8') }} | KAPITAN PH</title>
 
     <link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/sto-domingo.css') }}">
     <link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">

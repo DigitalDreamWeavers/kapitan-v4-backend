@@ -55,7 +55,7 @@
                                     <div class="ap-details">
                                         
                                         <p>
-                                            {{ strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('M d, Y'))}}
+                                            {{ mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('M d, Y'))}}
                                         </p>
                                         <small>
                                             DATE OF BIRTH
@@ -90,7 +90,7 @@
 
                                         @endphp
                                         <p>
-                                            {{strtoupper( $expirationDate )}}
+                                            {{mb_strtoupper($expirationDate , 'UTF-8')}}
                                         </p>
                                         <small>
                                             VALID UNTIL

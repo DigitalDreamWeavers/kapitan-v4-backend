@@ -84,7 +84,7 @@
     <div class="ap-content-case">
         @if(property_exists($content, 'title') && $content->title)
             <h2 class="ap-title">
-                {{strtoupper($content->title)}}
+                {{mb_strtoupper($content->title, 'UTF-8')}}
             </h2>
         @endif
         
@@ -127,7 +127,7 @@
                 <td width="50%" style="vertical-align: top;">
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; text-decoration: underline;">
-                            {{strtoupper($approval->right->name)}}
+                            {{mb_strtoupper($approval->right->name, 'UTF-8')}}
                         </p>
                         <small class="ap-label">
                             PUNONG BARANGAY
@@ -210,7 +210,7 @@
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; margin-top: 80px; text-decoration: underline;">
                             @if(property_exists($inputs, 'warrant_officer') && $inputs->warrant_officer)
-                                {{strtoupper($inputs->warrant_officer)}}
+                                {{mb_strtoupper($inputs->warrant_officer, 'UTF-8')}}
                             @else
                                 NOT INDICATED
                             @endif

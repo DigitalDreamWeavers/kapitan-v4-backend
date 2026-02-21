@@ -17,7 +17,7 @@
 
                 <div class="ap-list-item">
                     <p class="ap-list-item-title">
-                        {{strtoupper($official->name)}}
+                        {{mb_strtoupper($official->name, 'UTF-8')}}
                     </p>
                     @if($official->show_certificate_position)
                         <p class="ap-list-item-subtitle">
@@ -62,7 +62,7 @@
                     <div class="ap-text">
                         @if(data_get($content, 'issuance_date'))
                             <small>
-                                {{strtoupper( (new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y') )}}
+                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>
@@ -81,7 +81,7 @@
                     <div class="ap-text">
                         @if(data_get($content, 'expiration_date'))
                             <small>
-                                {{strtoupper( (new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y') )}}
+                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y') )}}
                             </small>
                         @endif
                     </div>

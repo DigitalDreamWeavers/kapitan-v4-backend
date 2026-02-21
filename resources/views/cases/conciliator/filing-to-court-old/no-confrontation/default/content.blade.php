@@ -84,7 +84,7 @@
     <div class="ap-content-case">
         @if(property_exists($content, 'title') && $content->title)
             <h2 class="ap-title">
-                {{strtoupper($content->title)}}
+                {{mb_strtoupper($content->title, 'UTF-8')}}
             </h2>
         @endif
         
@@ -120,7 +120,7 @@
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; text-decoration: underline;">
                             @if($case->pangkat_secretary)
-                            {{strtoupper($case->pangkat_secretary)}}
+                            {{mb_strtoupper($case->pangkat_secretary, 'UTF-8')}}
                             @else
                                 NOT INDICATED
                             @endif
@@ -134,7 +134,7 @@
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; text-decoration: underline;">
                             @if($case->pangkat_chairman)
-                            {{strtoupper($case->pangkat_chairman)}}
+                            {{mb_strtoupper($case->pangkat_chairman, 'UTF-8')}}
                             @else
                                 NOT INDICATED
                             @endif

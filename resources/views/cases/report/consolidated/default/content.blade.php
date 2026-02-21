@@ -101,20 +101,20 @@
                 <td width="50%" style="vertical-align: top;">
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; text-decoration: underline;">
-                            {{strtoupper($caseSetting->barangay_secretary_name)}}
+                            {{mb_strtoupper($caseSetting->barangay_secretary_name, 'UTF-8')}}
                         </p>
                         <small class="ap-position">
-                            {{strtoupper($caseSetting->barangay_secretary_position)}}
+                            {{mb_strtoupper($caseSetting->barangay_secretary_position, 'UTF-8')}}
                         </small>
                     </div>
                 </td>
                 <td width="50%" style="vertical-align: top;">
                     <div style="text-align: center;">
                         <p class="ap-text" style="margin-bottom: 0px; text-decoration: underline;">
-                            {{strtoupper($caseSetting->punong_barangay_name)}}
+                            {{mb_strtoupper($caseSetting->punong_barangay_name, 'UTF-8')}}
                         </p>
                         <small class="ap-position">
-                            {{strtoupper($caseSetting->punong_barangay_position)}}
+                            {{mb_strtoupper($caseSetting->punong_barangay_position, 'UTF-8')}}
                         </small>
                     </div>
                 </td>

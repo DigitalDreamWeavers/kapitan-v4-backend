@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-	<title>DOCUMENT FOR {{strtoupper($document->template->name)}} | KAPITAN PH</title>
+	<title>DOCUMENT FOR {{mb_strtoupper($document->template->name, 'UTF-8')}} | KAPITAN PH</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Changa+One&family=Gravitas+One&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -50,7 +50,7 @@
             $template = $document->template;
 
             $barangayName = $barangay->barangay->name ?? '';
-            $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
+            $initials = collect(explode(' ', $barangayName))->map(fn($w) => mb_strtoupper($w[0] ?? '', 'UTF-8'))->join('');
             $view = $document->view ? parseData($document->view) : null;
             $content = $document->content ? parseData($document->content) : null;
             $options = $document->options ? parseData($document->options) : null;

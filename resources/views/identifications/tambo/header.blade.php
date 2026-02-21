@@ -14,7 +14,7 @@
                     <p style="font-weight: bold; font-size: 10px; margin: 0;">NATIONAL CAPITAL REGION</p>
                     <p style="font-weight: bold; font-size: 10px; margin: 0;">City/Municipality of PARAÑAQUE</p>
                     <p style="font-weight: bold; font-size: 10px; color: blue; margin: 0;">BARANGAY
-                        {{ strtoupper($profile->barangay->name) }}
+                        {{ mb_strtoupper($profile->barangay->name, 'UTF-8') }}
                     </p>
                 </td>
                 <td width="20%" style="padding: 0; margin: 0;">

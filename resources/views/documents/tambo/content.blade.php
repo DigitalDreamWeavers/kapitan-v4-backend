@@ -12,7 +12,7 @@
 
     {{-- <p class="ap-content-title">
         @if(data_get($content, 'title'))
-            {{strtoupper(data_get($content, 'title'))}}
+            {{mb_strtoupper(data_get($content, 'title', 'UTF-8'))}}
         @endif
     </p>
 
@@ -65,32 +65,32 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
+                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y')),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_place_of_birth}}',
-                    strtoupper($constituent->information->place_of_birth),
+                    mb_strtoupper($constituent->information->place_of_birth, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender}}',
-                    strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE'),
+                    mb_strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE', 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_civil_status}}',
                     $constituent->information->civil_status
-                        ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status])
+                        ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8')
                         : '',
                     $modifiedContentBody
                 );
@@ -135,37 +135,37 @@
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_name}}',
-                    strtoupper($constituent->name),
+                    mb_strtoupper($constituent->name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_type}}',
-                    strtoupper($constituent->type),
+                    mb_strtoupper($constituent->type, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_name}}',
-                    strtoupper($constituent->owner_name),
+                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_contact_no}}',
-                    strtoupper($constituent->owner_contact_no),
+                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_address}}',
-                    strtoupper($constituent->owner_address),
+                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
@@ -173,55 +173,55 @@
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_north}}',
-                    strtoupper($constituent->landmark_north),
+                    mb_strtoupper($constituent->landmark_north, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_south}}',
-                    strtoupper($constituent->landmark_south),
+                    mb_strtoupper($constituent->landmark_south, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_east}}',
-                    strtoupper($constituent->landmark_east),
+                    mb_strtoupper($constituent->landmark_east, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_west}}',
-                    strtoupper($constituent->landmark_west),
+                    mb_strtoupper($constituent->landmark_west, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_size}}',
-                    strtoupper($constituent->size),
+                    mb_strtoupper($constituent->size, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_name}}',
-                    strtoupper($constituent->owner_name),
+                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_contact_no}}',
-                    strtoupper($constituent->owner_contact_no),
+                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_address}}',
-                    strtoupper($constituent->owner_address),
+                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
@@ -280,7 +280,7 @@
                                     @if(data_get($options, 'with_issuance_date'))
                                         @if(data_get($content, 'issuance_date'))
                                             <span style="display: inline-block; padding-left: 4px;">
-                                                {{strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y'))}}
+                                                {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y'))}}
                                             </span>
                                         @endif
                                     @endif
@@ -291,10 +291,10 @@
                 </table>
             </div>
 
-            <!-- Title: {{ strtoupper($template->name) }} -->
+            <!-- Title: {{ mb_strtoupper($template->name, 'UTF-8') }} -->
             <div style="text-align: center; margin-bottom: 35px; margin-top: 40px;">
                 <h1 style="font-size: 32px; font-weight: bold; margin: 0; letter-spacing: 14px; padding: 0; font-family: 'Archivo Black', sans-serif;
-                           font-weight: 400; font-style: normal; text-decoration: underline;    ">{{ strtoupper($template->name) }}</h1>
+                           font-weight: 400; font-style: normal; text-decoration: underline;    ">{{ mb_strtoupper($template->name, 'UTF-8') }}</h1>
             </div>
 
             <!-- TO WHOM IT MAY CONCERN -->
@@ -321,7 +321,7 @@
                     </td>
                     <td width="34%" style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">BIRTHPLACE:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($constituent->information->place_of_birth ?? '') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 45%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->information->place_of_birth ?? '', 'UTF-8') }}</span>
                     </td>
                 </tr>
 
@@ -341,11 +341,11 @@
                 <tr>
                     <td style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">CIVIL STATUS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 44%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->information->civil_status ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status]) : '' }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 44%; margin-left: 5px; padding-bottom: 2px;">{{ $constituent->information->civil_status ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8') : '' }}</span>
                     </td>
                     <td style="padding-right: 15px; padding-bottom: 16px;">
                         <span style="font-weight: bold;">GENDER:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 55px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ strtoupper($constituent->gender == 1 ? 'M' : 'F') }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 55px; margin-left: 5px; padding-bottom: 2px; text-align: center;">{{ mb_strtoupper($constituent->gender == 1 ? 'M' : 'F', 'UTF-8') }}</span>
                     </td>
                     <td style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">CITIZENSHIP:</span>
@@ -357,7 +357,7 @@
                 <tr>
                     <td colspan="3" style="padding-bottom: 16px;">
                         <span style="font-weight: bold;">ADDRESS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($constituent->address) }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($constituent->address, 'UTF-8') }}</span>
                     </td>
                 </tr>
 
@@ -382,7 +382,7 @@
                 <tr>
                     <td colspan="3" style="padding-bottom: 50px;">
                         <span style="font-weight: bold;">REMARKS:</span>
-                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ strtoupper($remarksValue) }}</span>
+                        <span style="border-bottom: 1.5px solid #000; display: inline-block; width: 87%; margin-left: 5px; padding-bottom: 2px;">{{ mb_strtoupper($remarksValue, 'UTF-8') }}</span>
                     </td>
                 </tr>
             </table>
@@ -522,8 +522,8 @@
     @if($showPurpose)
     <div class="ap-content-purpose" style="margin-top: 3%; padding: 0 40px;">
         <div style="font-size: 16px; font-family: 'Noto Serif', serif, cursive; line-height: 1.6;">
-            <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS {{ strtoupper($template->name) }} IS HEREBY ISSUED FOR PURPOSES OF:</p>
-            <div style="border-bottom: 2px solid #000; height: 25px;">{{ strtoupper($purposeValue) }}</div>
+            <p style="margin: 0 0 12px 0; font-weight: bold; letter-spacing: 0.5px;">THIS {{ mb_strtoupper($template->name, 'UTF-8') }} IS HEREBY ISSUED FOR PURPOSES OF:</p>
+            <div style="border-bottom: 2px solid #000; height: 25px;">{{ mb_strtoupper($purposeValue, 'UTF-8') }}</div>
             <div class="note" style="font-size: 16px; font-family: 'Noto Serif', serif, cursive; font-style: italic; margin-top: 12px;"> 
                 <p>Note: This {{ strtolower($template->name) }} is good</p>
             </div>
@@ -578,7 +578,7 @@
                                             <div class="ap-text" style="font-size: 16px;">
                                                 @if(data_get($content, 'expiration_date'))
                                                     <small style="font-size: 16px;">
-                                                        {{strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y'))}}
+                                                        {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y'))}}
                                                     </small>
                                                 @endif
                                             </div>
@@ -733,7 +733,7 @@
                                         <div class="ap-text">
                                             @if(data_get($content, 'ctc_date'))
                                                 <small style="font-size: 16px;">
-                                                    {{strtoupper( (new \Carbon\Carbon(data_get($content, 'ctc_date')))->format('F d, Y') )}}
+                                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'ctc_date', 'UTF-8')))->format('F d, Y') )}}
                                                 </small>
                                             @endif
                                         </div>

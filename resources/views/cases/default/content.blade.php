@@ -1,6 +1,6 @@
 @php
     // STRICT TEMPLATE SELECTION - Fresh evaluation every time
-    $docName = strtoupper(trim($caseDocument->name ?? ''));
+    $docName = mb_strtoupper(trim($caseDocument->name ?? '', 'UTF-8'));
     
     // Priority-based detection (most specific first)
     $templateType = 'default';

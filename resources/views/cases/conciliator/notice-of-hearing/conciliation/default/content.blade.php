@@ -46,7 +46,7 @@
     <div class="ap-content-case">
         @if(property_exists($content, 'title') && $content->title)
             <h2 class="ap-title">
-                {{strtoupper($content->title)}}
+                {{mb_strtoupper($content->title, 'UTF-8')}}
             </h2>
         @endif
         

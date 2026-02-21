@@ -23,20 +23,20 @@
                     @if($invoice->show_left_representative)
                     <div class="ap-representative">
                         <p class="ap-name">
-                            {{strtoupper($invoice->representativeName('left'))}}
+                            {{mb_strtoupper($invoice->representativeName('left', 'UTF-8'))}}
                         </p>
                         <p class="ap-position">
-                            {{strtoupper($invoice->left_representative_position)}}
+                            {{mb_strtoupper($invoice->left_representative_position, 'UTF-8')}}
                         </p>
                     </div>
                     @endif
                     @if($invoice->show_right_representative)
                     <div class="ap-representative">
                         <p class="ap-name">
-                            {{strtoupper($invoice->representativeName('right'))}}
+                            {{mb_strtoupper($invoice->representativeName('right', 'UTF-8'))}}
                         </p>
                         <p class="ap-position">
-                            {{strtoupper($invoice->right_representative_position)}}
+                            {{mb_strtoupper($invoice->right_representative_position, 'UTF-8')}}
                         </p>
                     </div>
                     @endif
@@ -154,7 +154,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -249,7 +249,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -344,7 +344,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}
@@ -439,7 +439,7 @@
                                 @endif
                             </td>
                             <td width="15%">
-                                {{ strtoupper((new \Carbon\Carbon($item->start_date))->format('M-d-Y')) }} ~ <br>{{ strtoupper((new \Carbon\Carbon($item->end_date))->format('M-d-Y')) }}
+                                {{ mb_strtoupper((new \Carbon\Carbon($item->start_date, 'UTF-8'))->format('M-d-Y')) }} ~ <br>{{ mb_strtoupper((new \Carbon\Carbon($item->end_date, 'UTF-8'))->format('M-d-Y')) }}
                             </td>
                             <td width="10%">
                                 {{$item->quantity}}

@@ -9,9 +9,9 @@
     }
     
     // Real data from inputs or defaults
-    $reportingMonth = $inputData['reporting_month'] ?? strtoupper(date('F'));
+    $reportingMonth = $inputData['reporting_month'] ?? mb_strtoupper(date('F', 'UTF-8'));
     $calendarYear = $inputData['calendar_year'] ?? date('Y');
-    $dateAccomplished = $inputData['date_accomplished'] ?? strtoupper(date('F'));
+    $dateAccomplished = $inputData['date_accomplished'] ?? mb_strtoupper(date('F', 'UTF-8'));
     
     $casesList = $barangayCases ?? collect([]);
     $totalCases = $casesList->count();
@@ -139,17 +139,17 @@
         @forelse($pageCases as $index => $caseItem)
         @php
             $caseNum = $startIndex + $index + 1;
-            $isCivil = strtoupper($caseItem->case_type) == 'CIVIL' ? 'X' : '';
-            $isCriminal = strtoupper($caseItem->case_type) == 'CRIMINAL' ? 'X' : '';
-            $isOther = (!in_array(strtoupper($caseItem->case_type), ['CIVIL', 'CRIMINAL'])) ? 'X' : '';
+            $isCivil = mb_strtoupper($caseItem->case_type, 'UTF-8') == 'CIVIL' ? 'X' : '';
+            $isCriminal = mb_strtoupper($caseItem->case_type, 'UTF-8') == 'CRIMINAL' ? 'X' : '';
+            $isOther = (!in_array(mb_strtoupper($caseItem->case_type, 'UTF-8'), ['CIVIL', 'CRIMINAL'])) ? 'X' : '';
             
-            $isMediation = strtoupper($caseItem->case_level) == 'MEDIATION' ? 'X' : '';
-            $isConciliation = strtoupper($caseItem->case_level) == 'CONCILIATION' ? 'X' : '';
-            $isArbitration = strtoupper($caseItem->case_level) == 'ARBITRATION' ? 'X' : '';
-            $isRepudiation = strtoupper($caseItem->status) == 'REPUDIATED' ? 'X' : '';
-            $isDismissed = strtoupper($caseItem->status) == 'DISMISSED' ? 'X' : '';
-            $isPending = strtoupper($caseItem->status) == 'PENDING' ? 'X' : '';
-            $isCertified = strtoupper($caseItem->status) == 'CERTIFIED' ? 'X' : '';
+            $isMediation = mb_strtoupper($caseItem->case_level, 'UTF-8') == 'MEDIATION' ? 'X' : '';
+            $isConciliation = mb_strtoupper($caseItem->case_level, 'UTF-8') == 'CONCILIATION' ? 'X' : '';
+            $isArbitration = mb_strtoupper($caseItem->case_level, 'UTF-8') == 'ARBITRATION' ? 'X' : '';
+            $isRepudiation = mb_strtoupper($caseItem->status, 'UTF-8') == 'REPUDIATED' ? 'X' : '';
+            $isDismissed = mb_strtoupper($caseItem->status, 'UTF-8') == 'DISMISSED' ? 'X' : '';
+            $isPending = mb_strtoupper($caseItem->status, 'UTF-8') == 'PENDING' ? 'X' : '';
+            $isCertified = mb_strtoupper($caseItem->status, 'UTF-8') == 'CERTIFIED' ? 'X' : '';
             
             $complainantName = $caseItem->complainant_type == 1 
                 ? $caseItem->complainantFullName('FN LN') 

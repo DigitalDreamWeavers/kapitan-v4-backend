@@ -9,7 +9,7 @@
 
     {{-- <p class="ap-content-title">
         @if(hasArrayKey($content, 'title') && $content['title'])
-            {{strtoupper($content['title'])}}
+            {{mb_strtoupper($content['title'], 'UTF-8')}}
         @endif
     </p>
 
@@ -62,32 +62,32 @@
 
                 $modifiedContentBody = str_replace(
                     '{{resident_date_of_birth}}',
-                    strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('F d, Y')),
+                    mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('F d, Y')),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_place_of_birth}}',
-                    strtoupper($constituent->information->place_of_birth),
+                    mb_strtoupper($constituent->information->place_of_birth, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_gender}}',
-                    strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE'),
+                    mb_strtoupper($constituent->gender == 1 ? 'MALE':'FEMALE', 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{resident_civil_status}}',
                     $constituent->information->civil_status
-                        ? strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status])
+                        ? mb_strtoupper($constituent->information->civilStatuses[$constituent->information->civil_status], 'UTF-8')
                         : '',
                     $modifiedContentBody
                 );
@@ -132,37 +132,37 @@
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_name}}',
-                    strtoupper($constituent->name),
+                    mb_strtoupper($constituent->name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_type}}',
-                    strtoupper($constituent->type),
+                    mb_strtoupper($constituent->type, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_name}}',
-                    strtoupper($constituent->owner_name),
+                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_contact_no}}',
-                    strtoupper($constituent->owner_contact_no),
+                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{establishment_owner_address}}',
-                    strtoupper($constituent->owner_address),
+                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
@@ -170,55 +170,55 @@
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_address}}',
-                    strtoupper($constituent->address),
+                    mb_strtoupper($constituent->address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_north}}',
-                    strtoupper($constituent->landmark_north),
+                    mb_strtoupper($constituent->landmark_north, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_south}}',
-                    strtoupper($constituent->landmark_south),
+                    mb_strtoupper($constituent->landmark_south, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_east}}',
-                    strtoupper($constituent->landmark_east),
+                    mb_strtoupper($constituent->landmark_east, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_west}}',
-                    strtoupper($constituent->landmark_west),
+                    mb_strtoupper($constituent->landmark_west, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_size}}',
-                    strtoupper($constituent->size),
+                    mb_strtoupper($constituent->size, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_name}}',
-                    strtoupper($constituent->owner_name),
+                    mb_strtoupper($constituent->owner_name, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_contact_no}}',
-                    strtoupper($constituent->owner_contact_no),
+                    mb_strtoupper($constituent->owner_contact_no, 'UTF-8'),
                     $modifiedContentBody
                 );
 
                 $modifiedContentBody = str_replace(
                     '{{lot_building_owner_address}}',
-                    strtoupper($constituent->owner_address),
+                    mb_strtoupper($constituent->owner_address, 'UTF-8'),
                     $modifiedContentBody
                 );
 
@@ -722,7 +722,7 @@
                                         <div class="ap-text">
                                             @if(hasArrayKey($content, 'ctc_date') && $content['ctc_date'])
                                                 <small>
-                                                    {{strtoupper( (new \Carbon\Carbon($content['ctc_date']))->format('F d, Y') )}}
+                                                    {{mb_strtoupper((new \Carbon\Carbon($content['ctc_date'], 'UTF-8'))->format('F d, Y') )}}
                                                 </small>
                                             @endif
                                         </div>
@@ -741,7 +741,7 @@
                                         <div class="ap-text">
                                             @if(hasArrayKey($content, 'ctc_place') && $content['ctc_place'])
                                                 <small>
-                                                    {{strtoupper( $content['ctc_place'] )}}
+                                                    {{mb_strtoupper($content['ctc_place'] , 'UTF-8')}}
                                                 </small>
                                             @endif
                                         </div>

@@ -32,9 +32,9 @@
             </h2>
             <p class="ap-margin-remove-top ap-margin-xsmall-bottom">
                 @if($from == $to)
-                    {{strtoupper((new \Carbon\Carbon($from))->format('F d, Y'))}}
+                    {{mb_strtoupper((new \Carbon\Carbon($from, 'UTF-8'))->format('F d, Y'))}}
                 @else
-                    {{strtoupper((new \Carbon\Carbon($from))->format('F d, Y'))}} ~ {{strtoupper((new \Carbon\Carbon($to))->format('F d, Y'))}}
+                    {{mb_strtoupper((new \Carbon\Carbon($from, 'UTF-8'))->format('F d, Y'))}} ~ {{mb_strtoupper((new \Carbon\Carbon($to, 'UTF-8'))->format('F d, Y'))}}
                 @endif
             </p>
             <small class="ap-text-italic">
@@ -60,12 +60,12 @@
                     <tr>
                         <td width="70%">
                             <p class="ap-text-bold ap-margin-remove-top ap-margin-small-bottom">
-                                {{strtoupper($document->template->name)}}
+                                {{mb_strtoupper($document->template->name, 'UTF-8')}}
                             </p>
                             <div>
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->fullName())}}
+                                    {{mb_strtoupper($document->constituent->fullName(, 'UTF-8'))}}
                                 </small>
                                 @else
                                 <small>
@@ -77,7 +77,7 @@
                             <div>
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->address)}}
+                                    {{mb_strtoupper($document->constituent->address, 'UTF-8')}}
                                 </small>
                                 @else
                                 <small>
@@ -109,12 +109,12 @@
                     <tr>
                         <td width="70%">
                             <p class="ap-text-bold ap-margin-remove-top ap-margin-small-bottom">
-                                {{strtoupper($document->template->name)}}
+                                {{mb_strtoupper($document->template->name, 'UTF-8')}}
                             </p>
                             <div>
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->name)}} ({{strtoupper($document->constituent->type)}})
+                                    {{mb_strtoupper($document->constituent->name, 'UTF-8')}} ({{mb_strtoupper($document->constituent->type, 'UTF-8')}})
                                 </small>
                                 @else
                                 <small>
@@ -125,7 +125,7 @@
                             <div>
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->owner_name)}}
+                                    {{mb_strtoupper($document->constituent->owner_name, 'UTF-8')}}
                                 </small>
                                 @else
                                 <small>
@@ -157,12 +157,12 @@
                     <tr>
                         <td width="70%">
                             <p class="ap-text-bold ap-margin-remove-top ap-margin-small-bottom">
-                                {{strtoupper($document->template->name)}}
+                                {{mb_strtoupper($document->template->name, 'UTF-8')}}
                             </p>
                             <div>
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->owner_name)}}
+                                    {{mb_strtoupper($document->constituent->owner_name, 'UTF-8')}}
                                 </small>
                                 @else
                                 <small>
@@ -174,7 +174,7 @@
                                 
                                 @if($document->constituent)
                                 <small>
-                                    {{strtoupper($document->constituent->address)}}
+                                    {{mb_strtoupper($document->constituent->address, 'UTF-8')}}
                                 </small>
                                 @else
                                 <small>
@@ -205,11 +205,11 @@
                     <tr>
                         <td width="70%">
                             <p class="ap-text-bold ap-margin-remove-top ap-margin-small-bottom">
-                                {{strtoupper($document->template->name)}}
+                                {{mb_strtoupper($document->template->name, 'UTF-8')}}
                             </p>
                             <div>
                                 <small>
-                                    {{strtoupper($document->constituent->owner_name)}}
+                                    {{mb_strtoupper($document->constituent->owner_name, 'UTF-8')}}
                                 </small>
                             </div>
 
@@ -252,11 +252,11 @@
 
                             <div class="ap-text-center ap-margin-medium-top" style="border-top: 1px solid black;">
                                 <p class="ap-margin-remove-top ap-margin-xsmall-bottom ap-text-bold">
-                                    {{strtoupper(Auth::user()->account->full_name)}}
+                                    {{mb_strtoupper(Auth::user(, 'UTF-8')->account->full_name)}}
                                 </p>
                                 <small>
                                     @if(Auth::user()->account->account_type_id == 2)
-                                    {{strtoupper(Auth::user()->account->barangayAccount->barangayPosition->name)}}
+                                    {{mb_strtoupper(Auth::user(, 'UTF-8')->account->barangayAccount->barangayPosition->name)}}
                                     @endif
                                 </small>
                             </div>

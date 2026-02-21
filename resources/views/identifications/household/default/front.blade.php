@@ -10,8 +10,8 @@
                 </td>
                 <td class="ap-header-table-text" width="60%">
                     <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                    <p class="ap-header-city">{{strtoupper($profile->city_name)}}</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay_name)}}</p>
+                    <p class="ap-header-city">{{mb_strtoupper($profile->city_name, 'UTF-8')}}</p>
+                    <p class="ap-header-barangay">BARANGAY {{mb_strtoupper($profile->barangay_name, 'UTF-8')}}</p>
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">
@@ -134,7 +134,7 @@
 
                                             @endphp
                                             <p>
-                                                {{strtoupper($expirationDate)}}
+                                                {{mb_strtoupper($expirationDate, 'UTF-8')}}
                                             </p>
                                         </div>
                                     @endif
@@ -204,7 +204,7 @@
                                         <p class="ap-details-small">
                                             {{ $relative->relative->genders[$relative->relative->gender][0]}}
                                             |
-                                            {{ strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth))->format('M d, Y'))}}
+                                            {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth, 'UTF-8'))->format('M d, Y'))}}
                                             |
                                             {{ $relative->relationship}}
                                         </p>
@@ -239,7 +239,7 @@
                                             <p class="ap-details-small">
                                                 {{ $relative->relative->genders[$relative->relative->gender][0]}}
                                                 |
-                                                {{ strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth))->format('M d, Y'))}}
+                                                {{ mb_strtoupper((new \Carbon\Carbon($relative->relative->date_of_birth, 'UTF-8'))->format('M d, Y'))}}
                                                 |
                                                 {{ $relative->relationship}}
                                             </p>

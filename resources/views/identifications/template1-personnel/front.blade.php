@@ -70,7 +70,7 @@
                                                     $issuanceDate = Carbon\Carbon::now()->format('M d, Y');
                                                 @endphp
                                                 <p>
-                                                    {{strtoupper($expirationDate)}}
+                                                    {{mb_strtoupper($expirationDate, 'UTF-8')}}
                                                 </p>
                                             </div>
                                         @endif

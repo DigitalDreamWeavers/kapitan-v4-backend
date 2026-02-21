@@ -153,7 +153,7 @@
         
                         @endphp
                         <p class="ap-name">
-                            {{strtoupper( $expirationDate )}}
+                            {{mb_strtoupper($expirationDate , 'UTF-8')}}
                         </p>
                     </div>
                 </td>

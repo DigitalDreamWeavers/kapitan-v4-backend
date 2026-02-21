@@ -98,7 +98,7 @@
                                                     }
                                                 @endphp
                                                 <p>
-                                                    {{strtoupper($expirationDate)}}
+                                                    {{mb_strtoupper($expirationDate, 'UTF-8')}}
                                                 </p>
                                             </div>
                                         @endif

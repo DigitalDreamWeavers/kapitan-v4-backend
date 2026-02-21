@@ -13,7 +13,7 @@
                     <p class="ap-header-republic">Republic of the Philippines</p>
                     <p class="ap-header-city">Province of Zambales</p>
                     <p class="ap-header-city">Municipality of San Marcelino</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($barangay->barangay_name)}}</p>
+                    <p class="ap-header-barangay">BARANGAY {{mb_strtoupper($barangay->barangay_name, 'UTF-8')}}</p>
                     <p class="ap-header-office">OFFICE OF THE PUNONG BARANGAY</p>
                 </td>
                 <td width="20%">

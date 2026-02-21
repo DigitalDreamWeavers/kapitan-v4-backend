@@ -23,7 +23,7 @@
         @foreach($officials as $index => $official)
             @php
                 $officialName = $official->name ?? '';
-                $initials = collect(explode(' ', $officialName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
+                $initials = collect(explode(' ', $officialName))->map(fn($w) => mb_strtoupper($w[0] ?? '', 'UTF-8'))->join('');
               @endphp
 
             @if($official->show_certificate)
@@ -36,7 +36,7 @@
                               text-overflow: ellipsis;
                               width: 100%;
                           ">
-                        {{ strtoupper($official->prefix) }} {{ strtoupper($official->name) }}
+                        {{ mb_strtoupper($official->prefix, 'UTF-8') }} {{ mb_strtoupper($official->name, 'UTF-8') }}
                     </p>
 
                     @if($official->show_certificate_position)
@@ -70,7 +70,7 @@
                         <div class="ap-text">
                             @if(data_get($content, 'issuance_date'))
                                 <small>
-                                    {{strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date')))->format('F d, Y'))}}
+                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'issuance_date', 'UTF-8')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>
@@ -89,7 +89,7 @@
                         <div class="ap-text">
                             @if(data_get($content, 'expiration_date'))
                                 <small>
-                                    {{strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date')))->format('F d, Y'))}}
+                                    {{mb_strtoupper((new \Carbon\Carbon(data_get($content, 'expiration_date', 'UTF-8')))->format('F d, Y'))}}
                                 </small>
                             @endif
                         </div>

@@ -9,8 +9,8 @@
                 </td>
                 <td width="64%" style="text-align: center; vertical-align: middle; padding: 10px;">
                     <p style="margin: 0 0 5px 0; font-size: 13pt; text-transform: uppercase; letter-spacing: 1px;">Republic of the Philippines</p>
-                    <p style="margin: 0 0 5px 0; font-size: 14pt; font-weight: bold; text-transform: uppercase;">{{ucwords(strtolower($barangay->city_name))}}</p>
-                    <p style="margin: 0 0 5px 0; font-size: 14pt; font-weight: bold; text-transform: uppercase;">Barangay {{ucwords(strtolower($barangay->barangay_name))}}</p>
+                    <p style="margin: 0 0 5px 0; font-size: 14pt; font-weight: bold; text-transform: uppercase;">{{mb_strtoupper($barangay->city_name, 'UTF-8')}}</p>
+                    <p style="margin: 0 0 5px 0; font-size: 14pt; font-weight: bold; text-transform: uppercase;">Barangay {{mb_strtoupper($barangay->barangay_name, 'UTF-8')}}</p>
                     <p style="margin: 10px 0 0 0; font-size: 12pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">OFFICE OF THE LUPONG TAGAPAMAYAPA</p>
                 </td>
                 <td width="18%" style="text-align: center; vertical-align: middle; padding: 10px;">

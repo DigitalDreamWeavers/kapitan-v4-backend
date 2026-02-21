@@ -10,9 +10,9 @@
                 </td>
                 <td class="ap-header-table-text" width="60%">
                     <p class="ap-header-republic">Republic of the Philippines</p>
-                    <p class="ap-header-city">{{ucwords(strtolower($barangay->city_name))}}</p>
-                    <p class="ap-header-barangay">Barangay {{ucwords(strtolower($barangay->barangay_name))}}</p>
-                    <p class="ap-header-office">{{strtoupper($header->title)}}</p>
+                    <p class="ap-header-city">{{mb_strtoupper($barangay->city_name, 'UTF-8')}}</p>
+                    <p class="ap-header-barangay">Barangay {{mb_strtoupper($barangay->barangay_name, 'UTF-8')}}</p>
+                    <p class="ap-header-office">{{mb_strtoupper($header->title, 'UTF-8')}}</p>
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">

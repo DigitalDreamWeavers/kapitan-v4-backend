@@ -14,8 +14,8 @@
     <div style="margin-top: 0.5rem;">
         <p class="ap-header-republic" style="font-weight: bold; font-size: 17px; margin:0;">REPUBLIC OF THE PHILIPPINES
         </p>
-        <p class="ap-header-city" style="font-weight: bold; font-size: 17px; margin:0;">{{ strtoupper($barangay->city->name) }}</p>
-        <p class="ap-header-barangay" style="font-weight: bold; font-size: 17px; margin:0;">BARANGAY {{ strtoupper($barangay->barangay->name) }}</p>
+        <p class="ap-header-city" style="font-weight: bold; font-size: 17px; margin:0;">{{ mb_strtoupper($barangay->city->name, 'UTF-8') }}</p>
+        <p class="ap-header-barangay" style="font-weight: bold; font-size: 17px; margin:0;">BARANGAY {{ mb_strtoupper($barangay->barangay->name, 'UTF-8') }}</p>
         <p class="ap-header-office" style="font-weight: bold; font-size: 23px;">OFFICE OF THE PUNONG BARANGAY</p>
     </div>
 

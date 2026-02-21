@@ -10,8 +10,8 @@
                 </td>
                 <td class="ap-header-table-text" width="60%">
                     <p class="ap-header-republic">REPUBLIC OF THE PHILIPPINES</p>
-                    <p class="ap-header-city">{{strtoupper($profile->city->name)}}</p>
-                    <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay->name)}}</p>
+                    <p class="ap-header-city">{{mb_strtoupper($profile->city->name, 'UTF-8')}}</p>
+                    <p class="ap-header-barangay">BARANGAY {{mb_strtoupper($profile->barangay->name, 'UTF-8')}}</p>
                 </td>
                 <td width="20%">
                     <div class="ap-header-logo">

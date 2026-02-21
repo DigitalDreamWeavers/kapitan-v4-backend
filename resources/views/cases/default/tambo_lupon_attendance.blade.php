@@ -37,7 +37,7 @@
             </tr>
             <tr>
                 <td style="font-size:12pt; font-weight:700; text-transform:uppercase; letter-spacing:.3px; padding-top:3px;">
-                    Monthly Meeting {{ strtoupper($meetingDate) }} @ {{ strtoupper($meetingTime) }}
+                    Monthly Meeting {{ mb_strtoupper($meetingDate, 'UTF-8') }} @ {{ mb_strtoupper($meetingTime, 'UTF-8') }}
                 </td>
             </tr>
         </table>

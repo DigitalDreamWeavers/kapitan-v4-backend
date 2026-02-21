@@ -48,7 +48,7 @@
                         <td width="40%">
                             <p>
                                 Date of birth: <span
-                                    class="ap-text-value">{{strtoupper((new \Carbon\Carbon($constituent->date_of_birth))->format('M d, Y'))}}</span>
+                                    class="ap-text-value">{{mb_strtoupper((new \Carbon\Carbon($constituent->date_of_birth, 'UTF-8'))->format('M d, Y'))}}</span>
                             </p>
                         </td>
                         <td width="60%">

@@ -119,8 +119,8 @@
                             </td>
                             <td class="ap-header-table-text" width="80%">
                                 <p class="ap-header-office">SANGGUNIANG KABATAAN</p>
-                                <p class="ap-header-barangay">BARANGAY {{strtoupper($profile->barangay_name)}}</p>
-                                <p class="ap-header-city">{{strtoupper($profile->city_name)}}</p>
+                                <p class="ap-header-barangay">BARANGAY {{mb_strtoupper($profile->barangay_name, 'UTF-8')}}</p>
+                                <p class="ap-header-city">{{mb_strtoupper($profile->city_name, 'UTF-8')}}</p>
                             </td>
                             
                         </tr>

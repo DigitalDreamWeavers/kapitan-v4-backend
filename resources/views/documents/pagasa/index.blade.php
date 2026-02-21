@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-	<title>DOCUMENT FOR {{strtoupper($document->template->name)}} | KAPITAN PH</title>
+	<title>DOCUMENT FOR {{mb_strtoupper($document->template->name, 'UTF-8')}} | KAPITAN PH</title>
 
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/pagasa-2.css') }}">
 	<link rel="stylesheet" type="text/css" media="all" href="{{ asset('css/icons.css') }}">
@@ -29,7 +29,7 @@
             $template = $document->template;
 
             $barangayName = $barangay->barangay->name ?? '';
-            $initials = collect(explode(' ', $barangayName))->map(fn($w) => strtoupper($w[0] ?? ''))->join('');
+            $initials = collect(explode(' ', $barangayName))->map(fn($w) => mb_strtoupper($w[0] ?? '', 'UTF-8'))->join('');
             $view = $document->view
                 ? json_decode($document->view)
                 : null;
